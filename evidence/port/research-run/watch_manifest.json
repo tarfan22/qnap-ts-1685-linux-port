@@ -1,0 +1,95 @@
+{
+ "schema_version": "1.0",
+ "watch_id": "qnap-ts-1685-ubuntu-port",
+ "topic": "QNAP TS-1685 Ubuntu port: qnap8528 EC driver releases (TS-1685 entry, fan override fix), QNAP QXP-1600eS mv14xx driver source packages, Ubuntu LTS release/support dates",
+ "enabled": true,
+ "origin_run_id": "qnap-ts-1685-ubuntu-port-2026-12-03",
+ "default_volatility": "active",
+ "check_policy": {
+  "mode": "scheduled",
+  "target_interval": "7d",
+  "stale_after": "30d",
+  "quiet_if_no_material_change": true
+ },
+ "watch_sources": [
+  {
+   "watch_source_id": "ws39201",
+   "kind": "canonical_repo_releases",
+   "priority": "high",
+   "url": "https://github.com/0xGiddi/qnap8528/releases.atom",
+   "expected_change_types": [
+    "new_version",
+    "ts1685_support_change",
+    "fan_override_fix"
+   ]
+  },
+  {
+   "watch_source_id": "ws39202",
+   "kind": "official_release_notes",
+   "priority": "high",
+   "url": "https://www.qnap.com/api/v1/download/files?model_id=402",
+   "json_fields": [
+    "name",
+    "version",
+    "md5",
+    "published_at"
+   ],
+   "expected_change_types": [
+    "driver_source_update",
+    "new_package"
+   ]
+  },
+  {
+   "watch_source_id": "ws39203",
+   "kind": "official_docs",
+   "priority": "medium",
+   "url": "https://ubuntu.com/about/release-cycle",
+   "expected_change_types": [
+    "support_date_change",
+    "new_release"
+   ]
+  }
+ ],
+ "claims_to_monitor": [
+  {
+   "claim_id": "c12",
+   "aspect": "hardware-control",
+   "volatility": "active",
+   "materiality": "high"
+  },
+  {
+   "claim_id": "c14",
+   "aspect": "hardware-control",
+   "volatility": "active",
+   "materiality": "high"
+  },
+  {
+   "claim_id": "c8",
+   "aspect": "route-feasibility",
+   "volatility": "active",
+   "materiality": "high"
+  },
+  {
+   "claim_id": "c18",
+   "aspect": "route-feasibility",
+   "volatility": "active",
+   "materiality": "high"
+  },
+  {
+   "claim_id": "c23",
+   "aspect": "release-fit",
+   "volatility": "volatile",
+   "materiality": "medium"
+  }
+ ],
+ "branches_to_monitor": [
+  "kernel_drivers",
+  "ec_fans_leds_lcd",
+  "prior_art_logistics"
+ ],
+ "material_change_triggers": [
+  "qnap8528 release touching the TS-1685 entry or fan override",
+  "new mv14xx source package or kernel target",
+  "Ubuntu LTS support window change"
+ ]
+}

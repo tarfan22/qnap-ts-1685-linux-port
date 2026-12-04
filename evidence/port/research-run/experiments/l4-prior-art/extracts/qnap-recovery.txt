@@ -1,0 +1,1494 @@
+
+
+NAS Recovery Guide for x86-based NAS | QNAP
+
+- Sign in to QNAP account 
+
+Welcome to QNAP 
+Sign in to your QNAP account for exclusive services 
+- One-click remote connection and access with myQNAPcloud 
+- Register devices and check warranties and software licenses in seconds 
+- Enable centralized monitoring and backup across multiple NAS 
+ Sign In Create a free QNAP account Customer Service Partner Program Sign In 
+
+- Join Community 
+- 
+
+- Brand & Security 
+- Product 
+
+- 
+
+ Enterprise Storage 
+- 
+
+ Business Storage 
+- 
+
+ Creators & Home Users 
+- 
+
+ Expansion Unit 
+- 
+
+ Cloud Storage 
+- 
+
+ Networking 
+- 
+
+ Surveillance 
+- 
+
+ Expansion Accessory 
+- OS 
+
+- 
+ NAS 
+- 
+ OS 
+- 
+ APP 
+- 
+ Networking 
+- 
+ OS 
+- 
+ APP 
+- 
+ Surveillance 
+- 
+ VMS 
+- 
+ APP 
+- 
+
+ Cloud Platform 
+- Solution 
+
+- 
+
+ Enterprise 
+- 
+
+ Business 
+- 
+
+ Backup 
+- 
+
+ Security 
+- 
+
+ Surveillance 
+- 
+
+ Networking 
+- 
+
+ Media Creation 
+- 
+
+ Beginner’s Guide 
+- Support 
+- Buy 
+- Investors 
+- Sign in to QNAP account 
+ × 
+Welcome to QNAP 
+Sign in to your QNAP account for exclusive services 
+- One-click remote connection and access with myQNAPcloud 
+- Register devices and check warranties and software licenses in seconds 
+- Enable centralized monitoring and backup across multiple NAS 
+ Sign In Create a free QNAP account Customer Service Partner Program Sign In 
+
+- Join Community 
+
+- Brand & Security 
+- Product 
+- OS 
+- Solution 
+- Support 
+- Buy 
+- Investors 
+
+- 
+
+Guardians of Data Security 
+QNAP has been built for defense from day one, from the very first line of code. We follow Security-by-Design to give your digital assets a computing environment you can trust. 
+- Explore Our Brand 
+- 
+Security & Trust Center 
+- Trust Center 
+- CRA Security Reporting 
+- Product Support Status 
+- Security Advisories and Updates 
+- Report a Vulnerability 
+- Security Bounty Program 
+- NAS Security Guide 
+- Security News 
+- 
+Brand Highlights & News 
+- Awards & Reviews 
+- Customer Stories 
+- View Global Events 
+- Blog 
+- Tech Pulse 
+- 
+Find Out More 
+- Newsroom 
+- Careers 
+- Subscribe to Newsletter 
+- QNAP Community Forum 
+- 
+Contact Us 
+- Sales Inquiries 
+- Customer Service 
+- Global Offices 
+- CRA Security Reporting 
+- Report a Vulnerability 
+
+- 
+
+ Enterprise Storage 
+- 
+
+ Business Storage 
+- 
+
+ Creators & Home Users 
+- 
+
+ Expansion Unit 
+- 
+
+ Cloud Storage 
+- 
+
+ Networking 
+- 
+
+ Surveillance 
+- 
+
+ Expansion Accessory 
+
+- 
+Dual-controller NAS 
+- ES2486AFdc NEW 
+- ES1686Adc NEW 
+- ES1686dc R2 
+- View All 
+- 
+All-Flash NAS 
+- TS-h1077AFU 
+- TDS-h2489FU R2 
+- TS-h1277AFX 
+- View All 
+- 
+HDD/SSD Hybrid Storage 
+- QAI-16700 NEW 
+- TDS-h6889AXU-RP NEW 
+- TVS-h877AX 
+- View All 
+- 
+Scale-out NAS 
+- QSN-3000 
+- QSN-3050 
+- View All 
+- 
+QNAP Edge AI Storage Server 
+- QAI-16700 NEW 
+- QAI-h1290FX 
+- 
+Resource 
+- Product Comparison 
+- Guideline for Choosing and Upgrading NAS 
+- NAS Selector 
+- RAID Calculator 
+- Compatibility for NAS Migration 
+- NAS Performance 
+- QNAP Blog 
+- Virtualization Certification 
+- Customer Stories 
+- Online Demo 
+- App Center 
+- White Papers 
+- Rail Kit 
+- Submit a Feature Request 
+
+- 
+Rackmount Hybrid HDD/SSD Storage 
+- TS-h665U-RP NEW 
+- TS-h665U NEW 
+- TS-h1065eU NEW 
+- View All 
+- 
+Tower Hybrid HDD/SSD Storage 
+- TS-h865 NEW 
+- TS-h966TX NEW 
+- TS-632X 
+- View All 
+- 
+All-Flash NAS 
+- TBS-465X NEW 
+- QBoat-300 
+- TBS-h574TX 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- Guideline for Choosing and Upgrading NAS 
+- NAS Selector 
+- RAID Calculator 
+- Compatibility for NAS Migration 
+- NAS Performance 
+- QNAP Blog 
+- Virtualization Certification 
+- Customer Stories 
+- Online Demo 
+- App Center 
+- White Papers 
+- Rail Kit 
+- Submit a Feature Request 
+
+- 
+Backup & Storage 
+- TS-462A 
+- TS-262A 
+- TS-216G 
+- View All 
+- 
+USB RAID (DAS) 
+- TR-004U 
+- TR-002 
+- TR-004 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- NAS Compatibility 
+- Drive Compatibility 
+- Guideline for Choosing and Upgrading NAS 
+- Direct Attached Storage (DAS) 
+- Submit a Feature Request 
+
+- 
+SAS JBOD 
+- TL-R6020Sep-RP 
+- TL-R1620Sdc 
+- TL-R1620Sep-RP 
+- View All 
+- 
+PCIe JBOD 
+- TL-R2400PES-RP 
+- TL-R1600PES-RP 
+- TL-R1200PES-RP 
+- View All 
+- 
+USB RAID (DAS) 
+- TR-004U 
+- TR-002 
+- TR-004 
+- View All 
+- 
+SATA JBOD 
+- TL-D1600S 
+- TL-D800S 
+- TL-D400S 
+- View All 
+- 
+USB JBOD 
+- TL-R1210TC4-RP 
+- TL-D810TC4 
+- TL-R1200C-RP 
+- View All 
+- 
+Resource 
+- Storage Expansion Card 
+- NAS Compatibility 
+- Drive Compatibility 
+- Choose Ideal External Drive RAID Storage for Your Mac/PC 
+- Submit a Feature Request 
+
+- 
+QNAP Cloud Service 
+- myQNAPcloud One 
+- myQNAPcloud Storage 
+- myQNAPcloud Storage Business 
+- myQNAPcloud Object 
+- myQNAPcloud Surveillance 
+- QNAP Cloud Security, Disclaimer, and Privacy Notice 
+- 
+Cloud NAS 
+- QuTScloud for Public Cloud 
+- QuTScloud for Private Cloud 
+- 
+Resource 
+- Submit a Feature Request 
+- Unlock the Full Potential of QNAP Hybrid Cloud for Enterprise Applications 
+
+- 
+Switch 
+- 100GbE 
+- 25GbE 
+- 10GbE 
+- 2.5GbE 
+- Industrial-grade 
+- PoE (Power over Ethernet) 
+- View All 
+- 
+VPN Router 
+- Wifi 6 
+- Wired 
+- Essential 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- AMIZcloud Management Platform 
+- Submit a Feature Request 
+
+- 
+QVR Surveillance Appliance 
+- TVR-AI200 
+- View All 
+- 
+AI Video Analytics 
+- TS-AI642 
+- TVS-h674 
+- TVS-675 
+- TS-h886 
+- 
+3rd-Party VMS Storage & Virtual Servers 
+- Explore 
+- 
+Centralized Backup & Archiving 
+- TS-855eU 
+- TS-h1277AXU-RP 
+- TS-1655 
+- TS-h1886XU-RP R2 
+- 
+Resource 
+- Surveillance NAS Selector 
+- QVR Camera Compatibility List 
+- QVR Pro Camera Compatibility List 
+- QVR Surveillance Solution 
+- QVR Client 
+- Submit a Feature Request 
+- Solution Brief: How Surveillance NAS can become the best enterprise surveillance solution 
+
+- 
+Connect Storage Expansion Units 
+- QXP-40G2UC 
+- QXP-1630S-3816 
+- QXP-830S-3808 
+- View All 
+- 
+Customize Drive Usage 
+- QDA-UMP4A 
+- QDA-UMP4 
+- QDA-A2AR 
+- View All 
+- 
+Expand My Storage 
+- QM2-2P-384A 
+- QM2-2P-344A 
+- QM2-2P10G1TB 
+- View All 
+- 
+Add Network Ports 
+- QXG-10G1TD NEW 
+- QXG-25G4SF-BCM 
+- QXG-10G4SF-BCM 
+- View All 
+- 
+Add Extra Interfaces 
+- QXP-T52P 
+- QXP-T32P 
+- QXP-16G2FC 
+- View All 
+- 
+SSD 
+- SSD700D 
+- 
+Resource 
+- Product Comparison 
+- Submit a Feature Request 
+
+- 
+ NAS 
+- 
+ OS 
+- 
+ APP 
+- 
+ Networking 
+- 
+ OS 
+- 
+ APP 
+- 
+ Surveillance 
+- 
+ VMS 
+- 
+ APP 
+- 
+
+ Cloud Platform 
+
+- 
+QuTS hero 
+ Uses the Linux kernel and ZFS file system. 
+- Overview 
+- h6.0 New Features 
+- 
+QTS 
+ Uses the Linux kernel and ext4 file system. 
+- Overview 
+- 6.1 New Features 
+- Online Demo 
+- 
+QES 
+ Dual-controller NAS operating system. Uses the FreeBSD kernel and ZFS file system. 
+- Overview 
+- 
+QuTS MEGA 
+ Built on a Linux + Ceph Core with CephFS file system 
+- Overview 
+- 
+QuTScloud 
+ Cloud NAS operating system. Deployable on public clouds and local hypervisors. 
+- Overview 
+- For Public Cloud 
+- For On-Premises 
+- Online Demo 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Storage Management 
+- Qfinder Pro 
+- QuAgent 
+- Storage & Snapshots 
+- File Station 
+- DA Drive Analyzer 
+- QuObjects 
+- High Availability Manager 
+- 
+Virtualization 
+- Virtualization Station 
+- Container Station 
+- Network & Virtual Switch 
+- 
+Cloud 
+- HybridMount 
+- myQNAPcloud 
+- 
+Backup 
+- Hybrid Backup Sync 
+- HDP for Business 
+- HDP for PC/VM 
+- HDP for SaaS 
+- 
+Productivity 
+- Qsync 
+- Qsirch 
+- Qfiling 
+- QmailAgent 
+- 
+Multimedia 
+- QuMagie 
+- Plex Media Server 
+- Roon Music Server 
+- 
+Security 
+- Security Center 
+- QVPN Service 
+- QuFirewall 
+- Malware Remover 
+- 
+System Management 
+- Notification Center 
+- Q'center 
+
+- View all (A-Z) 
+- App Center 
+- Mobile Apps 
+
+- 
+Switch OS 
+ Simplifies L3 Lite and L2 network management and monitoring. 
+- Explore QSS 
+- 
+Router OS 
+ Optimizes high-speed wired/wireless networks with advanced features like NAT, VPN, and security. 
+- Explore QuRouter 
+- 
+QuCPE OS 
+ Supports VNF, customizable SD-WAN, and more. 
+- Explore QNE Network 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Security 
+- Network & Virtual Switch 
+- QVPN Service 
+- QuFirewall 
+- pfSense 
+- Security Center 
+- 
+SD-WAN 
+- QuWAN 
+- Log in to QuWAN Orchestrator 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+QVR Surveillance 
+ Flexible subscription or perpetual licensing, license-free AI and centralized management, and integrated dedicated surveillance cloud. Includes 8 free camera channels and supports up to 1,024 channels. 
+- View Overview 
+- How to Transfer Existing Licenses 
+- 
+QVR Pro 
+ Perpetual license, built-in 8 channels, expandable up to 128 channels. 
+- Learn More 
+- Plans & Pricing 
+- 
+Supports Third-Party Surveillance Systems 
+ Integrates with Milestone & Nx VMS for a seamless connection 
+- Learn More 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Management & Backup 
+- QVR Client 
+- QVR Recording Vault 
+- QVR Center 
+- 
+Smart Surveillance 
+- QVR Smart Search 
+- QVR Face 
+- QVR Human 
+- QVR DoorAccess 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Device & Access Management 
+- AMIZcloud 
+- Organization Center 
+- Log in to AMIZcloud 
+
+- See AMIZcloud FAQ 
+- Go cloud service portal 
+- Sales Inquiries 
+
+- 
+
+ Enterprise 
+- 
+
+ Business 
+- 
+
+ Backup 
+- 
+
+ Security 
+- 
+
+ Surveillance 
+- 
+
+ Networking 
+- 
+
+ Media Creation 
+- 
+
+ Beginner’s Guide 
+
+- 
+Enterprise Deployment 
+- Overview 
+- All-Flash Storage 
+- High Availability Storage 
+- Scale-Out Storage 
+- PB-Scale Storage 
+- 
+AI-powered Application 
+- Edge AI Storage Server 
+- AI RAG Storage 
+- MCP Integrated Solution 
+- From networking to storage—experience QNAP High Availability. See how 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Business Application 
+- File Server 
+- Virtualization 
+- ZFS Storage 
+- 25GbE Solution 
+- FC SAN Storage 
+- S3 Object Storage 
+- LTO Tape Archiving 
+- Predictive Disk Health Solution 
+- 
+Data Management 
+- Conversational AI Agent 
+- Central Management 
+- File backup and sync 
+- Smart Search Engine 
+- Enterprise Search with RAG 
+- Remote Access 
+- Access and Device Management 
+- Easily Backup or sync files and folders 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Solutions 
+- Centralized Enterprise Backup 
+- Backup Architecture 
+- Cloud Backup 
+- 3-2-1-1-0 Backup Rule 
+- 
+Disaster Recovery 
+- Snapshots 
+- Zero Loss Failover 
+- 
+Source 
+- PC / Server 
+- VM 
+- NAS 
+- SaaS 
+- Email 
+- QNAP x NAKIVO 
+- QNAP x Veeam 
+- Offline Backup (Airgap+) 
+- Veeam®-Certified Storage: The Ultimate On-Premises Veeam® Backup Solution 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Overview 
+- QNAP Security Commitment & Actions 
+- Secure Storage 
+- Immutable Storage 
+- Aligned with HIPAA Regulations 
+- IT/OT Security 
+- 
+Featured Tool 
+- myQNAPcloud Link 
+- Security Center 
+- QVPN Service 
+- QuFirewall 
+- Malware Remover 
+- pfSense Open-Source Firewall 
+- QuWAN SD-WAN 
+- Proxy Server 
+- MFA 
+- Long-Term Data Archiving with Immutable Storage 
+
+- Overview 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Management 
+- Video Surveillance System 
+- Client Management 
+- Active Recording Backup 
+- Surveillance Cloud 
+- Central Management System 
+- Milestone & Nx VMS Compatible Storage 
+- 
+Licensing & Resource 
+- Plans & Pricing 
+- QVR Surveillance 
+- Surveillance NAS Selector 
+- QVR Camera Compatibility 
+- QVR Developer Portal 
+- 
+AI Application 
+- QNAP x VCA Surveillance 
+- Smart Search 
+- Face Recognition 
+- Door Access Management 
+- Foot Traffic Analysis 
+- Best Video Surveillance Storage for Milestone XProtect and Nx Witness 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Networking Solution 
+- 2.5GbE 
+- 10GbE 
+- 25GbE 
+- 100GbE 
+- Network & Virtual Switch 
+- QNAP Network Deployment Solutions 
+- 
+Edge Router Solution 
+- Virtual Router 
+- 
+Network Security 
+- QuWAN SD-WAN Mesh VPN 
+- ADRA NDR Cybersecurity Solution 
+- pfSense Open-Source Firewall 
+- 
+Solutions by Use Case 
+- AV over IP Solutions 
+- Explore How ADRA NDR Helps Japanese Logistics Defend Against Targeted Ransomware 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Media Storage & Production 
+- For professional studios 
+- Content Creators 
+- 
+Highlight 
+- Adobe Users 
+- Apple Users 
+- Thunderbolt™ Solution 
+- exFAT File System 
+- Direct Attached Storage (DAS) 
+- See How Creative Professionals Worldwide Use QNAP to Optimize Their Workflow 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Get Started 
+- What is NAS 
+- What is RAID 
+- 
+Recommended 
+- 2.5GbE NAS 
+- Personal Data Backup 
+- Multimedia Center 
+- Find Your Ideal NAS in One Minute with the NAS Selector 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Technical Support 
+- Contact QNAP Customer Service 
+- Warranty Service 
+- RMA Service & Status 
+- Check Product Support Status 
+- 
+Knowledge & Community 
+- Knowledge Base 
+- User Manuals 
+- White Papers 
+- Operating System Release Notes 
+- QNAP Community Forum 
+- 
+Download 
+- Download Center 
+- App Center 
+- Mobile Apps 
+- Desktop Utilities 
+- 
+Compatibility List 
+- Drives & Peripherals 
+- Storage Expansion Enclosures 
+- QVR Surveillance 
+- QVR Pro 
+- NAS Migration 
+- 
+Resources 
+- NAS Selector 
+- Surveillance NAS Selector 
+- RAID Calculator 
+- Developer Center 
+
+- 
+eShop 
+- QNAP Official Store 
+- Configure to Order (CTO) Service 
+- Buy Accessories 
+- Buy License 
+- Buy Extended Warranty 
+- 
+Global Distributors 
+- Where to buy 
+- 
+Partners 
+- Become a Partner 
+
+- 
+Investor Relations 
+- ESG 
+- Shareholder 
+[Important Security Notice] Fake Qfinder Pro Websites Detected. Learn more > 
+
+ ×
+
+- 
+
+ Software Store
+
+- 
+
+ Warranty
+
+- 
+
+ Service Portal
+
+- 
+
+ Account Center
+
+ Sign out
+
+- FAQ
+- QTS
+- Storage
+- NAS
+
+## 
+ NAS Recovery Guide for x86-based NAS
+
+Last modified date:
+ 2025-10-07
+
+## Applicable Models
+- TS-251B, TS-251D, TS-451D, TS-451D2, TS-551
+- TS-253B, TS-453B, TS-653B, TS-253Be, TS-453Be, TS-453BT3, TS-453BU, TS-853BU, TS-1253BU
+- TS-453U, TS-853U, TS-1253U, TS-251A, TS-451A, TBS-453A, TBS-453DX, HS-453DX, TS-253D, TS-453D, TS-453DU, TS-653D, TS-253A, TS-453A, TS-653A, TS-853A, TS-453E, TS-253E
+- TS-262, TS-462, TS-264, TS-364, TS-464, TS-664, HS-264, TS-262C, TS-462C, TS-464C, TS-464C2, TS-564
+- TS-466C
+- TVS-463, TVS-663, TVS-863
+- TS-464U, TS-1264U-RP
+- TBS-464
+- TVS-471, TVS-671, TVS-871, TVS-871T, TVS-471U, TVS-871U, TVS-1271U
+- TVS-672N, TVS-872N, TVS-672X, TVS-872X, TVS-472XT, TVS-672XT, TVS-872XT, TVS-872XU, TVS-972XU, TVS-1272XU, TVS-1672XU
+- TVS-473, TVS-673, TVS-873, TVS-675, TS-873U, TS-1273U, TS-1673U
+- TVS-h474, TVS-h674, TVS-h874
+- TBS-h574TX
+- TS-677, TS-877, TS-1277, TS-877XU, TS-977XU, TS-1277XU, TS-1677XU, TS-2477XU, TS-h1277XU, TS-h1677XU, TS-h2477XU
+- TS-1685
+- TVS-ECx80, TVS-ECx80+ series, TVS-ECx80U Series
+- TVS-682, TVS-882, TVS-1282, TVS-682T, TVS-882T, TVS-1282T, TVS-882ST2, TVS-882ST3, TVS-882BR, TVS-882BRT3, TVS-951X, TVS-1282T3, TVS-1582TU, TS-883XU, TS-983XU, TS-1283XU, TS-1683XU, TS-2483XU, TS-h1283XU
+- TDS-16489U
+- TDS-16489U R2
+- TES-1885U, TES-3085U
+- TVS-h1288X, TVS-h1688X, TS-h3088XU, TS-h1886XU-RP_R2
+- TS-h987XU, TS-h1887XU, TS-h2287XU
+- TS-h3087XU
+## Overview
+This FAQ explains how to manually recover your NAS if it fails to start up. This FAQ only applies to the NAS models listed above.
+## NAS Recovery Requirements
+To recover the NAS, you will need the following:
+- An empty USB drive of at least 4 GB capacity
+- A USB keyboard
+- An HDMI™ cable, or a VGA cable
+- A Windows PC
+- A monitor
+## Recovering the NAS
+You can recover your NAS by first creating a boot disk to restore basic NAS functionality and then updating the firmware with Qfinder Pro. If any part of the recovery process fails, see Further Troubleshooting below. To recover the NAS, perform the following steps:Prepare the NAS and verify the state of the DOM
+
+- Power off the NAS.
+- Remove all drive trays.
+
+- Connect the USB keyboard to a USB port on the NAS.
+
+- If the NAS has a VGA or HDMI™ port, connect the NAS to a monitor with a corresponding HDMI™ or VGA Cable.
+- If the NAS does not have either a VGA or HDMI™ port but does have a console port, then connect the NAS to a monitor via the console port. For details see, How do I enter BIOS and Console with 3.5mm Console port?
+- Power on the NAS
+BIOS information is displayed including the version and release date of the BIOS.
+
+- Wait until the DOM (Disk-on-module) starts up.
+If the DOM fails to start up completely, then the DOM data has been corrupted and you can continue following this guide to recover the NAS.Create a USB boot drive
+
+- Download Rufus.
+- Download and install the version of Clonezilla that corresponds to the NAS model:
+
+NAS Model | Clonezilla | 
+
+- HS-453DX, TS-251D, TS-451D, TS-451D2, TS-551
+- TS-253D, TS-453D, TS-453DU, TS-653D, TS-453E, TS-253E
+- TS-251B, TS-253B, TS-453B, TS-653B, TS-253Be, TS-453Be, TS-453BT3
+- TVS-675, TS-677, TS-877, TVS-951X, TS-1277 | clonezilla-live-2.5.0-25-amd64.iso | 
+
+- TS-x77 Series, TS-x77XU Series, TS-h1277XU, TS-h1677XU, TS-h2477XU
+- TS-x83XU Series, TS-h1283XU
+- TS-1685, TES-1885U, TES-3085U
+- TS-h987XU, TS-h1887XU, TS-h2287XU, TS-h3087XU  | clonezilla-live-2.5.0-25-amd64_console.iso | 
+
+- TS-hx88X Series, TS-h3088XU | clonezilla-live-2.7.1-22-amd64.zip  | 
+
+- TS-262, TS-462, TS-662, TS-264, TS-364, TS-464, TS-664, TS-464U, TS-1264U-RP
+- TS-262C, TS-462C, TS-464C, TS-464C2, TS-564
+- TS-466C
+- TBS-464
+- TVS-h474, TVS-h674, TVS-h874
+- TBS-h574TX | clonezilla-live-20221103-kinetic-amd64.iso | 
+
+- TS-453BU, TS-853BU, TS-1253BU
+- TS-453U, TS-853U, TS-1253U, TS-251A, TS-451A, TBS-453A, HS-453DX, TS-253A, TS-453A, TS-653A, TS-853A
+- TVS-463, TVS-663, TVS-863
+- TVS-471, TVS-671, TVS-871, TVS-871T, TVS-471U, TVS-871U, TVS-1271U
+- TVS-672N, TVS-872N, TVS-672X, TVS-872X, TVS-472XT, TVS-672XT, TVS-872XT, TVS-872XU, TVS-972XU, TVS-1272XU, TVS-1672XU
+- TVS-473, TVS-673, TVS-873, TVS-675, TS-873U, TS-1273U, TS-1673U
+- TVS-ECx80 / TVS-ECx80+ series, TVS-ECx80U Series
+- TVS-682, TVS-882, TVS-1282, TVS-682T, TVS-882T, TVS-1282T, TVS-882ST2, TVS-882ST3, TVS-882BR, TVS-882BRT3, TVS-1282T3, TVS-1582TU
+- TDS-16489U
+- TDS-16489U R2
+- TS-h1886XU-RP_R2 | clonezilla-live-2.4.2-10-amd64.iso | 
+- Format the USB flash drive as FAT32:
+- Open File Explorer.
+- Go to My Computer.
+- Locate the USB flash drive.
+- Right click the USB flash drive icon.
+A context menu appears.
+- Click Format.
+The USB Format window appears.
+- Under File system, select Fat32.
+- Click Start.
+A confirmation window appears explaining that all data will be erased on the flash drive.
+
+Warning
+
+Formatting a USB flash drive will erase all its existing data. If you have data on the USB flash drive you want to preserve, copy the data to your PC first, then after formatting the USB flash drive, copy the data back.
+- Click OK.
+The USB flash drive is formatted.
+- Install Clonezilla on the USB drive:
+- Open Refus.
+
+- Under Device, select the USB drive.
+- Next to Boot selection, click Select.
+- Select the downloaded Clonezilla ISO file.
+- Click Open.
+- Click Start.
+Rufus installs Clonezilla onto the USB drive.
+- Download one of the NAS system images below corresponding to the NAS model:
+- TBS-h574TX
+- TVS-h474, TVS-h674, TVS-h874
+- TS-262, TS-462, TS-264, TS-364, TS-464, TS-664, HS-264, TS-262C, TS-462C, TS-464C, TS-464C2, TS-564
+- TS-466C
+- TS-464U
+- TS-1264U-RP
+- TBS-464
+- TS-1685
+- TS-677, TS-877, TS-1277
+- TS-877XU, TS-977XU, TS-1277XU, TS-1677XU, TS-2477XU
+- TS-h1277XU, TS-h1677XU, TS-h2477XU
+- TS-251B
+- TS-251D, TS-451D
+- TS-451D2
+- TS-551
+- TS-253B, TS-453B, TS-653B, TS-253Be, TS-453Be, TS-453BT3
+- TS-453BU, TS-853BU, TS-1253BU
+- TS-453U, TS-853U, TS-1253U
+- TS-251A, TS-451A
+- TBS-453A
+- TBS-453DX, HS-453DX
+- TS-253D, TS-453D, TS-653D
+- TS-453DU
+- TS-253E, TS-453E
+- TS-253A, TS-453A, TS-653A, TS-853A
+- TVS-471, TVS-671, TVS-871
+- TVS-871T
+- TVS-471U, TVS-871U
+- TVS-1271U
+- TVS-463, TVS-663, TVS-863, TVS-863+
+- TVS-472XT, TVS-672XT, TVS-872XT
+- TVS-672N, TVS-872N, TVS-672X, TVS-872X
+- TVS-675
+- TVS-872XU, TVS-972XU, TVS-1272XU, TVS-1672XU
+- TVS-473, TVS-673, TVS-873
+- TVS-473e, TVS-673e, TVS-873e
+- TS-873U, TS-1273U, TS-1673U
+- TVS-ECx80, TVS-ECx80+ Series
+- TVS-ECx80U Series
+- TVS-682, TVS-882, TVS-1282
+- TVS-682T, TVS-882T, TVS-1282T
+- TVS-882ST2, TVS-882ST3
+- TVS-882BR, TVS-882BRT3
+- TVS-951X
+- TVS-1282T3
+- TS-883XU, TS-983XU, TS-1283XU-RP, TS-1683XU-RP, TS-2483XU-RP
+- TS-h1283XU-RP
+- TVS-1582TU
+- TDS-16489U (QTS)
+- TES-1885U, TES-3085U
+- TVS-h1288X, TVS-h1688X
+- TS-h3088XU
+- TS-h1886XU-RP_R2
+- TS-h987XU, TS-h1887XU, TS-h2287XU 
+- TS-h3087XU 
+- Rename the NAS sytem image file to "dom.img"
+- Copy the NAS system image file to the root folder of USB drive.Use the USB boot drive to recover the corrupted DOM
+
+- Power off the NAS.
+- Connect the USB boot drive to a USB port on the NAS.
+- Power on the NAS.
+- Press the delete key to enter the BIOS page when the enter setup prompt appears on the monitor connected to the NAS.
+The BIOS page appears.
+- Use arrow keys to navigate to the Boot tab.
+- Under Boot Option Priorities > Boot Option #1, specify your USB flash drive. If your NAS has UEFI-based BIOS (for example the HS-453DX, TVS-951X, TVS-h1288X, TVS-h1688X, or TS-h3088XU) then select the UEFI version of your USB flash drive.
+
+Warning
+Do not select USB DISK MODULE. 
+Selecting the UEFI version of your USB drive for UEFI-based BIOS:
+
+- Use the arrow keys to navigate to the Save & Exit tab.
+- Under Save Options, select Save Changes and Exit and press enter.
+
+The NAS will start up using your USB drive, and the Clonezilla options page appears.
+- Select the Clonezilla boot option:
+- If your monitor is connected to the NAS via a com port, then select Clonezilla Live (Serial Console).
+
+- If your monitor is connected to the NAS via an HDMI™ or VGA cable, then select Clonezilla Live (Default settings, VGA 800x600).
+
+- If the Choose language page appears, select your language.
+
+- If the Configuring console-data display page appears, select Don't touch keymap.
+
+- When the Start Clonezilla page appears, select Enter_shell.
+The Chose mode page appears.
+- Select cmd.
+An Ubuntu terminal appears.
+- View NAS partitions by entering the following commands:
+sudo su
+fdisk –lThe partitions present depend on the NAS model:
+- TS-251A, TS-253E, TS-451A, TBS-453A, TS-551, TBS-453DX, HS-453DX, TS-262, TS-462, TS-662, TS-264, TS-464, TS-664, TS-464U, TS-1264U-RP, TS-x62C, TS-x64C, TBS-464:
+Partition | Description | 
+/dev/sda | The USB boot device | 
+/dev/mmcblk0 | The DOM (Disk On Module) | 
+- TS-251B, TS-253B, TS-453B, TS-653B, TS-253Be, TS-453Be:
+Partition | Description | 
+/dev/sda | The USB boot device | 
+/dev/mmcblk1 | The DOM (Disk On Module) | 
+- All other NAS models:
+Partition | Description | 
+/dev/sda | The USB boot device | 
+/dev/sdb | The DOM (Disk On Module) drive. The storage capacity of the DOM depends on the NAS model:
+- TDS-16489U R2 / TES-1885U / TES-3085U: 3.9 GB
+- TVS-h1288X/TVS-h1688X/TS-h3088XU: 4.64 GB
+- TVS-675: 4.7 GB
+- All other models: 492 MB | 
+
+- Enter the following command:
+cd /lib/live/mount/medium/
+- Enter the following command depending on your NAS model:
+- TS-251A, TS-253E, TS-451A, TBS-453A, TS-551, TBS-453DX, HS-453DX, TS-262, TS-462, TS-662, TS-264, TS-464, TS-664, TS-464U, TS-1264U-RP, TS-x62C, TS-x64C, TBS-464:
+cp dom.img /dev/mmcblk0
+- TS-251B, TS-253B, TS-453B, TS-653B, TS-253Be, TS-453Be, TS-453BT3:
+cp dom.img /dev/mmcblk1
+- TVS-h1288X, TVS-h1688X, TS-h3088XU:
+cp dom.img /dev/sda
+- All other NAS models:
+cp dom.img /dev/sdb
+- The NAS system image is copied to the NAS DOM.
+- After the NAS system image is copied to the NAS DOM, restart the NAS with the following command:
+reboot
+- Remove the USB drive.
+The NAS starts up correctly and Qfinder Pro can now find your NAS. Install the latest firmware version on your NAS with Qfinder Pro
+
+- Download and install Qfinder Pro.
+- Open Qfinder Pro.
+- Locate your NAS in the device list.
+
+Tip
+For details on using Qfinder Pro, see Qfinder Pro Help.
+- Right click on your NAS.
+- Select Update Firmware.
+The Update Firmware window opens.
+- Select Automatically update the firmware to the latest version.
+
+- Click Start.
+The NAS firmware will be updated to the latest version.Install hard drives
+
+- After the firmware is updated, perform the following steps to install hard drives:
+- Attach the hard drives to the drive trays.
+- Insert the drive trays into the NAS.
+For details on installing hard drives, see the NAS User Guide available for download from Download Center.
+- If the hard drives are not new, the firmware must be updated again while the hard drives are installed. For details, see Updating the NAS Firmware Using Qfinder Pro in How to search and manage a QNAP NAS using Qfinder Pro.
+- If the hard drives are new, you can continue to initialize the NAS. For details on initializing QTS or QuTS hero on your NAS, see the following:
+- QuTS hero Initialization (5.0.x)
+- QTS Initialization (5.0.x) 
+## Further Troubleshooting
+- If the NAS BIOS failed to display:
+Your NAS needs to be physically serviced by a qualified hardware technician.
+- If the steps of this guide could not be successfully completed:
+Your NAS needs to be physically serviced by a qualified hardware technician.
+- If you were able to install the latest firmware version on your NAS with Qfinder Pro but after installing the hard drives, the NAS will not boot up:
+The hard drives are faulty and need to be replaced. A NAS will fail to start up if the hard drives are faulty.
+## Further Reading
+Firmware Recovery Guide
+What to do if Firmware update is stuck?
+Why won't my NAS boot after a firmware update?
+What can I do if I can not access my NAS after firmware update?
+What do I do if there was a power failure or network disconnection during a firmware update?
+
+Was this article helpful?
+
+ Yes.
+ No.
+
+ 48% of people think it helps.
+
+Thank you for your feedback.
+
+Still need help?
+
+Post your question in QNAP Community. QNAP staff and experienced users will reply.
+
+ Ask the Community
+
+Please tell us how this article can be improved:
+
+- 
+
+ The article is missing important information 
+
+- 
+
+ The article's solutions do not work
+
+- 
+
+ The article is too complicated
+
+- 
+
+ The article contains incorrect information
+
+- 
+
+ The article is out-of-date
+
+If you want to provide additional feedback, please include it below.
+
+Feedback here helps us improve this article. We can't reply to messages sent through this form.
+
+How can we improve this article?
+
+Feedback here helps us improve this article. We can't reply to messages sent through this form.
+
+ List price
+
+Choose specification
+
+ Show more
+ Less
+
+- 
+ Get to know us
+
+- About QNAP
+
+- Technical Partners
+
+- Newsroom
+
+- Career
+
+- Contact QNAP
+
+- 
+ Other QNAP websites
+
+- QNAP software store
+
+- Accessories Store
+
+- myQNAPcloud
+
+- IEI Products
+
+- 
+ Support
+
+- Customer Service
+
+- Knowledge Base
+
+- Security Advisory
+
+- Warranty Terms and Conditions
+
+- QNAP RMA Service
+
+- Out-of-Warranty RMA Service Terms and Conditions
+
+- Technical Support
+
+- Surveillance NAS Selector
+
+- 
+ Resources
+
+- Download Center
+
+- Product Support Status
+
+- QNAP Community
+
+- GPL Source
+
+- Developers
+
+- Cloud Service
+
+- QNAP Blog
+
+- 
+
+ Connect with us
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+ Subscribe to Security Advisories & News
+
+ Global - English
+
+Copyright ©2026 QNAP Systems, Inc. All Rights Reserved. 
+
+- Translation Disclaimer
+
+- Privacy Policy 
+
+- Terms of Use
+
+- Information Security Policy
+
+ ×
+
+Choose Your Country or Region
+
+- 
+
+Asia
+
+- 
+
+ ASEAN
+ / English
+
+- 
+
+ Australia
+ / English
+
+- 
+
+
+- 
+
+
+- 
+
+ India
+ / English
+
+- 
+
+
+- 
+
+ 대한민국
+ / 한국어
+
+- 
+
+ Middle East
+ / English
+
+- 
+
+ Philippines
+ / English
+
+- 
+
+
+- 
+
+ ไทย
+ / ไทย
+
+- 
+
+ Việt Nam
+ / Tiếng Việt
+
+- 
+
+Europe
+
+- 
+
+ Česká Republika
+ / Čeština
+
+- 
+
+ Danmark
+ / Dansk
+
+- 
+
+ France
+ / Français
+
+- 
+
+ Deutschland
+ / Deutsch
+
+- 
+
+ Greece
+ / English
+
+- 
+
+ Magyarország
+ / Magyar
+
+- 
+
+ Italia
+ / Italiano
+
+- 
+
+ Nederland
+ / Nederlands
+
+- 
+
+ Polska
+ / Polski
+
+- 
+
+ Portugal
+ / Português
+
+- 
+
+ España
+ / Español
+
+- 
+
+ Sverige
+ / Svenska
+
+- 
+
+ Türkiye
+ / Türkçe
+
+- 
+
+ United Kingdom
+ / English
+
+- 
+
+America
+
+- 
+
+ América Latina
+ / Español
+
+- 
+
+ Brasil
+ / Português
+
+- 
+
+ Canada
+ / English
+
+- 
+
+ Canada
+ / Français
+
+- 
+
+ United States
+ / English
+
+- 
+
+Global
+
+- 
+
+ Global
+ / English
+
+ Hello ,
+
+Welcome! You can start using a variety of QNAP member services.
+
+- 
+
+ Software Store
+
+Get licenses for advanced features from our Software Store.
+
+- 
+
+ Warranty
+
+If you need a longer warranty, you can purchase QNAP Extended Warranty Service (QEWS) for additional coverage.
+
+- 
+
+ Service Portal
+
+If you have any further questions about QNAP products or solutions, contact customer service through the Service Portal.
+
+ ×
+
+

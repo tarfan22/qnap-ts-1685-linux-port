@@ -1,0 +1,679 @@
+
+
+ Natives Linux auf QNAP-NAS installieren | ComputerBase Forum
+
+ Zum Inhalt
+
+ Hauptmenü
+
+- Ticker
+
+- Tests
+
+- Themen
+
+- Downloads
+
+- Preisvergleich
+
+- Forum
+
+- Apps
+
+- Arbeitsspeicher
+
+- Audio/Video/Foto
+
+- Betriebssysteme
+
+- Gaming
+
+- Gehäuse
+
+- Grafikkarten
+
+- In eigener Sache
+
+- Internet
+
+- Kühlung
+
+- Mainboards
+
+- Mäuse
+
+- Mobilität
+
+- Monitore
+
+- Netzpolitik
+
+- Netzteile
+
+- Notebooks
+
+- PC-Systeme
+
+- Prozessoren
+
+- Smart Home
+
+- Smartphones
+
+- Storage
+
+- Tablets
+
+- Tastaturen
+
+- Wearables
+
+- Wirtschaft
+
+- Alle Themen
+
+ Anmelden
+
+ Registrieren
+
+ Aktuelles
+
+ Suche
+
+## Suche
+
+ Überall
+Themen
+Dieses Forum
+Dieses Thema
+
+ Nur Titel durchsuchen
+
+ Sortieren nach:
+
+- Relevanz
+
+- Datum
+
+ Von:
+
+ Suche
+ Erweiterte Suche…
+
+- GTA 6
+
+- Podcast
+
+- DLSS 5
+
+- RAMageddon
+
+- RTX 5000 „Deals“
+
+- RX 9000 „Deals“
+
+- Ideale Gaming-PCs
+
+- GPU-Rangliste
+
+- 
+
+ Aktuelles
+
+ Neue Beiträge
+
+ Neueste Aktivitäten
+
+- 
+
+ Leserartikel
+
+- 
+
+ Regeln
+
+ Menü
+
+ Anmelden
+
+ Registrieren
+
+App installieren
+ Installieren
+
+So wird die App in iOS installiert
+
+ Folge dem Video um zu sehen, wie unsere Website als Web-App auf dem Startbildschirm installiert werden kann.
+
+ Anmerkung: Diese Funktion ist in einigen Browsern möglicherweise nicht verfügbar.
+
+- 
+
+ Foren
+
+- 
+
+ Massen- und Netzwerkspeicher
+
+- 
+
+ Netzwerkspeicher (NAS)
+
+Du verwendest einen veralteten Browser. Es ist möglich, dass diese oder andere Websites nicht korrekt angezeigt werden.
+Du solltest ein Upgrade durchführen oder einen alternativen Browser verwenden.
+
+## Natives Linux auf QNAP-NAS installieren
+
+- 
+
+ Ersteller
+
+ Holzohrwascherl
+
+- 
+
+ Erstellt am
+
+ 18. Januar 2022
+
+## Holzohrwascherl
+
+ Lt. Junior Grade
+
+ Registriert
+ Juli 2020
+
+ Beiträge
+ 261
+
+- 
+
+ 18. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #1
+
+Hallo Auskenner,
+
+ich würde gerne ein modernes Linux (Debian oder Ubuntu) auf ein QNAP-NAS TS-453D installieren. Und zwar nicht in einer virtuellen Maschine, sondern nativ, anstatt des QTS 4.x.
+
+Frage: Hat hier mit einem solchen Vorhaben bereits Erfahrungen oder kennt Links? Ich finde nichts einigermaßen Aktuelles.
+
+## madmax2010
+
+ Fleet Admiral
+
+ Registriert
+ Juni 2018
+
+ Beiträge
+ 38.907
+
+- 
+
+ 18. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #2
+
+Hast du den Wikiartikel gelesen / dort ins forum geschaut?
+
+https://wiki.qnap.com/wiki/Debian_Installation_On_QNAP
+
+ist zwar recht alt, aber nicht komplett invalide
+
+X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*
+
+- 
+
+Reaktionen:
+
+ Asghan
+
+ A 
+
+## AAS
+
+ Commander
+
+ Registriert
+ Juni 2007
+
+ Beiträge
+ 2.862
+
+- 
+
+ 18. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #3
+
+ madmax2010 schrieb:
+
+ Hast du den Wikiartikel gelesen / dort ins forum geschaut?
+
+https://wiki.qnap.com/wiki/Debian_Installation_On_QNAP
+
+ist zwar recht alt, aber nicht komplett invalide
+
+Zum Vergrößern anklicken....
+
+Geht bei den neuen QNAP NAS nicht mehr,
+
+die machen eine Firmware-Prüfung am Anfang.
+
+ Ergänzung (18. Januar 2022)
+
+ Holzohrwascherl schrieb:
+
+ Frage: Hat hier mit einem solchen Vorhaben bereits Erfahrungen oder kennt Links? Ich finde nichts einigermaßen Aktuelles.
+
+Zum Vergrößern anklicken....
+
+Jup hab 16 bezahlte Arbeitsstunden investiert, ein Ding der Unmöglichkeit mit neuen Modellen.
+
+nas@ubuntu: TR-3960X, 192GB DDR4 RAM, 6*10TB (ZFS), 12TB NVMe, 2* Arc B50 Pro 16GB
+
+mobile@win11: i7-1270p, 32GB DDR4, 1TB NVMe
+
+desktop@win11: Ryzen 5900X, 64 GB DDR4, RX 9070 16GB, 16TB HDD, 8TB SATA SSD, 2TB NVMe
+
+ki-ws@ubuntu: i7-12700, 64GB DDR4, Radeon Instinct Mi50 32GB HBM2
+
+## Holzohrwascherl
+
+ Lt. Junior Grade
+
+Ersteller dieses Themas
+
+ Registriert
+ Juli 2020
+
+ Beiträge
+ 261
+
+- 
+
+ 18. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #4
+
+Ach, kacke. Die Hardware ist recht gut, aber der Rest ist … Meine Tastatur spinnt …
+
+ Ergänzung (18. Januar 2022)
+
+Weiss jemand, bis zu welchen Modellen das noch möglich war?
+
+ Ergänzung (18. Januar 2022)
+
+ madmax2010 schrieb:
+
+ Hast du den Wikiartikel gelesen / dort ins forum geschaut?
+
+Zum Vergrößern anklicken....
+
+Ja, den Artikel kenne ich. Ich habe aber keine Ahnung, ob das mit aktuellen Modellen auch noch funktioniert.
+
+Ich gabe es drei Mal nicht geschafft, mich für das englische Forum zu registrieren, Endlosschleife.
+
+ Ergänzung (18. Januar 2022)
+
+ AAS schrieb:
+
+ Jup hab 16 bezahlte Arbeitsstunden investiert, ein Ding der Unmöglichkeit mit neuen Modellen.
+
+Zum Vergrößern anklicken....
+
+Schade, dank dir herzlich für die schnelle Antwort.
+
+## Uridium
+
+ Commander
+
+🎅Rätsel-Elite ’10
+
+ Registriert
+ Juni 2005
+
+ Beiträge
+ 2.668
+
+- 
+
+ 18. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #5
+
+ AAS schrieb:
+
+ die machen eine Firmware-Prüfung am Anfang.
+
+hab 16 bezahlte Arbeitsstunden investiert
+
+Zum Vergrößern anklicken....
+
+Warum genau geht es nicht? Kann man von externen Medien booten? Kommt man ins BIOS?
+
+🐧 ArchLinux
+
+## Holzohrwascherl
+
+ Lt. Junior Grade
+
+Ersteller dieses Themas
+
+ Registriert
+ Juli 2020
+
+ Beiträge
+ 261
+
+- 
+
+ 19. Januar 2022
+
+- 
+
+- 
+
+- 
+
+ #6
+
+Heute probiert und kein Erfolg.
+
+Man kommt ins BIOS, kann dort die Bootreihenfolge dauerhaft ändern, aber das NAS bootet nicht vom USB-Stick. Bei mir zumindest nicht.
+
+Ich werde in den nächsten Tagen weiter versuchen, viell. habe ich etwas übersehen.
+
+Siehe https://forum.qnapclub.de/thread/59...onell-zu-nutzen-diy/?postID=424719#post424719
+
+ E 
+
+## ebc^BIOHAZARD
+
+ Ensign
+
+ Registriert
+ Okt. 2013
+
+ Beiträge
+ 131
+
+- 
+
+ 28. März 2022
+
+- 
+
+- 
+
+- 
+
+ #7
+
+Interessante Fragestellung. Gewisse Fertigbau-NAS sind besser für native Linux-Installationen geeignet, wie zum Beilspiel Terramaster. Bei anderen NAS-Herstellern wie QNAP war dies bei älteren NAS noch einfacher möglich (z.B. TS-109), was ich damals auch selber gemacht hatte, bei neuen Modellen geht es aber anscheinend nicht mehr. Bei Synology habe ich genau den umgekehrten Weg gewählt und das Synology-OS auf nativer Hardware wie meinem PC installiert (XPEnology).
+
+Allerdings konnte ich auf meiner - noch relativ aktuellen - TVS-873e von einem USB-Stick booten, siehe dieser QNAP-Club-Forumeintrag. Allerdings versuchte ich nicht, ein Linux zu installieren, sondern zwecks Datenrettung ein Live-Linux zu booten, was geklappt hat. Wird wohl immer schwieriger, da die Hersteller ihre NAS zunehmen zunageln und keine anderen Systeme zulassen wollen...
+
+Evtl. musst du schauen, dass du einen UEFI-Bootstick statt BIOS erstellst, damit du booten kannst?
+
+Gruss BIOHAZARD
+
+"Hilf und dir wird geholfen."
+
+ Du musst dich einloggen oder registrieren, um hier zu antworten.
+
+## Ähnliche Themen
+
+- 
+
+ Artikel
+
+ Leserartikel
+
+ Drei 4-Bay-NAS im Praxiseindruck: QNAP TS-464, TerraMaster F4-425 Plus und ASUSTOR AS5404T
+
+- Azghul0815
+
+- 24. Mai 2026
+
+- Netzwerkspeicher (NAS)
+
+ Antworten
+ 15
+
+ Aufrufe
+ 3.983
+
+ 10. Juni 2026
+
+ Azghul0815
+
+ Z 
+
+ Leserartikel
+
+ [QNAP TS-453D] QTS adee OnlyContainers juhee
+
+- ###Zaunpfahl###
+
+- 17. Oktober 2026
+
+- Netzwerkspeicher (NAS)
+
+ Antworten
+ 2
+
+ Aufrufe
+ 1.120
+
+ 17. Oktober 2026
+
+ ###Zaunpfahl###
+
+ Z 
+
+ Y 
+
+ Spiele auf NAS installieren
+
+- yamaharacer
+
+- 1. Juni 2020
+
+- Netzwerkspeicher (NAS)
+
+ Antworten
+ 14
+
+ Aufrufe
+ 6.413
+
+ 1. Juni 2020
+
+ von Schnitzel
+
+ V 
+
+ Origin Games auf dem NAS installieren
+
+- Vegas1122
+
+- 25. Juni 2017
+
+- Online
+
+ Antworten
+ 6
+
+ Aufrufe
+ 2.687
+
+ 25. Juni 2017
+
+ Vegas1122
+
+ V 
+
+ R 
+
+ Spiele / Anwendungen auf NAS installieren
+
+- Raketensofa
+
+- 9. Januar 2014
+
+- Netzwerkspeicher (NAS)
+
+ Antworten
+ 16
+
+ Aufrufe
+ 25.460
+
+ 10. Januar 2014
+
+ IndianaX
+
+ Teilen:
+
+ Facebook
+
+ X (Twitter)
+
+ Bluesky
+
+ Reddit
+
+ WhatsApp
+
+ E-Mail
+
+ Teilen
+
+ Link
+
+- 
+
+ Foren
+
+- 
+
+ Massen- und Netzwerkspeicher
+
+- 
+
+ Netzwerkspeicher (NAS)
+
+   Nichts mehr verpassen!
+ Erhalte eine Push-Benachrichtigung (oder einen Newsletter) bei Erscheinen neuer Tests und Berichte: Jetzt anmelden!
+
+   Warum Werbebanner?
+ ComputerBase berichtet unabhängig und verkauft deshalb keine Inhalte, sondern Werbebanner. Mehr erfahren!
+
+ ComputerBase Pro
+ ComputerBase Pro ist die werbefreie, schnelle, flexible und zugleich faire Variante von ComputerBase. Mehr dazu!
+
+- Feeds
+
+- Discord
+
+- Bluesky
+
+- Facebook
+
+- Google News
+
+- Instagram
+
+- Mastodon
+
+- X
+
+- YouTube
+
+ Einstellungen und
+ Layout-Umschalter
+ Probleme mit einem
+ Werbebanner?
+
+ © 1999–2026 ComputerBase GmbH
+
+- Impressum
+
+- Kontakt
+
+- Mediadaten
+
+- Vertrag widerrufen
+
+- Vertrag kündigen
+
+- Barrierefreiheit
+
+- Datenschutz
+
+- Cookies & Tracking
+
+ Zurück
+
+ Oben
+
+ Die Zustimmung zu Werbung und Tracking wurde erteilt.
+ Zustimmung widerrufen
+
+## Willkommen auf ComputerBase!
+ Anmelden
+
+## Mit Werbung weiterlesen
+
+Besuche ComputerBase wie gewohnt mit Werbung und Tracking. Die Zustimmung ist jederzeit widerrufbar.
+ Akzeptieren und weiter
+
+Details im Privacy Center und in der Liste unserer Partner. Ein Widerruf ist möglich in der Datenschutzerklärung.
+
+Dieser Dialog konnte nicht vollständig geladen werden, eine Zustimmung gilt daher nur vorläufig. Blockiert ein Browser-Add-on Third-Party-Scripte?
+
+## … oder ComputerBase Pro bestellen
+
+Nutze ComputerBase ohne Werbebanner, Video-Ads und Werbetracking schon für 4 €/Monat oder 36 €/Jahr.
+ Mehr zu ComputerBase Pro
+
+Bereits Pro-Nutzer? Hier anmelden.
+
+Tracking: Wir und unsere 177 Partner verarbeiten personenbezogene Daten, indem wir mit auf Ihrem Gerät gespeicherten Informationen (z. B. eindeutige Kennungen in Cookies) ein Nutzungsprofil erstellen, um z. B. Anzeigen zu personalisieren. Verarbeitungszwecke: Genaue Standortdaten und Abfrage von Geräteeigenschaften zur Identifikation, Informationen auf einem Gerät speichern und/oder abrufen, Personalisierte Anzeigen und Inhalte, Anzeigen- und Inhaltsmessungen, Erkenntnisse über Zielgruppen und Produktentwicklungen.
+
+ Impressum
+ Kontakt
+ Datenschutz
+
+

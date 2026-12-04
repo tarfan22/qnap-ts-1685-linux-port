@@ -1,0 +1,225 @@
+# DS1812+ hardware monitoring and OMV integration — 2026-09-23
+
+> Publication copy: network addresses, MACs, serials, UUIDs and host identities
+> are anonymized examples. Historical validation refers to the original lab
+> artifacts; configure and validate your own hardware before use.
+
+Historical pre-rebuild observations follow. For the current separate OS RAID1
+and data RAID6 installation and subsequent live checks, see the
+[OS separation execution log](ds1812-os-separation-plan.md).
+
+## Result
+
+Live Debian 13 / OMV 8.5.9-1 now monitors all eight SATA disks and both CPU
+cores, checks both rear fans, and records disk I/O. No reboot was used.
+The RAID still reports eight members with resync frozen.
+
+OMV's File Systems RPC now returns the existing 16.09 TiB EXT4 filesystem
+mounted at / (3.66 TiB used, 23%). Interfaces returns LAN1/enp1s0 and
+LAN2/enp2s0. LAN1 remains DHCP 192.0.2.4/23 with sticker MAC
+02:00:00:00:00:01. LAN2 is registered but not assigned an address.
+
+Repeatable setup and offline tests:
+[post-install tools](../scripts/ds1812/postinstall/README.md).
+The existing LED helper has additional interface regression tests.
+
+## Hardware inventory and limits
+
+| Item | Evidence and configuration |
+| --- | --- |
+| CPU cores | Native coretemp sensors, approximately 49–52°C during checks, hardware critical limit 100°C. Collectd stores both core readings; Monit warns at 80°C or a critical flag. |
+| Disks | Eight WD30EFRX 3 TB SATA disks, 29–32°C; each passes SMART health and the new short self-test. |
+| Rear fans | Factory fan 1/2 feedback is ICH GPIO37/36. Both are already GPIO inputs and produced approximately 50–52 transitions per one-second sample. |
+| Fan speed | Factory microcontroller protocol uses V duty / W frequency for system fans and X/Y for CPU-fan-capable variants. No speed command was sent; existing cooling remains. No automatic fan curve is installed. |
+| Board temperature | IT8728F at 0x6c0 is detected, but its channels return -128°C and invalid fan values under the native driver. Not exposed as usable temperature/fan telemetry. |
+| Power button | ACPI Power Button and Sleep Button input devices exist. OMV's selected power-button setting is nothing; logind now consistently uses HandlePowerKey=ignore. Physical button response was not tested. |
+| Green bay LEDs | Previously restored service remains enabled. Presence, not health; no failure/amber automation was added. |
+| LAN LEDs | Existing hardware handling preserved. |
+| STATUS / ALERT / buzzer / reset | Not newly driven or tested by these tools. No claim of automatic chassis alarm indication. |
+| RAID monitoring | mdmonitor already running; now explicitly logs events to syslog. No resync/scrub/reshape triggered. |
+| CPU frequency | No governor forced; OMV's existing empty cpufreqgovernor preserved. |
+| Watchdog / shutdown | Existing system behaviour preserved; no watchdog experiment or software shutdown test. |
+
+Factory synobios.ko provides the fan mapping:
+CedarviewGetFanStatusMircopWithGPIO at 0x59b0 maps fans 1–4 to GPIO37,36,18,30.
+DS1812p's module metadata specifies two fans. The model's operations table
+references this function. GetFanStatusMircopWithGPIOCommon at 0x5920 samples
+GPIO levels. Our checker requires transitions to avoid declaring a stuck-low
+input healthy; it deliberately reports rotation rather than uncalibrated RPM.
+The same factory module was hashed in the earlier
+[LED investigation](ds1812-leds-2026-09-23.md).
+
+The IT87 probe first failed on an ACPI resource reservation. DSDT inspection
+showed RTIO reserves 0x6c0–0x6df but names fields at offsets 0,4,10,14,16,
+outside the driver's index/data registers at offsets 5/6. A driver-specific
+conflict override allowed a bounded probe; the readings were invalid and
+the driver was unloaded. No module option, forced chip ID, PWM tuning,
+temperature scaling, or ACPI-global override was persisted. This does not
+establish that the physical sensor is defective, only that the observed
+native-driver values are unsuitable for monitoring.
+
+References:
+[Linux IT87 documentation](https://docs.kernel.org/hwmon/it87.html),
+[native driver](https://github.com/torvalds/linux/blob/v6.12/drivers/hwmon/it87.c),
+[Synology DS1812+ installation guide](https://global.download.synology.com/download/Document/Hardware/HIG/DiskStation/12-year/DS1812%2B/enu/Syno_QIG_18bay_enu.pdf).
+
+## SMART configuration and evidence
+
+Initially SMART was disabled in OMV, its device/schedule lists were empty,
+and smartmontools.service was inactive. The disks themselves already
+supported and enabled SMART.
+
+Configured via OMV's Smart RPC, not by editing generated smartd.conf:
+30-minute polling, standby skip, temperature delta 5°C, informational
+threshold 45°C, critical threshold 50°C. All eight entries use ATA by-id
+paths. USB boot media is excluded; OMV can list it with BAD_STATUS because
+its USB bridge lacks meaningful SMART, which is not a failed data disk.
+
+Weekly short tests are Sundays at 20:00–23:00, two bays per hour. Extended
+tests are at 01:00 on days 8–15 for bays 1–8, one disk per day. Reported
+extended durations are 387–400 minutes. All schedules use LOCAL_TIMEZONE.
+The short and extended windows do not overlap.
+
+| Bay | Serial suffix (WD-) | Approx. power-on hours | ATA errors / CRC baseline |
+| --- | --- | ---: | --- |
+| 1 | DISK-SERIAL-07 | 87113 | 0 / 0 |
+| 2 | DISK-SERIAL-08 | 87102 | 0 / 0 |
+| 3 | DISK-SERIAL-06 | 87092 | 0 / 0 |
+| 4 | DISK-SERIAL-05 | 87105 | 0 / 0 |
+| 5 | DISK-SERIAL-04 | 87104 | 0 / 0 |
+| 6 | DISK-SERIAL-03 | 49703 | 13 / 5 |
+| 7 | DISK-SERIAL-01 | 49701 | 13 / 5 |
+| 8 | DISK-SERIAL-02 | 49703 | 13 / 5 |
+
+All eight have zero reallocated, pending and offline-uncorrectable sectors.
+Bays 6–8 retain historical IDNF ATA errors at about 14314–14315 power-on hours,
+well before the current readings; do not erase or ignore their baseline.
+No recent test failure was reported. New non-captive short tests were started
+at approximately 16:04 local time; all eight completed without error by 16:06.
+For drives above 65535 power-on hours, the self-test log's lifetime-hours field
+wraps; this explains the 215xx values next to current 87xxx-hour attributes.
+No new extended test was run during this session.
+
+SMART health passing does not certify the absence of all disk faults.
+Official behaviour: [OMV SMART documentation](https://docs.openmediavault.org/en/8.x/administration/storage/smart.html).
+
+## Persistent monitoring
+
+The helper never writes fan control or GPIO registers. It validates DMI,
+PCI identity, GPIO base and mode before reading feedback. A dedicated
+systemd sampler runs every 30 seconds and atomically writes timestamped
+status under /run/ds1812-hardware. Monit checks the cached result and fails
+stale results older than 90 seconds; three consecutive failures alert.
+
+Direct execution under Monit was initially rejected because Debian restricts
+Monit to CAP_DAC_READ_SEARCH/CAP_NET_RAW/CAP_SYS_PTRACE. That policy remains.
+The isolated sampler receives raw-I/O and PCI-read capabilities. Both the
+sampler timer and Monit checks were verified live.
+
+Collectd sensors configuration is recreated by a custom 90ds1812-sensors.sls
+extension after OMV's config-directory cleanup, before collectd starts.
+Both temperature RRD files exist under sensors-coretemp-isa-0000.
+Official Diskstats supplies disk I/O graphs. Repeated OMV deploys preserved
+the custom sensor and Monit configuration.
+
+External notifications are **not configured**: email was disabled with no
+server/sender/recipient. Local monitoring and logging work, but SMTP or another
+delivery route must be configured and tested before claiming external alerts.
+
+## File Systems and Interfaces repairs
+
+The legacy LVM executable in the ramdisk created
+/dev/mapper/vg1000-lv as a second block node (major253/minor0), while modern
+udev also created /dev/dm-0. OMV uses realpath to derive a sysfs name, so it
+tried /sys/class/block/mapper/vg1000-lv/size and failed.
+
+The repair checks both nodes' major/minor numbers and the kernel mapper name,
+then atomically replaces only the alias directory entry with a relative
+symlink to the canonical dm device. It never opens the block device for
+writing. A service runs before OMV after subsequent boots; its cold-boot
+execution remains untested. The installed/live repair is verified.
+
+Because root and the existing data occupy one filesystem, the official
+ShareRootFs plugin registers that filesystem in OMV. It appears mounted,
+available, used, and protected from normal destructive GUI actions.
+No additional share, remount, filesystem creation, or permission rewrite
+was performed. [Official plugin list](https://docs.openmediavault.org/en/8.x/plugins/available/index.html).
+
+The interface database was empty despite the bootstrap network connection.
+Both physical LAN ports were imported using Network.setEthernetIface. The
+custom DHCP identity YAML preserves the existing reservation, while the
+sticker .link stays in force. Network deploy was detached with a 180-second
+fallback timer. A new SSH connection confirmed OMV netplan had taken over,
+LAN1 was routable at .4, gateway/DNS were .1, and DHCP identity was the MAC.
+The fallback timer was then stopped.
+
+User edits to hostname/domain and related pending modules were preserved;
+the stored hostname/domain differed from the running hostname. The scripts only deploy explicitly selected modules.
+
+## Replay validation
+
+The post-install runner backs up OMV XML, dirty-module state, relevant config
+files, keys and installed helpers before changes. It covers the earlier OMV
+migrations, PHP/nginx regeneration, headless blacklist, clock/power-policy
+deployment, LED installation, and these monitoring/filesystem/network repairs.
+
+A replay exposed an OMV/Monit readiness race: Salt attempted
+monit monitor php-fpm before /run/monit.sock was ready after restart.
+Systemd startup now waits for the control socket. Reload records the old
+socket identity, requests reload, and waits for a newly created accepting
+socket (up to 30 seconds) before dependent deploy steps. This retains Monit's
+existing capability restrictions. Live reload and repeated PHP/nginx/Monit
+deployment verified the readiness fix.
+
+43 offline tests cover planners, reruns, user-setting preservation, missing or
+duplicate devices, mapper identity/refusal/atomic replacement, hardware
+faults and stale samples, Monit readiness, and LED retries/layout validation.
+See the tools README for exact commands. Live validation covers RPC results,
+service health, recorded sensor history, both fan signals, eight new SMART
+short-test results, .4 network identity and unchanged RAID membership.
+
+Private backups remain on the NAS, including
+/root/ds1812-boot-backups/monitoring-20260923T204915Z/
+and timestamped postinstall-* directories. No configuration secrets or full
+database backups are stored in git.
+
+## Filesystem Details timeout
+
+The next browser check exposed a separate 504 in Storage → File Systems →
+Show details for /dev/dm-0. The row is the existing vg1000/lv root/data volume,
+not a newly filled filesystem: OMV reports 3.66 TiB used (23%), 12.42 TiB
+available, approximately 16.09 TiB total.
+
+The installed OMV EXT4 backend ran unrestricted `dumpe2fs DEVICE`. Its
+per-block-group report continued beyond the HTTP timeout. The abandoned
+read-only process was stopped after verifying its PID, executable and exact
+arguments. `dumpe2fs -h` returned immediately. The header-only option omits
+block-group detail; see the [Debian dumpe2fs manual](https://manpages.debian.org/trixie/e2fsprogs/dumpe2fs.8.en.html).
+
+The post-install `details` step installs 61ds1812filesystem.inc through OMV's
+engine include mechanism, after the standard backend registration. It
+subclasses the EXT4 implementation, retaining inherited operations, and
+replaces only getDetails with a quoted-device, header-only command bounded
+by a 10-second timeout and 2-second kill grace. Package files, filesystem
+contents, mounts and RAID state are unchanged. The view intentionally omits
+per-group bitmaps. Removal/replay commands are in the post-install README.
+
+Validation on OMV 8.5.9-1:
+
+- Five offline PHP regression checks passed: backend scope, inherited behavior,
+ bounded summary command/output, argument quoting, and error propagation.
+- The Python post-install suite passed all 29 tests, including two new checks
+ for validation-before-install and refusal after validation failure.
+- The extension loaded against the actual installed OMV classes before
+ deployment; its direct header read completed in 0.088 seconds.
+- After scripted installation and engine restart, FileSystemMgmt.getDetails
+ completed in 0.524 seconds with the expected filesystem UUID and summary.
+ FileSystemMgmt.getList completed in 0.574 seconds with the existing mounted,
+ available, GUI-protected volume. These are the backend RPCs used by the UI;
+ the browser click itself was not automated.
+- No dumpe2fs worker remained, no systemd unit was failed, and RAID still
+ reported all eight members with resync frozen. No reboot was needed.
+
+The installation backup is
+/root/ds1812-boot-backups/postinstall-20260923T212052.397788Z/.
+

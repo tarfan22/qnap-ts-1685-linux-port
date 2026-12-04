@@ -1,0 +1,172 @@
+
+
+ Operating the server installer - Ubuntu installation documentation
+
+- 
+
+Ubuntu installation
+
+- 
+
+ documentation.ubuntu.com
+
+- 
+
+ More resources
+
+- 
+ Discourse
+
+- 
+ GitHub
+
+Skip to content
+
+Ubuntu installation documentation
+
+ Ubuntu installation documentation
+
+- Introduction to autoinstall
+
+- Tutorials
+
+- Creating autoinstall configuration
+
+- Providing autoinstall configuration
+
+- Operating the server installer
+
+- Screen-by-screen installer walk-through
+
+- How-to guides
+
+- Autoinstall quick start
+
+- Autoinstall quick start for s390x
+
+- Basic server installation
+
+- Configuring storage
+
+- Autoinstall Validation
+
+- Use ubuntu-image to build classical images
+
+- Troubleshooting
+
+- Reference
+
+- Autoinstall configuration
+
+- Autoinstall JSON schema
+
+- ubuntu-image reference
+
+- Explanation
+
+- Cloud-init and autoinstall interaction
+
+- Subiquity security overview
+
+- Zero-touch deployment with autoinstall
+
+- ubuntu-image security overview
+
+ Back to top
+
+ Contribute to this page
+
+## Operating the server installer¶
+
+This document explains how to use the installer in general terms. For a step-by-step guide through the screens of the installer, use the screen-by-screen guide.
+
+## Get the installer¶
+
+Installer images for the supported and development series are created (approximately) daily and are available under the <codename>/daily-live/current directory from the Ubuntu Server page. These images are not tested as extensively as the images from release days, but they contain the latest packages and installer. Therefore, fewer updates are required during or after installation.
+
+Download the server installer from the Ubuntu Server page. The default is an image for the amd64 architecture but there are links for other architectures under the “alternative architectures” section.
+
+## Installer UI navigation¶
+
+Use the ↑ and ↓ arrows, as well as the Space or Enter keys to navigate the installer.
+
+Tab and Shift + Tab move the focus down and up respectively. Use Home, End, PgUp and PgDn to navigate through long lists quickly.
+
+## Running the installer over a serial port¶
+
+By default, the installer runs on the first virtual terminal, tty1. This is what is displayed on any connected monitor by default. On systems without a monitor or a remote virtual terminal, you can run the installer on the serial port. To do this, specify an appropriate console on the kernel command line. A common value is console=ttyS0.
+
+When running on a serial port, the installer starts in a basic mode that uses only the ASCII character set and black and white colors. If you are connecting from a terminal emulator, such as gnome-terminal, that supports Unicode and rich colors, you can switch to “rich mode”, which uses Unicode and colors, and supports
+many languages.
+
+## Connecting to the installer over SSH¶
+
+An alternative to basic terminals is to connect via SSH. If the network is up by the time the installer starts, instructions are offered on the initial screen in basic mode. Otherwise, instructions are available from the help menu once networking is configured.
+
+In addition, connecting via SSH is capable of displaying all Unicode characters, which enables the use of more translations than can be displayed on a virtual terminal.
+
+## Help menu¶
+
+The help menu is in the top right of the screen. It contains help – both general and for the currently displayed screen – and some general actions.
+
+## Switching to a shell prompt¶
+
+To switch to a shell at any time, select Enter shell from the help menu, or press Control + Z or F2.
+
+If you are accessing the installer via tty1, you can also access a shell by switching to a different virtual terminal (Control + Alt + arrow, or Control + Alt + number keys, to move between virtual terminals).
+
+## Global keys¶
+
+The following global keys work at any time:
+
+Key | 
+
+Action | 
+
+Esc | 
+
+Go back | 
+
+F1 | 
+
+Open help menu | 
+
+Control + Z, F2 | 
+
+Switch to shell | 
+
+Control + L, F3 | 
+
+Redraw screen | 
+
+Control + T, F4 | 
+
+Toggle rich mode (color, Unicode) on and off | 
+
+ Copyright © 2026 CC-BY-SA, Canonical Ltd.
+
+ Last updated on Nov 17, 2026
+
+ Open a Launchpad issue for this documentation
+
+ Edit this page on GitHub
+
+ Contents
+
+- Operating the server installer
+
+- Get the installer
+
+- Installer UI navigation
+
+- Running the installer over a serial port
+
+- Connecting to the installer over SSH
+
+- Help menu
+
+- Switching to a shell prompt
+
+- Global keys
+
+

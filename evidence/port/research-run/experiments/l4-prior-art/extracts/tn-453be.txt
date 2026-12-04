@@ -1,0 +1,527 @@
+
+
+ Running TrueNAS on a QNAP TS-453Be with NVME drives on an accessory card | TrueNAS Community
+
+TrueNAS
+iX
+
+- 
+
+ Forums
+
+ New posts
+
+ Search forums
+
+ Blog
+
+ Forum Rules
+
+ TrueNAS Community SLA
+
+ Need Help Logging In?
+
+- 
+
+ What's new
+
+ New posts
+
+ New resources
+
+ Latest activity
+
+- 
+
+ Documentation
+
+ FreeNAS
+
+ TrueNAS
+
+ TrueCommand
+
+- 
+
+ Download
+
+ TrueNAS CORE
+
+ TrueNAS SCALE
+
+ TrueCommand
+
+- 
+
+ Resources
+
+ Software Status
+
+ Latest reviews
+
+ Search resources
+
+- 
+
+ Report a Bug
+
+ Report TrueNAS Bug
+
+ Report TrueCommand Bug
+
+ How To Make a Good Bug Report
+
+- 
+
+ Careers
+
+ Log in
+
+ What's new
+
+ Search
+
+## Search
+
+ Everywhere
+Threads
+This forum
+This thread
+
+ Search titles only
+
+ By:
+
+ Search
+ Advanced search…
+
+- 
+
+ New posts
+
+- 
+
+ Search forums
+
+- 
+
+ Blog
+
+- 
+
+ Forum Rules
+
+- 
+
+ TrueNAS Community SLA
+
+- 
+
+ Need Help Logging In?
+
+ Menu
+
+ Log in
+
+Install the app
+ Install
+
+- 
+
+## Important Announcement for the TrueNAS Community.
+
+The TrueNAS Community has now been moved. This forum has become READ-ONLY for historical purposes. Please feel free to join us on the new TrueNAS Community Forums
+
+- 
+
+ Forums
+
+- 
+
+ Archives
+
+- 
+
+ General Help
+
+- 
+
+ General
+
+You are using an out of date browser. It may not display this or other websites correctly.
+You should upgrade or use an alternative browser.
+
+## Running TrueNAS on a QNAP TS-453Be with NVME drives on an accessory card
+
+- 
+
+ Thread starter
+
+ tre4B
+
+- 
+
+ Start date
+
+ Dec 6, 2022
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Dec 6, 2022
+
+- 
+
+- 
+
+ #1
+
+I decided I wanted to try TrueNAS on my QNAP as it better fits my ethos and needs plus it looks awesome. I thought I had the idea of how to make it work, booted on the USB drive did the install which seemed to do something and when it was completed rebooted without the stick. It just rebooted into QTS (eventually). I rebooted and checked the bios and found that there was no listing of the SSDs as a boot target. The bios is pretty cut down and I updated to the latest version available but could not resolve this.
+
+I want to use the NVME drives for speed of boot and lower power consumption where possible. I have tried many ways to get this to work. I can boot from a USB drive but not from the nvme drives on the card. I suspect this is a QNAP hardware thing, though I am pursuing it with them to find out. So my questions come down to this.
+
+a) Has anyone ever succeeded in getting this combination to work?
+
+b) Is there an alternative route? Maybe getting a USB drive as a small boot redirector to the SSDs?
+
+c) Should I bundle up the SSDs and the card and send them back to Amazon and go back to spinning stuff?
+
+Any advice gratefully received.
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+ E 
+
+## elvisimprsntr
+ Guru
+
+ Joined
+ Jun 2, 2019
+
+ Messages
+ 590
+
+- 
+
+ Dec 6, 2022
+
+- 
+
+- 
+
+ #2
+
+I initially installed TrueNAS on a SSD in an external USB enclosure on my TS-x53A NAS. While not recommended for long term use, it allowed me to kick the tires without loosing a path back to QTS JIC. Once I confirmed the TS-x53A hardware was supported, I replaced the on board Apacer 512MB eUSB DOMs with 16GB SLC eUSB DOMs for TrueNAS. Works for me, but I don’t have any heavy workloads requiring anything more. I could have continued to use the SSD in an external USB enclosure, but since USB Type A connectors don’t have a locking mechanism, I didn’t want something external that might become disconnected.
+
+ Show : IT Kit
+
+Desc | Model | OS | Size/Speed | Boot/Pool | Other | 
+NAS-1 | QNAP TS-453A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | APACHE, LACP, RSYNC, SMB, TFTP, TM | 
+- Hourly | Seagate ST2000VN00[04] | | 4x2TB | RZ2 | SATA | 
+- Daily | Google Drive | | 15GB | | Offsite | 
+NAS-2 | QNAP TS-253A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Daily | Seagate ST4000VN008 | | 2x4TB | RZ1 | SATA | 
+- Weekly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-3 | QNAP TS-453A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM | 
+- Weekly | Seagate ST2000[DM,VN]00[46] | | 4x2TB | RZ2 | SATA | 
+- Monthly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-4 | QNAP TS-253A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Testing | WD40EFRX | | 2x4TB | RZ1 | SATA | 
+VM-1 | QNAP TS-253A | | 2x8GB | 16GB SLC eUSB DOM | KVM, LXC | 
+- PVE | Segate ST4000VN000 | Proxmox VE | 2x4TB | RZ1 | SATA | 
+FW | Protectli FW4C | pfSense CE | 8GB | 256GB TLC mSATA | DHCP/DNS, IDS/IPS, GPS/PPS, NTP, VPN | 
+- WAN-1 | Arris NVG599 | | 375Mbps | | ATT Fiber | 
+- WAN-2 | Netgear LB1120 | | 150Mbps | | SpeedTalk LTE | 
+- GPS | Garmin 18X LVC | | | | RS232, PPS | 
+- LCD | Crystalfontz XES635 | LCDproc | | | USB, NTP, UPS | 
+- UPS | APC BX1500M | | 1500VA | | USB, Master | 
+SW | Linksys LGS326 | | 52Gbps | | LACP, VLAN | 
+- AP-[123] | EnGenius EWS377APv3 | | 3.6Gbps | | WPA2/3 | 
+- SK-1 | EnGenius SkyKeyIv1.1 | | 1GB | 4GB MLC eMMC | 400GB mSD | 
+NVR | | | | | | 
+- DB-1 | Lorex B862AJD | | 8MP | 32GB mSDXC | RTSP | 
+- DB-[23] | Lorex B451AJD | | 4MP | 32GB mSDXC | RTSP | 
+- CAM-[12] | Lorex W461ASC | | 4MP | 32GB mSDXC | RTSP | 
+
+ A 
+
+## addisynnancy
+ Cadet
+
+ Joined
+ Dec 7, 2022
+
+ Messages
+ 1
+
+- 
+
+ Dec 7, 2022
+
+- 
+
+- 
+
+ #3
+
+ elvisimprsntr said:
+
+ I initially installed TrueNAS on a SSD in an external USB enclosure on my TS-x53A NAS. While not recommended for long term use, it allowed me to kick the tires without loosing a path back to QTS JIC. Once I confirmed the TS-x53A hardware was supported, I replaced the on board Apacer 512MB eUSB DOMs with 16GB SLC eUSB DOMs for TrueNAS. Works for me, lolbeans but I don’t have any heavy workloads requiring anything more. I could have continued to use the SSD in an external USB enclosure, but since USB Type A connectors don’t have a locking mechanism, I didn’t want something external that might become disconnected.
+
+Click to expand...
+
+If we can't disconnect, do we have any other method?
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Dec 7, 2022
+
+- 
+
+- 
+
+ #4
+
+I can get TrueNAS running happily on a spinning drive, just not on the NVME drives that are on the QM2.2P.244A card. I think TrueNas is installing on them fine, they just are not available to boot from. @elvisimprsntr I think I am getting from your post that you are using USB devices to boot from is that right? I have an external NVME adaptor so I could try setting up on that and seeing if that works, it's not ideal but might work.
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+ You must log in or register to reply here.
+
+New Forums
+
+## Important Announcement for the TrueNAS Community.
+
+ The TrueNAS Community has now been moved.
+ This forum will now become READ-ONLY for historical purposes.
+ Please feel free to join us on the new TrueNAS Community Forums.
+
+## 
+ Related topics on
+ forums.truenas.com
+ for thread: "Running TrueNAS on a QNAP TS-453Be with NVME drives on an accessory card"
+
+## 
+ Similar threads
+
+ L 
+
+ TrueNAS Scale on a QNAP TVS-672XT?
+
+- leigou
+
+- Jan 19, 2023
+
+- General
+
+ Replies
+ 0
+
+ Views
+ 3K
+
+ Jan 19, 2023
+
+ leigou
+
+ L 
+
+ E 
+
+ Truenas Scale on Qnap TS-453BE whit extension QM2-2P2G2T and 2x NVMe boot problems
+
+- Errorbit#
+
+- Jul 14, 2023
+
+- Introductions
+
+ Replies
+ 1
+
+ Views
+ 4K
+
+ Jul 15, 2023
+
+ Errorbit#
+
+ E 
+
+ M 
+
+ TrueNAS won't load after install on QNAP NAS
+
+- motorhead9999
+
+- Sep 18, 2023
+
+- Installation
+
+ Replies
+ 1
+
+ Views
+ 3K
+
+ Sep 18, 2023
+
+ morganL
+
+ M 
+
+ R 
+
+ TrueNAS SCALE on QNAP TS-653D - Heartbeat
+
+- rtc
+
+- Apr 6, 2022
+
+- Installation
+
+ Replies
+ 2
+
+ Views
+ 6K
+
+ Apr 7, 2022
+
+ rtc
+
+ R 
+
+ Install TrueNAS on usb3 nvme drive
+
+- smic717394
+
+- May 20, 2022
+
+- General
+
+ Replies
+ 7
+
+ Views
+ 7K
+
+ May 23, 2022
+
+ Morris
+
+ M 
+
+ Share:
+
+ Facebook
+
+ Twitter
+
+ Reddit
+
+ Pinterest
+
+ Tumblr
+
+ WhatsApp
+
+ Email
+
+ Share
+
+ Link
+
+- 
+
+ Forums
+
+- 
+
+ Archives
+
+- 
+
+ General Help
+
+- 
+
+ General
+
+- 
+ TrueNAS Light Theme
+
+- Privacy policy
+
+- Help
+
+- RSS
+
+- 
+
+ Forum is Read Only.
+
+ Top
+
+

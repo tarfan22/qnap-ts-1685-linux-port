@@ -1,0 +1,1024 @@
+
+
+ Installing TrueNAS on QNAP Devices | TrueNAS Community
+
+TrueNAS
+iX
+
+- 
+
+ Forums
+
+ New posts
+
+ Search forums
+
+ Blog
+
+ Forum Rules
+
+ TrueNAS Community SLA
+
+ Need Help Logging In?
+
+- 
+
+ What's new
+
+ New posts
+
+ New resources
+
+ Latest activity
+
+- 
+
+ Documentation
+
+ FreeNAS
+
+ TrueNAS
+
+ TrueCommand
+
+- 
+
+ Download
+
+ TrueNAS CORE
+
+ TrueNAS SCALE
+
+ TrueCommand
+
+- 
+
+ Resources
+
+ Software Status
+
+ Latest reviews
+
+ Search resources
+
+- 
+
+ Report a Bug
+
+ Report TrueNAS Bug
+
+ Report TrueCommand Bug
+
+ How To Make a Good Bug Report
+
+- 
+
+ Careers
+
+ Log in
+
+ What's new
+
+ Search
+
+## Search
+
+ Everywhere
+Threads
+This forum
+This thread
+
+ Search titles only
+
+ By:
+
+ Search
+ Advanced search…
+
+- 
+
+ New posts
+
+- 
+
+ Search forums
+
+- 
+
+ Blog
+
+- 
+
+ Forum Rules
+
+- 
+
+ TrueNAS Community SLA
+
+- 
+
+ Need Help Logging In?
+
+ Menu
+
+ Log in
+
+Install the app
+ Install
+
+- 
+
+## Important Announcement for the TrueNAS Community.
+
+The TrueNAS Community has now been moved. This forum has become READ-ONLY for historical purposes. Please feel free to join us on the new TrueNAS Community Forums
+
+- 
+
+ Forums
+
+- 
+
+ Archives
+
+- 
+
+ General Help
+
+- 
+
+ Hardware and Upgrades
+
+You are using an out of date browser. It may not display this or other websites correctly.
+You should upgrade or use an alternative browser.
+
+## Installing TrueNAS on QNAP Devices
+
+- 
+
+ Thread starter
+
+ Astraea
+
+- 
+
+ Start date
+
+ Feb 28, 2021
+
+## Astraea
+ Dabbler
+
+ Joined
+ Sep 7, 2019
+
+ Messages
+ 28
+
+- 
+
+ Feb 28, 2021
+
+- 
+
+- 
+
+ #1
+
+I have had my 3 QNAP devices for a while now and want to continue to the hardware but install TrueNAS on them instead of the QNAP QTS software. The devices that I have and plan to migrate are two TS-451s and a TS853A. I did do some testing on one of the TS-451 boxes and had no issues installing and running TrueNAS for a weekend using some spare drives. I did remove the QNAP DOM before installing TrueNAS to 2 USB flash drives in a mirror setup. Since then I have upgraded all three boxes to 16GB ram and have purchased 6 new ScanDisk 64GB USB 3.0 flash drives and I have a few extra (4 to be exact) USB flash drives in case any of them fail.
+
+While I know installing to USB is no longer recommended I want to be able to use all the bays for storage drives until I have the funds to migrate to custom-built 4U storage servers. Are there any gotchas or other issues that I am no seeing in this setup or did not encounter in my weekend testing. I know I will have to migrate the data off the boxes before I can add them to TrueNAS and will then have to move the data back over. I also plan to move one box first and run it for a week before moving the next and then allowing both to run for 2 weeks before doing the last box as the first is storing VM backup data from Proxmox, the second is storing VM disk data from Proxmox and the third is my main data storage device.
+
+ E 
+
+## elvisimprsntr
+ Guru
+
+ Joined
+ Jun 2, 2019
+
+ Messages
+ 590
+
+- 
+
+ Jun 1, 2021
+
+- 
+
+- 
+
+ #2
+
+Even though I did not fall victim to recent QNAP ransomware since I don't expose my NAS to the WAN, I finally got tired of all the hard coded credentials and vulnerabilities in QTS. 
+
+I was able to successfully install TrueNAS CORE on both the TS-253A and TS-453A, and even figured out how to control the LCD display on the TS-453A. https://github.com/elvisimprsntr/QnapFreeLCD
+
+There is a thread on QNAP forum with posts from myself and others installing TrueNAS CORE on QNAP hardware. https://forum.qnap.com/viewtopic.php?f=191&t=161170
+
+I am pleased to report I have finally excommunicated QNAP QTS from my home!
+
+ Show : IT Kit
+
+Desc | Model | OS | Size/Speed | Boot/Pool | Other | 
+NAS-1 | QNAP TS-453A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | APACHE, LACP, RSYNC, SMB, TFTP, TM | 
+- Hourly | Seagate ST2000VN00[04] | | 4x2TB | RZ2 | SATA | 
+- Daily | Google Drive | | 15GB | | Offsite | 
+NAS-2 | QNAP TS-253A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Daily | Seagate ST4000VN008 | | 2x4TB | RZ1 | SATA | 
+- Weekly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-3 | QNAP TS-453A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM | 
+- Weekly | Seagate ST2000[DM,VN]00[46] | | 4x2TB | RZ2 | SATA | 
+- Monthly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-4 | QNAP TS-253A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Testing | WD40EFRX | | 2x4TB | RZ1 | SATA | 
+VM-1 | QNAP TS-253A | | 2x8GB | 16GB SLC eUSB DOM | KVM, LXC | 
+- PVE | Segate ST4000VN000 | Proxmox VE | 2x4TB | RZ1 | SATA | 
+FW | Protectli FW4C | pfSense CE | 8GB | 256GB TLC mSATA | DHCP/DNS, IDS/IPS, GPS/PPS, NTP, VPN | 
+- WAN-1 | Arris NVG599 | | 375Mbps | | ATT Fiber | 
+- WAN-2 | Netgear LB1120 | | 150Mbps | | SpeedTalk LTE | 
+- GPS | Garmin 18X LVC | | | | RS232, PPS | 
+- LCD | Crystalfontz XES635 | LCDproc | | | USB, NTP, UPS | 
+- UPS | APC BX1500M | | 1500VA | | USB, Master | 
+SW | Linksys LGS326 | | 52Gbps | | LACP, VLAN | 
+- AP-[123] | EnGenius EWS377APv3 | | 3.6Gbps | | WPA2/3 | 
+- SK-1 | EnGenius SkyKeyIv1.1 | | 1GB | 4GB MLC eMMC | 400GB mSD | 
+NVR | | | | | | 
+- DB-1 | Lorex B862AJD | | 8MP | 32GB mSDXC | RTSP | 
+- DB-[23] | Lorex B451AJD | | 4MP | 32GB mSDXC | RTSP | 
+- CAM-[12] | Lorex W461ASC | | 4MP | 32GB mSDXC | RTSP | 
+
+- 
+
+Reactions:
+DirkTripleD, hermani, Constantin and 1 other person
+
+ E 
+
+## elvisimprsntr
+ Guru
+
+ Joined
+ Jun 2, 2019
+
+ Messages
+ 590
+
+- 
+
+ Jun 8, 2021
+
+- 
+
+- 
+
+ #3
+
+I am pleased to report I installed a 16GB SLC eUSB DOM in the TS-453A and re-installed TrueNAS-12.0-U4 CORE. 
+
+Steps:
+
+Code:
+1. Save config via GUI (export secret seed)
+2. Manually backup /root/.ssh/ folder
+3. Install TrueNAS CORE on DOM (UEFI mode)
+4. Restore config via GUI
+5. Restore /root/.ssh/ folder
+
+Boot times and GUI navigation is not any different than running off the external USB3 Crucial X8 M.2 SSD.
+
+TS-253A is next!
+
+ Last edited: Jun 8, 2021
+
+ Show : IT Kit
+
+Desc | Model | OS | Size/Speed | Boot/Pool | Other | 
+NAS-1 | QNAP TS-453A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | APACHE, LACP, RSYNC, SMB, TFTP, TM | 
+- Hourly | Seagate ST2000VN00[04] | | 4x2TB | RZ2 | SATA | 
+- Daily | Google Drive | | 15GB | | Offsite | 
+NAS-2 | QNAP TS-253A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Daily | Seagate ST4000VN008 | | 2x4TB | RZ1 | SATA | 
+- Weekly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-3 | QNAP TS-453A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM | 
+- Weekly | Seagate ST2000[DM,VN]00[46] | | 4x2TB | RZ2 | SATA | 
+- Monthly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-4 | QNAP TS-253A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Testing | WD40EFRX | | 2x4TB | RZ1 | SATA | 
+VM-1 | QNAP TS-253A | | 2x8GB | 16GB SLC eUSB DOM | KVM, LXC | 
+- PVE | Segate ST4000VN000 | Proxmox VE | 2x4TB | RZ1 | SATA | 
+FW | Protectli FW4C | pfSense CE | 8GB | 256GB TLC mSATA | DHCP/DNS, IDS/IPS, GPS/PPS, NTP, VPN | 
+- WAN-1 | Arris NVG599 | | 375Mbps | | ATT Fiber | 
+- WAN-2 | Netgear LB1120 | | 150Mbps | | SpeedTalk LTE | 
+- GPS | Garmin 18X LVC | | | | RS232, PPS | 
+- LCD | Crystalfontz XES635 | LCDproc | | | USB, NTP, UPS | 
+- UPS | APC BX1500M | | 1500VA | | USB, Master | 
+SW | Linksys LGS326 | | 52Gbps | | LACP, VLAN | 
+- AP-[123] | EnGenius EWS377APv3 | | 3.6Gbps | | WPA2/3 | 
+- SK-1 | EnGenius SkyKeyIv1.1 | | 1GB | 4GB MLC eMMC | 400GB mSD | 
+NVR | | | | | | 
+- DB-1 | Lorex B862AJD | | 8MP | 32GB mSDXC | RTSP | 
+- DB-[23] | Lorex B451AJD | | 4MP | 32GB mSDXC | RTSP | 
+- CAM-[12] | Lorex W461ASC | | 4MP | 32GB mSDXC | RTSP | 
+
+- 
+
+Reactions:
+sloniupl
+
+ C 
+
+## crumdev
+ Cadet
+
+ Joined
+ Jan 10, 2022
+
+ Messages
+ 2
+
+- 
+
+ Jan 10, 2022
+
+- 
+
+- 
+
+ #4
+
+ elvisimprsntr said:
+
+ I am pleased to report I installed a 16GB SLC eUSB DOM in the TS-453A and re-installed TrueNAS-12.0-U4 CORE.
+
+View attachment 47601
+
+Steps:
+
+Code:
+1. Save config via GUI (export secret seed)
+2. Manually backup /root/.ssh/ folder
+3. Install TrueNAS CORE on DOM (UEFI mode)
+4. Restore config via GUI
+5. Restore /root/.ssh/ folder
+
+Boot times and GUI navigation is not any different than running off the external USB3 Crucial X8 M.2 SSD.
+
+TS-253A is next!
+
+Click to expand...
+
+Could you link what eUSB you used for the TS-453a? Very interested in doing this as well.
+
+ M 
+
+## md20209
+ Cadet
+
+ Joined
+ Apr 6, 2022
+
+ Messages
+ 3
+
+- 
+
+ Apr 6, 2022
+
+- 
+
+- 
+
+ #5
+
+Attempting something similar - on a QNAP EC1080. This device is pretty beefy - 32Gb RAM, Xeon v3 CPU, 10gb network, internal mSATA SSD's for cache.
+
+ On this device, I have removed the DOM from the header, and installed the truenas OS on the internal mSATA SSD's, which are samsung 850's 256gb mSATA cards. 
+
+Everything went along swimmingly - the OS installed across the two mSATA drives as a mirrored pair. Upon reboot, all is well.
+
+Then all is not well. I build out a ZFS set across 10 4TB drives in the remaining bay, a Z2 setup. After buliding the data volume, rebooting the system does not work, as the device can't find the boot volume on the mSATA disks. It looks like it tries to boot from the main ZFS vol.
+
+Pulling the 10 4TB drives, the device boots fine as expected.
+
+I don't see anywhere in the limited BIOS of the Qnap to pick where to boot from.
+
+I stuck UNRAID on a usb, and it works as normal, but I was really wanting to give trueNAS a shot.
+
+Suggestions?
+
+ E 
+
+## elvisimprsntr
+ Guru
+
+ Joined
+ Jun 2, 2019
+
+ Messages
+ 590
+
+- 
+
+ Apr 6, 2022
+
+- 
+
+- 
+
+ #6
+
+@md20209 
+
+1. No BIOS boot order selection? There should be one. 
+
+2. Did you install as Legacy or UEFI?
+
+3. Have you tried both TrueNAS CORE and SCALE?
+
+ Show : IT Kit
+
+Desc | Model | OS | Size/Speed | Boot/Pool | Other | 
+NAS-1 | QNAP TS-453A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | APACHE, LACP, RSYNC, SMB, TFTP, TM | 
+- Hourly | Seagate ST2000VN00[04] | | 4x2TB | RZ2 | SATA | 
+- Daily | Google Drive | | 15GB | | Offsite | 
+NAS-2 | QNAP TS-253A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Daily | Seagate ST4000VN008 | | 2x4TB | RZ1 | SATA | 
+- Weekly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-3 | QNAP TS-453A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM | 
+- Weekly | Seagate ST2000[DM,VN]00[46] | | 4x2TB | RZ2 | SATA | 
+- Monthly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-4 | QNAP TS-253A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Testing | WD40EFRX | | 2x4TB | RZ1 | SATA | 
+VM-1 | QNAP TS-253A | | 2x8GB | 16GB SLC eUSB DOM | KVM, LXC | 
+- PVE | Segate ST4000VN000 | Proxmox VE | 2x4TB | RZ1 | SATA | 
+FW | Protectli FW4C | pfSense CE | 8GB | 256GB TLC mSATA | DHCP/DNS, IDS/IPS, GPS/PPS, NTP, VPN | 
+- WAN-1 | Arris NVG599 | | 375Mbps | | ATT Fiber | 
+- WAN-2 | Netgear LB1120 | | 150Mbps | | SpeedTalk LTE | 
+- GPS | Garmin 18X LVC | | | | RS232, PPS | 
+- LCD | Crystalfontz XES635 | LCDproc | | | USB, NTP, UPS | 
+- UPS | APC BX1500M | | 1500VA | | USB, Master | 
+SW | Linksys LGS326 | | 52Gbps | | LACP, VLAN | 
+- AP-[123] | EnGenius EWS377APv3 | | 3.6Gbps | | WPA2/3 | 
+- SK-1 | EnGenius SkyKeyIv1.1 | | 1GB | 4GB MLC eMMC | 400GB mSD | 
+NVR | | | | | | 
+- DB-1 | Lorex B862AJD | | 8MP | 32GB mSDXC | RTSP | 
+- DB-[23] | Lorex B451AJD | | 4MP | 32GB mSDXC | RTSP | 
+- CAM-[12] | Lorex W461ASC | | 4MP | 32GB mSDXC | RTSP | 
+
+ M 
+
+## md20209
+ Cadet
+
+ Joined
+ Apr 6, 2022
+
+ Messages
+ 3
+
+- 
+
+ Apr 6, 2022
+
+- 
+
+- 
+
+ #7
+
+ elvisimprsntr said:
+
+ @md20209
+
+1. No BIOS boot order selection? There should be one. 
+
+2. Did you install as Legacy or UEFI?
+
+3. Have you tried both TrueNAS CORE and SCALE?
+
+Click to expand...
+
+The bios basically has the option of usb, and legacy. Unlike on a pc, the actual devices don’t show up to pick which one to boot from
+
+2 honestly I don’t remember, most likely UEFI, but I’ll have to try again to be sure 
+
+3 I’ve only tried the CORE version.
+
+ H 
+
+## HarryMuscle
+ Contributor
+
+ Joined
+ Nov 15, 2021
+
+ Messages
+ 161
+
+- 
+
+ Apr 6, 2022
+
+- 
+
+- 
+
+ #8
+
+You could look into using Plop on a USB key and select USB in the BIOS. It's a boot manager that in your case you would use to redirect the boot process to the drive you want.
+
+Thanks,
+
+Harry
+
+ E 
+
+## elvisimprsntr
+ Guru
+
+ Joined
+ Jun 2, 2019
+
+ Messages
+ 590
+
+- 
+
+ Apr 6, 2022
+
+- 
+
+- 
+
+ #9
+
+ HarryMuscle said:
+
+ You could look into using Plop on a USB key and select USB in the BIOS. It's a boot manager that in your case you would use to redirect the boot process to the drive you want.
+
+Thanks,
+
+Harry
+
+Click to expand...
+
+How large is Plop? If less than 512MB one could install Plop on the eUSB DOM he removed or replace with a new one.
+
+ Show : IT Kit
+
+Desc | Model | OS | Size/Speed | Boot/Pool | Other | 
+NAS-1 | QNAP TS-453A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | APACHE, LACP, RSYNC, SMB, TFTP, TM | 
+- Hourly | Seagate ST2000VN00[04] | | 4x2TB | RZ2 | SATA | 
+- Daily | Google Drive | | 15GB | | Offsite | 
+NAS-2 | QNAP TS-253A | TrueNAS CORE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Daily | Seagate ST4000VN008 | | 2x4TB | RZ1 | SATA | 
+- Weekly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-3 | QNAP TS-453A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM | 
+- Weekly | Seagate ST2000[DM,VN]00[46] | | 4x2TB | RZ2 | SATA | 
+- Monthly | Crucial X8 | | 500GB | RZ0 | USB | 
+NAS-4 | QNAP TS-253A | TrueNAS SCALE | 2x8GB | 16GB SLC eUSB DOM | LACP, RSYNC, SMB, TM, VM | 
+- Testing | WD40EFRX | | 2x4TB | RZ1 | SATA | 
+VM-1 | QNAP TS-253A | | 2x8GB | 16GB SLC eUSB DOM | KVM, LXC | 
+- PVE | Segate ST4000VN000 | Proxmox VE | 2x4TB | RZ1 | SATA | 
+FW | Protectli FW4C | pfSense CE | 8GB | 256GB TLC mSATA | DHCP/DNS, IDS/IPS, GPS/PPS, NTP, VPN | 
+- WAN-1 | Arris NVG599 | | 375Mbps | | ATT Fiber | 
+- WAN-2 | Netgear LB1120 | | 150Mbps | | SpeedTalk LTE | 
+- GPS | Garmin 18X LVC | | | | RS232, PPS | 
+- LCD | Crystalfontz XES635 | LCDproc | | | USB, NTP, UPS | 
+- UPS | APC BX1500M | | 1500VA | | USB, Master | 
+SW | Linksys LGS326 | | 52Gbps | | LACP, VLAN | 
+- AP-[123] | EnGenius EWS377APv3 | | 3.6Gbps | | WPA2/3 | 
+- SK-1 | EnGenius SkyKeyIv1.1 | | 1GB | 4GB MLC eMMC | 400GB mSD | 
+NVR | | | | | | 
+- DB-1 | Lorex B862AJD | | 8MP | 32GB mSDXC | RTSP | 
+- DB-[23] | Lorex B451AJD | | 4MP | 32GB mSDXC | RTSP | 
+- CAM-[12] | Lorex W461ASC | | 4MP | 32GB mSDXC | RTSP | 
+
+ M 
+
+## md20209
+ Cadet
+
+ Joined
+ Apr 6, 2022
+
+ Messages
+ 3
+
+- 
+
+ Apr 7, 2022
+
+- 
+
+- 
+
+ #10
+
+Thanks for all the suggestions! After browsing Qnap’s website I noticed there is a bios update available for my device, I’m going to give that a shot and see if it opens up option in the insyde branded bios. Otherwise, I’ll replace the DOM with a 32 gb one and just install there. I really like the hardware and footprint of the device, but very much dislike the QNAP OS. 
+
+Currently have 10x4tb HGST 7200rpm drives plus the 2 mSATA ssd’s. 
+
+As an unraid user as well, I really like the docker implementation, but I would love to have the bitrot protection and speed offered by ZFS. In my case would you recommend CORE or SCALE?
+
+The idea for this box is to serve as a backup for critical data sitting on both my syno and unraid boxes, and maybe host a few apps relating to data synchronization, backup, etc. non media stuff. 
+
+I’m trying to hedge my bets on what I consider critical data, family photos, by putting them on three separate platforms, as I’m uninterested in putting my data into a cloud bucket.
+
+ H 
+
+## HarryMuscle
+ Contributor
+
+ Joined
+ Nov 15, 2021
+
+ Messages
+ 161
+
+- 
+
+ Apr 7, 2022
+
+- 
+
+- 
+
+ #11
+
+ elvisimprsntr said:
+
+ How large is Plop? If less than 512MB one could install Plop on the eUSB DOM he removed or replace with a new one.
+
+Click to expand...
+
+I believe it's just a few MB if that.
+
+Thanks,
+
+Harry
+
+## hermani
+ Cadet
+
+ Joined
+ Apr 13, 2022
+
+ Messages
+ 1
+
+- 
+
+ Apr 13, 2022
+
+- 
+
+- 
+
+ #12
+
+ elvisimprsntr said:
+
+ Even though I did not fall victim to recent QNAP ransomware since I don't expose my NAS to the WAN, I finally got tired of all the hard coded credentials and vulnerabilities in QTS. 
+
+I was able to successfully install TrueNAS CORE on both the TS-253A and TS-453A, and even figured out how to control the LCD display on the TS-453A. https://github.com/elvisimprsntr/QnapFreeLCD
+
+There is a thread on QNAP forum with posts from myself and others installing TrueNAS CORE on QNAP hardware. https://forum.qnap.com/viewtopic.php?f=191&t=161170
+
+I am pleased to report I have finally excommunicated QNAP QTS from my home!
+
+Click to expand...
+
+I've been bitten by QTS vulnerability as well. I had two QNAP NAS servers, one main server and one backup server. Guess what happened..
+
+ P 
+
+## pschatz100
+ Guru
+
+ Joined
+ Mar 30, 2014
+
+ Messages
+ 1,184
+
+- 
+
+ Apr 15, 2022
+
+- 
+
+- 
+
+ #13
+
+ md20209 said:
+
+ The bios basically has the option of usb, and legacy. Unlike on a pc, the actual devices don’t show up to pick which one to boot from
+
+2 honestly I don’t remember, most likely UEFI, but I’ll have to try again to be sure
+
+3 I’ve only tried the CORE version.
+
+Click to expand...
+
+You might try creating your boot device for legacy boot instead of UEFI. I am not familiar with QNAP myself, but there are lots of hardware combinations that won't boot TrueNAS off UEFI.
+
+ Show : System
+
+TrueNAS 13.0-U6.1 | Supermicro X9SCM-F | Xeon E3-1240V2
+
+16GB ECC RAM | PNY 120GB SSD for boot
+
+3 WD Red 4TB + 1 HGST Deskstar NAS 4TB in RaidZ2
+
+Toshiba 128GB M.2 SSD
+
+## geekmaster64
+ Explorer
+
+ Joined
+ Mar 14, 2018
+
+ Messages
+ 50
+
+- 
+
+ May 25, 2022
+
+- 
+
+- 
+
+ #14
+
+ md20209 said:
+
+ Thanks for all the suggestions! After browsing Qnap’s website I noticed there is a bios update available for my device, I’m going to give that a shot and see if it opens up option in the insyde branded bios. Otherwise, I’ll replace the DOM with a 32 gb one and just install there. I really like the hardware and footprint of the device, but very much dislike the QNAP OS. 
+
+Currently have 10x4tb HGST 7200rpm drives plus the 2 mSATA ssd’s.
+
+As an unraid user as well, I really like the docker implementation, but I would love to have the bitrot protection and speed offered by ZFS. In my case would you recommend CORE or SCALE?
+
+The idea for this box is to serve as a backup for critical data sitting on both my syno and unraid boxes, and maybe host a few apps relating to data synchronization, backup, etc. non media stuff.
+
+I’m trying to hedge my bets on what I consider critical data, family photos, by putting them on three separate platforms, as I’m uninterested in putting my data into a cloud bucket.
+
+Click to expand...
+
+Hi there! Not to bump an old thread, but I am actively using the 1080+ model with the same spec's as yours. 
+
+Did Legacy boot work for you or did you go the DOM route? 
+
+Thanks!
+
+If my post was helpful, please "Thank" me! :)
+
+ Show : Wanna see my setup?
+
+My FreeNAS Setup:
+
+Supermicro CSE-847E16-R1K28LPB
+
+Dual E5-2620 Xeons @ 2.0GHz (12 cores, 24 threads) - X9DRH-iF
+
+192GB ECC 10600R
+
+2X LSI-9211-8i
+
+2X Samsung Evo 850 Pro - FreeNAS 11.3
+
+Hexxus-Pool:
+
+4X Vdev's: RAIDZ2 each (4+2) 3TB SAS Hitachi
+
+2X 512GB NVME L2ARC
+
+1X 256GB NVME ZIL
+
+Chelsio T420 2X 10GB SFP+
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Dec 13, 2022
+
+- 
+
+- 
+
+ #15
+
+Just for the record, I have gone for using two SSD drives in USB3 external connectors boxes. These are mirrored and this just works. The SSD drives on my QNAP are now the first volume and hopefully are the System drive, leaving me the 4 Hard Disk slots for the main data.
+
+Only things left to solve are making it boot itself up every morning, hopefully without a switchbot!
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+ You must log in or register to reply here.
+
+New Forums
+
+## Important Announcement for the TrueNAS Community.
+
+ The TrueNAS Community has now been moved.
+ This forum will now become READ-ONLY for historical purposes.
+ Please feel free to join us on the new TrueNAS Community Forums.
+
+## 
+ Related topics on
+ forums.truenas.com
+ for thread: "Installing TrueNAS on QNAP Devices"
+
+## 
+ Similar threads
+
+ K 
+
+ Transform Qnap TS-410
+
+- Kieros
+
+- Jan 13, 2022
+
+- Hardware and Upgrades
+
+ Replies
+ 7
+
+ Views
+ 8K
+
+ Jun 30, 2022
+
+ Kieros
+
+ K 
+
+ J 
+
+ Qnap TS-209 Pro II with TrueNAS
+
+- JohnE
+
+- Jan 5, 2023
+
+- Hardware and Upgrades
+
+ Replies
+ 1
+
+ Views
+ 3K
+
+ Jan 5, 2023
+
+ Ericloewe
+
+ C 
+
+ First time build advice
+
+- Creaky
+
+- Jul 13, 2022
+
+- Hardware and Upgrades
+
+ Replies
+ 1
+
+ Views
+ 3K
+
+ Jul 17, 2022
+
+ Creaky
+
+ C 
+
+ R 
+
+ TrueNAS SCALE on QNAP TS-653D - Heartbeat
+
+- rtc
+
+- Apr 6, 2022
+
+- Installation
+
+ Replies
+ 2
+
+ Views
+ 6K
+
+ Apr 7, 2022
+
+ rtc
+
+ R 
+
+ B 
+
+ From QNAP to DYI TrueNAS?
+
+- BlackEternity
+
+- Jan 5, 2022
+
+- Hardware and Upgrades
+
+ Replies
+ 10
+
+ Views
+ 11K
+
+ Jan 6, 2022
+
+ NugentS
+
+ Share:
+
+ Facebook
+
+ Twitter
+
+ Reddit
+
+ Pinterest
+
+ Tumblr
+
+ WhatsApp
+
+ Email
+
+ Share
+
+ Link
+
+- 
+
+ Forums
+
+- 
+
+ Archives
+
+- 
+
+ General Help
+
+- 
+
+ Hardware and Upgrades
+
+- 
+ TrueNAS Light Theme
+
+- Privacy policy
+
+- Help
+
+- RSS
+
+- 
+
+ Forum is Read Only.
+
+ Top
+
+

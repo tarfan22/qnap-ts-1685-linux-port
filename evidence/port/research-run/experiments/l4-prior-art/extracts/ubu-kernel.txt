@@ -1,0 +1,709 @@
+
+
+ Ubuntu kernel lifecycle and enablement stack | Ubuntu
+
+ Your submission was sent successfully!
+ Close
+
+ Thank you for contacting us. A member of our team will be in touch shortly.
+ Close
+
+ You have successfully unsubscribed!
+ Close
+
+ Thank you for signing up for our newsletter!
+
+ In these regular emails you will find the latest updates about
+ Ubuntu and upcoming events where you can meet our team. Close
+
+ Your preferences have been successfully updated. Close notification
+
+ Please try again or 
+ file a bug report.
+
+ Close
+
+ Canonical Ubuntu
+
+- 
+
+- 
+ Menu
+
+- 
+ Products
+
+- 
+ Use cases
+
+- 
+ Support
+
+- 
+ Community
+
+- 
+ Get Ubuntu
+
+- 
+ Careers
+
+- 
+
+- 
+
+- 
+
+ Kernel
+
+- 
+ Lifecycle
+
+- 
+ Variants
+
+## 
+ Ubuntu kernel lifecycle
+ and enablement stack
+
+ The Ubuntu LTS enablement, or Hardware Enablement (HWE), stack provides newer kernel and X11 display support for existing Ubuntu LTS releases. That stack can be enabled manually, but may also be pre-enabled with an Ubuntu LTS release.
+
+The HWE stack can be used by desktop and server systems, as well as cloud or virtual images.
+
+## Installation
+
+ 24.04 LTS
+
+ 22.04 LTS
+
+ 20.04 LTS
+
+ 18.04 LTS
+
+ 16.04 LTS
+
+ 14.04 LTS
+
+Ubuntu 14.04 LTS — Trusty Tahr
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-lts-xenial xserver-xorg-core-lts-xenial xserver-xorg-lts-xenial xserver-xorg-video-all-lts-xenial xserver-xorg-input-all-lts-xenial libwayland-egl1-mesa-lts-xenial
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-lts-xenial
+
+ The 14.04.2 and newer point releases ship with an updated kernel and X stack by default. If you have installed with older media, you can use these instructions to install the newer HWE kernel derived from 16.04 (Xenial).
+
+ If you run a multiarch desktop (for example, i386 and amd64 on amd64, for gaming or Wine), you may find you need a slightly more involved command:
+
+sudo apt-get install --install-recommends linux-generic-lts-xenial xserver-xorg-core-lts-xenial xserver-xorg-lts-xenial xserver-xorg-video-all-lts-xenial xserver-xorg-input-all-lts-xenial libwayland-egl1-mesa-lts-xenial libgl1-mesa-glx-lts-xenial libgl1-mesa-glx-lts-xenial:i386 libglapi-mesa-lts-xenial:i386
+
+Ubuntu 16.04 LTS — Xenial Xerus
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-hwe-16.04 xserver-xorg-hwe-16.04
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-hwe-16.04
+
+ The 16.04.2 and newer point releases ship with an updated kernel and X stack by default for the desktop. Server installations default to the GA kernel and provide the enablement kernel as optional.
+
+ The 16.04 HWE stacks follow the Rolling Update Model.
+
+Ubuntu 18.04 LTS — Bionic Beaver
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-hwe-18.04 xserver-xorg-hwe-18.04
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-hwe-18.04
+
+ The 18.04.2 and newer point releases will ship with an updated kernel and X stack by default for the desktop. Server installations will default to the GA kernel and provide the enablement kernel as optional.
+
+ The 18.04 HWE stacks follow the Rolling Update Model.
+
+Ubuntu 20.04 LTS — Focal Fossa
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-hwe-20.04
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-hwe-20.04
+
+ Desktop installations of 20.04 default to tracking the HWE stack. Server installations will default to the GA kernel and provide the enablement kernel as optional.
+
+ Note that certain desktop machines may be on a separate "OEM" track. To determine if the machine is eligible for this, run the command ubuntu-drivers list-oem from a terminal. If this is non-empty, the machine is running the OEM cadence instead of HWE.
+
+ The 20.04 HWE stack follows the Rolling Update Model.
+
+Ubuntu 22.04 LTS — Jammy Jellyfish
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-hwe-22.04
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-hwe-22.04
+
+ Desktop installations of 22.04 default to tracking the HWE stack. Server installations will default to the GA kernel and provide the enablement kernel as optional.
+
+ Note that certain desktop machines may be on a separate “OEM” track. To determine if the machine is eligible for this, run the command ubuntu-drivers list-oem from a terminal. If this is non-empty, the machine is running the OEM cadence instead of HWE.
+
+ The 22.04 HWE stack follows the Rolling Update Model.
+
+Ubuntu 24.04 LTS — Noble Numbat
+
+Desktop:
+
+sudo apt-get install --install-recommends linux-generic-hwe-24.04
+
+Server:
+
+sudo apt-get install --install-recommends linux-generic-hwe-24.04
+
+ Desktop installations of 24.04 default to tracking the HWE stack. Server installations will default to the GA kernel and provide the enablement kernel as optional.
+
+ Note that certain desktop machines may be on a separate “OEM” track. To determine if the machine is eligible for this, run the command ubuntu-drivers list-oem from a terminal. If this is non-empty, the machine is running the OEM cadence instead of HWE.
+
+ The 24.04 HWE stack follows the Rolling Update Model.
+
+## Check your support status
+
+ To determine if your install is still supported, use hwe-support-status:
+
+hwe-support-status --verbose
+
+## Kernel release schedule
+
+ Kernel version | 
+ Ubuntu version | 
+ Released | 
+ End of Standard Security Maintenance | 
+ End of Expanded Security Maintenance | 
+ End of Legacy add-on coverage | 
+
+ 7.3
+ | 
+
+ 26.10
+ | 
+ Oct 2026 | 
+ Jul 2027 | 
+ - | 
+ - | 
+
+ 7.0
+ | 
+
+ 24.04.5 LTS (HWE)
+ | 
+ Jul 2026 | 
+ May 2029 | 
+ May 2034 | 
+ May 2039 | 
+
+ 26.04.0 LTS
+ | 
+ Apr 2026 | 
+ May 2031 | 
+ May 2036 | 
+ May 2041 | 
+
+ 6.17
+ | 
+
+ 24.04.4 LTS (HWE)
+ | 
+ Jan 2026 | 
+ Jul 2026 | 
+ - | 
+ - | 
+
+ 25.10
+ | 
+ Oct 2025 | 
+ Jul 2026 | 
+ - | 
+ - | 
+
+ 6.8
+ | 
+
+ 22.04.5 LTS (HWE)
+ | 
+ Jul 2024 | 
+ May 2027 | 
+ May 2032 | 
+ May 2037 | 
+
+ 24.04.1 LTS
+ | 
+ Jul 2024 | 
+ May 2029 | 
+ May 2034 | 
+ May 2039 | 
+
+ 24.04.0 LTS
+ | 
+ Apr 2024 | 
+ May 2029 | 
+ May 2034 | 
+ May 2039 | 
+
+ 5.15
+ | 
+
+ 20.04.5 LTS (HWE)
+ | 
+ Jul 2022 | 
+ May 2025 | 
+ May 2030 | 
+ May 2035 | 
+
+ 22.04.1 LTS
+ | 
+ Jul 2022 | 
+ May 2027 | 
+ May 2032 | 
+ May 2037 | 
+
+ 22.04.0 LTS
+ | 
+ Apr 2022 | 
+ May 2027 | 
+ May 2032 | 
+ May 2037 | 
+
+ 5.4
+ | 
+
+ 18.04.5 LTS (HWE)
+ | 
+ Jul 2020 | 
+ May 2023 | 
+ May 2028 | 
+ May 2033 | 
+
+ 20.04.1 LTS
+ | 
+ Jul 2020 | 
+ May 2025 | 
+ May 2030 | 
+ May 2035 | 
+
+ 20.04.0 LTS
+ | 
+ Apr 2020 | 
+ May 2025 | 
+ May 2030 | 
+ May 2035 | 
+
+ 4.15
+ | 
+
+ 16.04.5 LTS (HWE)
+ | 
+ Jul 2018 | 
+ Apr 2021 | 
+ May 2026 | 
+ May 2031 | 
+
+ 18.04.1 LTS
+ | 
+ Jul 2018 | 
+ May 2023 | 
+ May 2028 | 
+ May 2033 | 
+
+ 18.04.0 LTS
+ | 
+ Apr 2018 | 
+ May 2023 | 
+ May 2028 | 
+ May 2033 | 
+
+ 4.4
+ | 
+
+ 14.04.5 LTS (HWE)
+ | 
+ Jul 2016 | 
+ Apr 2019 | 
+ May 2024 | 
+ May 2029 | 
+
+ 16.04.1 LTS
+ | 
+ Jul 2016 | 
+ Apr 2021 | 
+ May 2026 | 
+ May 2031 | 
+
+ 16.04.0 LTS
+ | 
+ Apr 2016 | 
+ Apr 2021 | 
+ May 2026 | 
+ May 2031 | 
+
+ 3.13
+ | 
+
+ 14.04.1 LTS
+ | 
+ Jul 2014 | 
+ Apr 2019 | 
+ May 2024 | 
+ May 2029 | 
+
+ 14.04.0 LTS
+ | 
+ Apr 2014 | 
+ Apr 2019 | 
+ May 2024 | 
+ May 2029 | 
+
+## 
+
+ OpenStack
+
+ OpenStack
+
+- Install
+
+- Support
+
+## 
+
+ Ceph
+
+ Ceph
+
+- What is Ceph
+
+- Managed
+
+- Consulting
+
+- Docs
+
+- Install
+
+## 
+
+ Kubernetes
+
+ Kubernetes
+
+- What is Kubernetes
+
+- Managed
+
+- Install
+
+- Docs
+
+- Resources
+
+## 
+
+ Managed infrastructure
+
+ Managed infrastructure
+
+- Managed apps
+
+## 
+
+ AI / ML
+
+ AI / ML
+
+- Consulting
+
+- Data Science
+
+- Inference Snaps
+
+## 
+
+ Robotics
+
+ Robotics
+
+- ROS ESM
+
+- What is ROS
+
+- Community
+
+- Docs
+
+## 
+
+ IoT
+
+ IoT
+
+- App store
+
+- Embedded Linux
+
+- Management
+
+## 
+
+ Ubuntu Core
+
+ Ubuntu Core
+
+- Features
+
+- Success stories
+
+- Services
+
+- Docs
+
+## 
+
+ Ubuntu Desktop
+
+ Ubuntu Desktop
+
+- Organizations
+
+- Developers
+
+- Flavors
+
+## 
+
+ Ubuntu Server
+
+ Ubuntu Server
+
+- Hyperscale
+
+- Docs
+
+## 
+
+ Cloud
+
+ Cloud
+
+- What is cloud computing
+
+- What is private cloud
+
+- What is hybrid cloud
+
+- What is multi-cloud
+
+- Public cloud
+
+## 
+
+ Security
+
+ Security
+
+- Platform Security
+
+- ESM
+
+- Livepatch
+
+- Security standards
+
+- CVEs
+
+- Notices
+
+- Assurances
+
+## 
+
+ Landscape
+
+ Landscape
+
+- Features
+
+- Managed
+
+- Compare
+
+- Install
+
+- Docs
+
+- Log in to Landscape
+
+## 
+
+ Containers
+
+ Containers
+
+- What are containers
+
+- Chiseled Ubuntu
+
+- Chiseled and .NET
+
+- Container Build Service
+
+- Rockcraft
+
+- Docs
+
+## 
+
+ Downloads
+
+ Downloads
+
+- Desktop
+
+- Server
+
+- WSL
+
+- Core
+
+- Cloud
+
+## 
+
+ Support
+
+ Support
+
+- Your subscriptions
+
+- Account users
+
+- Pricing
+
+- Discourse
+
+- Firefighting support
+
+## 
+
+ Pricing
+
+ Pricing
+
+- Ubuntu Pro Subscription
+
+- Desktop provisioning
+
+- Devices
+
+ Solutions
+
+- 
+ AI
+
+- 
+ Data
+
+- 
+ Infrastructure
+
+- 
+ Managed Infrastructure
+
+- 
+ Open source security
+
+- 
+ IoT and devices
+
+- 
+ Cloud native development
+
+## Sectors
+
+- 
+ Automotive
+
+- 
+ Industrial
+
+- 
+ Public sector
+
+- 
+ Telco
+
+- 
+ Finance
+
+ Contact us
+
+- 
+ About us
+
+- 
+ Community
+
+- 
+ Careers
+
+- 
+ Blog
+
+- 
+ Resources
+
+- 
+ Press center
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+© 2026 Canonical Ltd.
+
+Ubuntu and Canonical are registered trademarks of Canonical Ltd.
+
+- 
+ Legal information
+
+- 
+ Data privacy
+
+- 
+ Manage your tracker settings
+
+- 
+ Report a bug on this site
+
+ Back to top
+
+ Go to the top of the page
+
+ 

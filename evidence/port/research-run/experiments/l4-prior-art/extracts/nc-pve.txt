@@ -1,0 +1,870 @@
+
+
+How to Install Proxmox on your QNAP NAS - NAS Compares
+
+ Skip to content
+
+ Primary Menu
+ Search
+ Follow
+
+- Synology
+
+- Synology New Hardware
+
+- Synology Review
+
+- Synology Guide
+
+- DSM
+
+- Synology News
+
+- Synology vs UGREEN
+
+- Buy Synology on Amazon
+
+- Buy Synology on B&H
+
+- QNAP
+
+- QNAP New Hardware
+
+- Switches
+
+- QNAP Review
+
+- QNAP Guide
+
+- QNAP News
+
+- QNAP vs UGREEN
+
+- Buy QNAP on Amazon
+
+- Buy QNAP on B&H
+
+- UGREEN NAS
+
+- UGREEN Reviews
+
+- UGREEN News
+
+- UGREEN YouTube Videos
+
+- Buy UGREEN on Amazon
+
+- Buy UGREEN NAS on B&H
+
+- Buy from UGREEN’s Shop
+
+- UGREEN AI NAS News
+
+- TERRAMASTER
+
+- NEWS & GUIDES
+
+- REVIEWS
+
+- TOS System
+
+- Where to Buy
+
+- UniFi NAS
+
+- UniFi
+
+- UniFi Reviews
+
+- Unifi NAS on YouTube
+
+- Where to Buy UniFI
+
+- NAS HDDs
+
+- NAS Hard Drive Buyers Guide
+
+- WD Red Reviews
+
+- Seagate Ironwolf Articles
+
+- WD Red Tests & Guides
+
+- TrueNAS
+
+- TrueNAS Reviews
+
+- TrueNAS Guides
+
+- TrueNAS vs Synology
+
+- PLEX
+
+- NAS Upgrade
+
+- MEMORY UPGRADES
+
+- HDDs
+
+- NAS Cameras
+
+- SSDs
+
+- Asustor
+
+- 10GbE
+
+- Rackmount NAS
+
+- Thunderbolt NAS
+
+- Synology V QNAP
+
+- Top NAS
+
+- Best DIY NAS CPU+Mobo Combos
+
+- Best M.2 SSD NAS 2025
+
+- Recommended 2-Bay NAS – 2025
+
+- The Best 4-Bay NAS – 2025
+
+- Recommended 8-Bay NAS – 2025
+
+- Best MATX NAS Mobos
+
+- The Best NAS Hard Drive Buyers Guide
+
+- The Best 6-Bay or RAID 6 NAS – 2023/2024
+
+- Best NAS for Photography – 2023/2024
+
+- Best 10GbE NAS – 2024
+
+- Best NAS for Surveillance – 2023/2024
+
+- Best Mobile Routers
+
+- SUPPORT US?
+
+⚡ 10-15% OFF On Your TerraMaster NAS HERE ⚡ 
+
+## How to Install Proxmox on your QNAP NAS
+
+ Last updated on 06 Apr 2023 
+
+🔒 Join Inner Circle
+
+24 Comments 
+
+Also Read...QNAP QuTS hero 6.1 - Better NAXiaomi Smart Storage NAS ReveaAmazon Prime Day 2026 NAS DealAmazon Prime Day 2026 Storage QNAP Amazon Prime Day Deals byPrime Day Deals in Storage - NQNAP versus How We Do and Do NQNAP TS-262A and TS-462A NAS RQNAP TS-262A and TS-462A NAS RSynology DSM vs QNAP, UGREEN, 📧 Subscribe 
+
+ Prefer NASCompares on Google
+
+ Get more NASCompares articles in your Google results.
+
+ Contents 
+ hide 
+
+ 1
+ How to Install Proxmox on a QNAP NAS Drive – Step By Step Guide
+
+ 2
+ Proxmox Software on QNAP NAS Hardware – What You Need?
+
+ 3
+ Can I Reverse the Proxmox Installation and go back to QNAP QTS?
+
+ 3.1
+ Proxmox on a QNAP NAS – Step 1, Download Proxmox
+
+ 3.2
+ Proxmox on a QNAP NAS – Step 2, Download Rufus USB Image Tool
+
+ 3.3
+ Proxmox on a QNAP NAS – Step 3, Preparing the USB
+
+ 3.4
+ Proxmox on a QNAP NAS – Step 4, Creating a USB Installer Image of Proxmox
+
+ 3.5
+ Proxmox on a QNAP NAS – Step 5, REMOVE THE USB FROM YOUR PC!!!!!!!!!
+
+ 3.6
+ Proxmox on a QNAP NAS – Step 6, (OPTIONAL) – Install an NVMe SSD
+
+ 3.7
+ Proxmox on a QNAP NAS – Step 7, Connecting the USB, Keyboard and HDMI Monitor
+
+ 3.8
+ Proxmox on a QNAP NAS – Step 8, Accessing the BIOS Menu of your QNAP NAS
+
+ 3.9
+ Proxmox on a QNAP NAS – Step 9, Booting from the New Proxmox Installer USB
+
+ 3.10
+ Proxmox on a QNAP NAS – Step 10, Rebooting and Starting the Proxmox Installer
+
+ 3.11
+ Proxmox on a QNAP NAS – Step 8, Remove the Boot USB Drive AND CHANGE BIOS!!!
+
+ 3.12
+ Proxmox on a QNAP NAS – Step 9, Reboot the NAS
+
+ 4
+ EXTRA – How to Reverse Your QNAP NAS from Proxmox to QNAP QTS / QuTS Software Again
+
+ 4.1
+ Share this:
+
+ 4.2
+ Like this:
+
+ 4.3
+ Related
+
+ 4.4
+ Discover more from NAS Compares
+
+## How to Install Proxmox on a QNAP NAS Drive – Step By Step Guide
+
+If you have been looking into server-based virtualization or high-efficiency container deployment, then there is every chance that you are well aware of Promox, the open-source alternative to enterprise/premium VM platforms such as VMware, Citrix or Redhat hypervisors. A hypervisor is a layer of software that lives on top of bare metal server hardware and/or lives as an executional package from within an operating system. Although QNAP NAS systems already arrive with a very good virtual machine hypervisor, Virtualization Station, many users would still like the option to run a VM Hypervisor software directly from the bare metal (eg, remove a multipurpose OS and have the system immediately boot into the Hypervisor software). Virtualization station has as huge range of software options (including downloading ready-made VM images from marketplaces, huge customization supported, integration with the backup/sync services in QuTS/QTS and in a new update High-Availability support). Still, some users might have a QNA NAS that is outside of hardware warranty or is relatively modest that will possibly run VMs better without the host OS in place, hence why some users think about installing Proxmox in its place on their QNAP NAS. Proxmox provides pretty much all the abilities and services of those bigger premium VM hypervisors, however in those premium platforms (VMware, Citrix, HyperV, etc) there are additiona charges and tiers to their use – whereas Proxmox includes them all in a free, open-source package. So, there are plenty of reasons why you might want to repurpose your old NAS with this bare metal hypervisor software, and today I want to guide you through the process of installing Proxmox on your QNAP NAS.
+
+IMPORTANT – It’s important to note that Proxmox is NOWHERE NEAR as user-friendly as QNAP QTS/QuTS with Virtualization Station and before making any switch to a new NAS OS, it is important that you understand the process, risks and differences in the platforms. This guide is designed to help you use your QNAP NAS to run Proxmox as it’s primary OS. If you go ahead with this and use the same HDD/SSDs in the system that you are currently using in the QNAP QTS/QuTS Setup, it will likely format them, so IF you want to reverse your QNAP NAS back to its QTS/QuTS set up with all your data/drives the same, you will need to remove them before using the Proxmox setup, put them to one side safely and use new HDD/SSDs for your Proxmox installation. Lastly, although this whole process is reversible, you are technically using the QNAP in a means that the brand does not state as ‘intended use’ and this MIGHT lead to support/warranty problems down the line if a fault appears in the QNAP or the software installation that was the result of the Proxmox installation (the bios records everything!). This is HIGHLY UNLIKELY but not impossible that you could make the system inoperable (e.g. you work a Proxmox server so hard and/or push the CPU to breaking point running particularly aggressive Proxmox VMs/Containers and/or amend the BIOS to a state where you cannot access it) – this would not be covered by your QNAP NAS support, as they did not certify that the system can handle this or be used in this way under the warranty.
+
+## Proxmox Software on QNAP NAS Hardware – What You Need?
+
+It is worth highlighting that having just a QNAP NAS is not quite enough and in order to get Proxmox up and running on a QNAP NAS requires a few extra checks and use of a few items you might have already in the home/office, or a quick $10-20 shop online at most. In order to upgrade your system to Proxmox, you will need to consider/have the following:
+
+- A QNAP NAS Drive with (minimum) an Intel 64bit x86 CPU and a minimum 4GB of Memory (recommended 8GB+)
+
+- Download the latest stable release of Proxmox here as a system image (you will be converting this to USB later on) – DOWNLOAD
+
+- Any Data that is currently on the QNAP NAS RAID that is mission critical to be backed up or moved (as it will be completely formatted)
+
+- A USB drive to use as the Proxmox installation drive ( I recommend THIS ONE here from Sandisk, as it is low price and incredibly small, even at 32GB)
+
+- I recommend not using a USB larger than 32GB, due to the constraints of 1st party software to format larger than this in FAT32 (though you can use the Rufus software to format larger than 32GB drives to FAT32). Don’t be tempted to spend like $2 more for a 64GB, as the Proxmox installation will occupy the full USB space (as you will create a system-image-USB) and space is utterly irrelevant when the Proxmox installation is so small
+
+- A Disk Image to USB conversion too. I recommend ‘Rufus’, currently in ver 3.19 and can be run in a portable .exe form that doesn’t require installation – DOWNLOAD
+
+- A basic USB Keyboard (example HERE but really, any will do) and an HDMI Monitor (or simply any device that has an HDMI input – NOT output) such as a TV or Capture card
+
+- Hard Drive and/or SSD media (you should already have these, but just in case) for your storage Pool / RAID
+
+- Optional M.2 NVMe SSD of at least 120GB, but highly recommended – Installing Proxmox is not unlike installing a Windows OS on a new PC, as you are connecting a USB to run the installer, but you need to target a drive in the QNAP NAS to install Proxmox onto. Whichever drive you use, it will make that drive largely inaccessible for anything but the Proxmox operating system. Therefore IF you are running a QNAP NAS that has internal m.2 NVMe SSD bays OR one with dedicated 2.5″ SSD bays, I highly recommend getting a low-capacity drive of between 60-120GB (these will be very cheap compared with larger HDDs that start in the Terabyte scales) and then use this for the Proxmox software. This means that ALL of the main SATA storage bays of the QNAP are then used for your storage pool(s) (aka the RAID). Do NOT install Proxmox on another USB drive during installation, as this is less stable.
+
+- Optional – Download Advanced IP Scanner HERE, as it is a really useful tool for analyzing your network and finding your new Proxmox NAS for remote access
+
+That is about it. Most of these are devices are that you will almost certainly already have to hand.
+
+## Can I Reverse the Proxmox Installation and go back to QNAP QTS?
+
+Almost certainly YES! I say ‘almost certainly’, as there is one small caveat. When you make the change from QNAP QTS to Proxmox on the NAS hardware, the drives (HDD and/or SSD) inside used in Proxmox pools used in the new system software architecture. This works both ways if you want to revert back to QTS on the NAS too. You CANNOT use the Storage Pool, Volume structure, Folders etc of drives from a QNAP NAS in a Proxmox setup (you will need to format these in Proxmox). So, although the act of reinitializing the NAS to its original software is very easy (you just need to go into the BIOS of the QNAP using the same method in the guide below, then change the boot drive order BACK to the QNAP OS internal SSD), it will mean that any data that resides on the disks inside will be formatted. So, if you are choosing to make a change from one NAS OS to another, make sure you have your data appropriately backed up elsewhere OR move the drives that were in your QNAP (with their QTS/QuTS Storage structure) to one side safely and install new 3.5″ storage media for the Proxmox pools etc. So, let’s begin the installation of Proxmox on the QNAP NAS.
+
+## Proxmox on a QNAP NAS – Step 1, Download Proxmox
+
+Head to the Proxmox website HERE and download the latest stable release of the software to your local PC, Linux or Mac system. Make sure to remember where you downloaded it to.
+
+## Proxmox on a QNAP NAS – Step 2, Download Rufus USB Image Tool
+
+Head to the Rufus website and download the latest version of that tool – I recommend downloading the standalone executable file here, as then it will immediately run when you double-click the file, without installation etc. It may redirect you to Github, but it will be the same executable file. Once again, remember where you downloaded it.
+
+## Proxmox on a QNAP NAS – Step 3, Preparing the USB
+
+Connect the small form factor USB Drive to your system (again, this is the one I used from Sandisk) and after a few seconds, it should appear as an available USB Drive. The drive MAY need formatting (you will be prompted to do so), if that is the case, then you can format it via the system prompts and by default, it will format it to FAT32 (as long as your USB is less than 32GB). If you are not presented with a system prompt to format your USB, then you can head into My PC, or My Computer via a windows computer and right-click the drive, select ‘format’ and format it that way.
+
+If you have used the USB for other things previously, there is a chance that the drive has existing partitions in place. For that, the quickest way to completely remove any partitions is to open up the bottom-left windows system menu as normal, and then just type diskpart and open the command-line GUI tool. From there, use the command list disk to show the available drives that are connected, you will see your USB (normally disk 1 or 2, but can differ depending on your system layout and can be spotted by the storage amount). From there, type select disk # (where # is the drive number that your USB is shown as) and then type clean, which will then remove any index structure for the drive (i.e the partitions and existing format) and then you can go back to the My Computer/My PC page and format the drive to FAT 32 as normal.
+
+## Proxmox on a QNAP NAS – Step 4, Creating a USB Installer Image of Proxmox
+
+Open the Rufus application and from there you will see the USB Drive (listed as NO NAME, or ‘UNTITLED’, ETC) at the top. From there, look to the select image/find image option (depending on the ver. of Rufus or your USB Image Creator tool of choice) and find the Proxmox disk image you downloaded earlier). If the drive is not listed, it may have downloaded as a compressed/archive file. If that is the case, head to the location of where you downloaded Proxmox (in your file explorer, not in Rufus) and right-click the file you downloaded. If the option to ‘extract‘ is visible, then you can extract it (i.e unpack it to the original form) in that same download directory. From there, head back into RUFUS and then the Proxmox system image should be visible. Select it, then run the Rufus System image creator tool and create your USB bootable Proxmox disk image.
+
+REMEMBER! This will completely format your USB drive and any files that are on that USB will be destroyed. The system image creator tool will turn the USB into a pure boot image tool – the USB will not be usable for traditional storage again unless you completely format it again.
+
+## Proxmox on a QNAP NAS – Step 5, REMOVE THE USB FROM YOUR PC!!!!!!!!!
+
+Really, really important and sometimes overlooked. Once the USB creation is completed, you need to remove the USB (using the eject hardware safely option at the bottom right of your windows machine taskbar as normal). DO NOT accidentally leave the USB in your USB Ports for any longer than necessary. If you leave it in and your system reboots at any point (eg in a normal ‘end of day shut down, go home, reboot tomorrow’ scenario), then the system might boot directly into the Proxmox installation and although it is easy to exit from, it can change your system default boot preferences, maybe even remove your primary boot drive as the OS drive – requiring a little messing with a windows installation disk to change it back. The odds of this are very small, but not zero, so make sure to safely remove your USB drive when the Proxmox system image creator tool is completed.
+
+## Proxmox on a QNAP NAS – Step 6, (OPTIONAL) – Install an NVMe SSD
+
+This is an optional step, but one I would certainly recommend for newer-generation QNAP NAS devices. Proxmox is a lot like a traditional computer operating system (eg Windows or macOS) in it’s architecture and will run at its best when the necessary boot files are located on a seperate, smaller and faster area of SSD/flash storage away from the general bulk storage. So, if possible/available in your QNAP NAS, I would recommend installing a smaller m.2 NVMe SSD drive and then using that as the target/location for your Proxmox installation. This is not compulsory and you can also use a single HDD or SSD in one of the main storage bays of your QNAP, however, it means that this drive will unusable for general storage (i.e in any RAID configuration or storage pool). This CAN be negated with some creative partiton creation, but I wouldn’t recommend it. Additionally, do NOT try to install Proxmox on another USB drive that is connected to the system – this isn’t particularly stable and tends to result in a poorer Proxmox experience. M.2 NVMe bays and their location in the QNAP NAS changes depending on the system. Some allow you to access these bays via the main HDD 3.5″ bays, whilst others (the majority) require you to remove the external chassis casing to access these bays (eg the TS-453E, TVS-872X, TS-873A, etc).
+
+Reminder – Proxmox is NOT a big program and you can use an SSD as small as 32GB and still have a tonne of provision for future storage space. However, M.2 NVMe SSDs are not available in smaller sizes than 120GB. Lower size than this and you will generally only find 2240 SSDs and/or SATA M.2 SSDs. These are still perfectly fine to use, but the performance difference between SATA and NVMe (PCIe) is HUGE! You can find many SSD options here on amazon for as little as $30  – Find Low Capacitiy and Low Price M.2 NVMe SSDs HERE on Amazon (already filtered the results)
+
+NOTE – If you plan on upgrading the memory of your NAS to 4GB-8GB-16GB or higher (in order to use ALL of the features of Proxmox to their fullest extent), I would recommend doing so at this point before rebuilding the physical chassis again, as many QNAP NAS have the 2nd SODIMM memory slot in really tight locations.
+
+## Proxmox on a QNAP NAS – Step 7, Connecting the USB, Keyboard and HDMI Monitor
+
+Next, we need to connect the external means to install Proxmox on the QNAP NAS. Unlike when you set up your QNAP NAS for the first time, Proxmox cannot typically be installed via the network like QTS. Proxmox requires you to use a KVM (keyboard, Video Mouse – though you won’t need a mouse!) and go through the installation using a low-res graphical user interface. Now you will ONLY need this setup/items for the installation and initialization of your Proxmox server and after that, you will be able to use the server over the network/internet as normal. You are going to need a basic USB Keyboard (not a Bluetooth or wireless one, as these may need drivers to run and you cannot install drivers at this point) and an HDMI Monitor/TV. You CAN use a mouse, but it is not hugely necessary and 99% of the choices in the setup of Proxmox can/will be via keyboard input. Also, I would also recommend connecting the NAS to the network during setup as this will allow the system to assume certain network values during setup that will save a tonne of time later. Once that is all connected, do NOT turn the NAS on yet – there is one small and slightly time-sensitive thing to do.
+
+## Proxmox on a QNAP NAS – Step 8, Accessing the BIOS Menu of your QNAP NAS
+
+Now that your QNAP NAS is all connected and you are ready at your keyboard/Monitor, turn the NAS on and wait till you hear a beep (should take between 5-15secs depending on the QNAP NAS). As soon as your hear that noise (and likely see a flashing character or underscore on the monitor screen), you need to continuously hit the ESC / F12 / F2 and/or DEL keys (not at the same time, just back and forth). One of these will result in the system displaying the blue BIOS menu (it changes between motherboards and QNAP uses a mixture of mobos in their Intel and AMD-powered systems). You need to be quick, as you only have about 3 seconds to do this before the QNAP will automatically boot from the small internal 4GB/5GB flash OS module that boots into QNAP.
+
+## Proxmox on a QNAP NAS – Step 9, Booting from the New Proxmox Installer USB
+
+Next, you need to tap ‘RIGHT‘ on the keyboard and head to the ‘Save & Exit’ option. At the bottom, you should see, under the ‘boot override‘ option, your USB Drive. Tap ‘DOWN‘ until you are highlighting the USB and then tap ‘Enter‘ or ‘Return‘ on your keyboard, as this will push the QNAP to boot from that USB and begin the Proxmox installation. For now, we just need it to read from this USB this one time. If you already know the internal drive you plan on installing Proxmox onto (eg an M.2 NVMe SSD or a SATA SSD) that is already inside the system, make sure to change the boot priority of option #2 to THAT drive. As then, later on after the USB is removed, the system will automatically switch to the proxmox installed drive for the future.
+
+## Proxmox on a QNAP NAS – Step 10, Rebooting and Starting the Proxmox Installer
+
+This next step is a bit of a quick one. Around 5-15 seconds after you selected the USB Drive in BIOS, the screen will display the Proxmox Installer option page and all you need to do is navigate the config choices to set up your Proxmox NAS the first time. Select ‘Install Proxmox VE‘.
+
+Next, the Terms and Conditions will be displayed. Scroll through as appropriate, and either use the mouse or ‘tab’ key to make your way to ‘Agree’ and click enter.
+
+Next enter your location, timezone and keyboard layout, then click ‘Next’.
+
+Enter the password you wish to use for the ‘root’ account. This is the super-user (i.e All Access admin), which you can amend later on if you choose to. Additionally, add your email address for use in notifications, system alerts and abnormal behaviour reports. Then click ‘Next’.
+
+Next, you need to configure your network connectivity. If your QNAP NAS has multiple ethernet ports, select which one you want to use as the Management Interface, for system software access. In the Hostname area, if you plan on only using this system on the local area network (you can change this later), just put ‘pve.lan’. The system will preselect an IP dynamically and arrange the DNS/Gateway, but again you can change all this later. You should DEFINITELY amend this si you are going to start giving Proxmox/VMs external access points. When you are satisfied with your setup, click next.
+
+The system setuP will display a summary of the choices and configs you hav made and invite you to confirm and install the Proxmox software. Make sure to uncheck the box that suggests a reboot after the installation is complete. This is optional step and I only suggest it because it will allow you to remove the USB between the installation and first-time boot, ensuring the system doesn’t boot back into the USB installer afterwards, but recent versions of Proxmox actually take this into account and will go straight into the Proxmox boot disk – still, I would nevertheless factor in chance to remove the USB in the middle nonetheless. When you are ready, click ‘Install’ on the bottom right.
+
+Installation of Proxmox will be quite quick, around 3-5 minutes. The system will let you know when the installation is done and, if you unchecked the box for auto reboot, you will be presented with your system’s local IP and port config.
+
+You can now power down / reboot the system. Be sure to make a note of that IP that IP and Port number for when you want to access the Proxmox QNAP NAS server after it reboots – there is a small % chance that the IP might have dynamically changed (based your own network architecture), but there is another way to find the device on your network. Select Shutdown or Reboot as appropriate.
+
+The system (via the HDMI interface) during the reboot cycle will give you a heads up when to remove the USB drive. Next time the system boots up, it should access the newly created Proxmox boot drive.
+
+If the Promox boot drive boots fine, skip ahead to step 9. Otherwise, read below how to chance the boot drive arrangement again.
+
+## Proxmox on a QNAP NAS – Step 8, Remove the Boot USB Drive AND CHANGE BIOS!!!
+
+Once your QNAP NAS has fully powered down, you need to disconnect the USB drive you installed earlier with Proxmox boot loader on it. You need to do this otherwise, when you reboot the QNAP NAS, it can potentially reboot into the bootloader again. You can skip past this and/or it will not action a reinitialization without your input, but better to remove the USB and therefore allow the system to always immediately boot into the Proxmox system you just created. Next, you need to head back into the BIOS from earlier. Keep the Keyboard and HDMI Monitor connected and use the same method you used earlier during the initial boot of the QNAP (pressing F12 /F2/ESC/Delete repeatedly when you hear the first QNAP beep after about 10-15 secs) and as soon as you are greeted with the familiar blue BIOS screen. From here, tap right a few times to highlight the ‘Boot’ option and change the option for Boot Priority #1. The default is QNAP OS, you need to change it to the drive you installed Proxmox on (whether that is a SATA/NVMe SSD or one of the main storage bays).
+
+This will change the boot order to allow the system when it is first powered on to always boot into Proxmox. After this, you can click right again in the BIOS menu to select the option to Save and restart. The system will then boot into the Proxmox initialization (first-time setup).
+
+## Proxmox on a QNAP NAS – Step 9, Reboot the NAS
+
+Upon rebooting the QNAP into Proxmox (can take up to 5 mins, but usually much quicker). You have two options with how to access the configuration and controls. You can use the HDMI+Keyboard if you choose for console/command level access.
+
+Alternatively (much more recommended), use a program such as Advanced IP Scanner, which is free and VERY useful anyway, or even network command prompt) to scan your local area network and find where the QNAP with Proxmox is located (i.e it’s IP). This IP (eg 192.168.100.2) is what you put into the URL bar ofay web browser and it will load into the login GUI for Proxmox. From here you will need to use the username ‘root’ in combination with the password that you created during initialization.
+
+And that is about it. You now have Proxmox installed as the default OS of your QNAP NAS. From here you can do anything and everything that his highly regarded virtualization server software offers.
+
+## EXTRA – How to Reverse Your QNAP NAS from Proxmox to QNAP QTS / QuTS Software Again
+
+Now, it is worth remembering that switching your QNAP NAS to run Proxmox instead of QTS/QuTS is not a one-way street and you can reverse this relatively easily. Do remember first though that:
+
+- Any data on the HDD/SSDs inside the QNAP that were used in Proxmox server setup will not be accessible/usable with the QNAP NAS system and will likely be flashed/formatted during the QNAP QTS reinitialization
+
+- You will need your Keyboard and HDMI Monitor again in order to get back into BIOS
+
+- If you kept your original QNAP RAID Pool on HDDs etc to one side (i.e you removed the already configured storage media in their RAID from the QNAP when you changed to Proxmox and put these drives safely to one side), you should be able to migrate this data back into the QNAP NAS during re-initialization with ease. That said, YOU SHOULD ALWAYS HAVE A BACKUP FOR THIS DATA REGARDLESS
+
+In order to reverse the QNAP NAS from Proxmox back to QNAP QTS/QuTS Software, you need to (from a cold boot) access the BIOS menu again (so, at boot, with your Keyboard and monitor connected, press the DEL and/or F12 key over and over when the QNAP beeps, like before) and when you reach the BIOS menu, tap RIGHT until you reach the ‘Boot page. Then change the ‘Boot Option #1’ option from the Proxmox installation drive back to the QNAP OS (internal flash 5GB module). Once that is done, head into the ‘Save & Exit‘ and then select ‘Save Changes and Restart‘. Doing this will restart the QNAP NAS and it will automatically boot into the QNAP QTS/QuTS boot sequence. From here your NAS will either automatically boot into the QNAP Setup page OR (if you have your original QNAP NAS RAID drives, with their Pools, Volumes, etc) it will just boot into the QNAP NAS software as normal.
+
+Thanks for reading! I hope you found this helpful and that it really helped you to make the most of your storage. Want to help me continue to make more guides, reviews and tutorials on the subject of NAS? Then you can do so in a few different ways (any of which I will be eternally grateful for if you choose to!). You can visit the ‘Support NAS Passion’ page HERE and see a few different ways that you can help us keep the lights on. Alternatively, you can use one of the links below to shop for your hardware today or in future (visiting those sites via the link below ensures that we get a mall commission on absolutely anything you purchase – and doesn’t cost you anything extra). Finally, if you want to support us in spirit rather than financially, recommend our blog to a friend or professional colleague or share a link on your social media site of choice. Thank you for reading and have a fantastic week!
+
+Where to Buy a Product | 
+
+ | 
+
+ | 
+
+ | 
+
+VISIT RETAILER ➤  | 
+
+ | 
+
+ | 
+
+ | 
+
+VISIT RETAILER ➤ | 
+
+🏷️ DEALS & OFFERS
+QNAP TS-464-8G-US 4-Bay NAS AMAZON USA WAS $699.00, NOW $639.00 9% OFF [LINK] 
+QNAP TS-462A-4G AMAZON USA $499.00 (was $619.00) BFDEAL [LINK] 
+
+💎 INNER CIRCLEPrivate 🔒 Inner Circle content in last few days :
+We Need to Talk About UGREEN NAS and Security... 
+UmbrelOS 2.1 - Accidentally, the Best NAS Software of the Year? 
+NAS, DAS, Hard Drive, SSD, PLEX, HexOS and More Black Friday 2026 Deals 
+New Synology 9.8 CVE Vulnerability - UPDATE YOUR NAS RIGHT NOW 
+Best Photo & Video Editing NAS of 2026 
+Best KVM of 2026 
+Access content via Patreon or KO-FI
+
+## Share this:
+
+- 
+ Share on Facebook (Opens in new window)
+ Facebook
+
+- 
+ Share on X (Opens in new window)
+ X
+
+- 
+
+## Like this:
+Like Loading…
+
+## Related
+
+## Discover more from NAS Compares
+
+Subscribe to get the latest posts sent to your email.
+
+ Type your email… 
+
+ Subscribe 
+
+ Posted on 10th April 20236th April 2023 by Rob Andrews 10 Apr 2023 Posted in Network Attached Storage (NAS), UncategorisedTagged Best Hypervisor for NAS, Best NAS Container App, Best NAS Hypervisor, How to Install Proxmox on NAS, NAS Hypervisor, Proxmox, Proxmox 2023, Proxmox 2024, Proxmox Container, Proxmox Containers, Proxmox Guide, Proxmox NAS, Proxmox NAS Guide, Proxmox NAS Installation, Proxmox on NAS, Proxmox QNAP NAS, Proxmox VE, Proxmox vm, proxmox vs azure, proxmox vs citrix, Proxmox vs Docker, Proxmox vs ESXI, Proxmox vs Hyper-V, Proxmox vs Oracle, Proxmox vs Redhat, Proxmox vs Virtualbox, Proxmox vs Virtualization Station, Proxmox vs Virtuozzo, Proxmox vs VMware, QNAP, QNAP 2023, QNAP 2024, QNAP NAS, QNAP NAS 2023, QNAP Proxmox 
+
+## Post navigation
+
+Synology Unofficial Memory Upgrades Guide 2023
+Should You Shuck Hard Drives and SSDs? Still Worth it in 2023?
+
+DISCUSS with others your opinion about this subject.
+
+ASK questions to NAS community
+
+SHARE more details what you have found on this subject
+
+IMPROVE this niche ecosystem, let us know what to change/fix on this site
+
+## ASK YOUR QUESTIONS HERE!
+
+Comment
+Name
+Email
+Website
+
+Δ
+
+## 
+ 24 thoughts on “How to Install Proxmox on your QNAP NAS” 
+
+- 
+
+ @SamiAli-i4k says: 
+
+ 20th April 2026 at 11:14 am 
+
+I have qnap nas ts1685 once install proxmox my raid drives cannot be seen. Any hope? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @KeithHanlan says: 
+
+ 13th December 2025 at 7:25 pm 
+
+Very thorough. Thanks for doing this. I have a TVS-673e (c. 2018) that I am relegating to a secondary backup as soon as I bring my i6700k TrueNAS SCALE system online. It’s hard to anticipate the QNAP’s performance with the AMD RX-421BD 4-core processor but I’ll be glad when I am done with QTS and its non-standard RAID and scaled down busybox linux. (I’m so happy that I added 32GB to the 8GB a few years ago when RAM was still cheap!) 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @nicolasservian4068 says: 
+
+ 4th November 2025 at 7:27 pm 
+
+Hi. Do you think it could work on a QNAP TS-239 Pro II+ (1Gb ram) ? or a QNAP 459 Pro with 2Gb of ram ? Thx u.
+
+my goal is not to install PRoxmox VE but Proxmox Backup server on it 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @brankohajdenkumer2579 says: 
+
+ 21st September 2025 at 8:01 pm 
+
+Would it make sense to install Proxmox Backup Server on a QNAP and use QNAP NFS for backups? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @midiman5045 says: 
+
+ 22nd November 2024 at 3:10 pm 
+
+You forgot to mention if you have raid 5 and you have data drives with data make sure you number then or when you reinstall them if they are not in the correct order you will lose your data.Great video on Proxmox. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @hans-peterschmid7749 says: 
+
+ 4th September 2024 at 10:53 am 
+
+Sorry, but installing Proxmox on a platform with a N5095 (4 threads) processor I wouldn’t suggest. I think, if anyone is doing so, she/he will run in performance problems very soon and the more powerfull QNAP boxes are (sorry) too expencive. Maybe the Ugreen boxes (DXP4800) will do a better job in future, but still only avaylable in USA and DE ???? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @aleksrutar8839 says: 
+
+ 25th May 2024 at 10:09 am 
+
+I also hate seagulls, thanks for the knowledge you shared! 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @MarcusWillberg says: 
+
+ 3rd March 2024 at 3:31 pm 
+
+Thinking about getting a used TVS-h1288X and installing Proxmox on an M.2 drive. Does anybody know if these support IOMMU so one could pass through the SATA controllers to a TrueNAS VM? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @pattespattes says: 
+
+ 2nd March 2024 at 9:33 am 
+
+thanks for the video, it’s amazing how it’s easy to boot on a custom os on this qnap nas, good thing to know if the qnap software isn’t satisfied. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @LokiDaFerret says: 
+
+ 26th February 2024 at 12:34 pm 
+
+You really need to read your audience. If they’re installing proxmox they better know how to put something onto a USB and boot from that USB and plugging in a keyboard and a monitor etc. paint dries faster than this video. ???? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ @ringoklassen says: 
+
+ 17th February 2024 at 12:50 pm 
+
+https://youtu.be/U9t-slLl30E?si=ZBNELEfIys7UMOzO 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Dan Shirley says: 
+
+ 16th November 2023 at 11:18 am 
+
+I’ve been thinking of doing this with my h1688x, so it’s quite a powerful NAS. If I still want to use it as a NAS is the idea to install a FreeNAS VM or something? How easy is it to do that – is it performant / safe? Thanks for the guides. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Krunoslav Pavlovic says: 
+
+ 11th October 2023 at 11:59 am 
+
+Is there a smooth way to switch between proxmox and qts with this installation? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ V3ritas1989 says: 
+
+ 14th September 2023 at 4:56 pm 
+
+Do I need to create a new server? Isn’t there something I can just attach to one of my proxmox nucs already running.I Just need some raid storage. Like are there NASs without OS that I can just conect?? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Wojciech Tarka says: 
+
+ 13th July 2023 at 8:26 am 
+
+Thank you for the video. A very clear and accurate installation of Proxmox on a Qnap NAS. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Tyler Barr says: 
+
+ 28th May 2023 at 1:29 am 
+
+Anyone had any success with this on a HDMI-less qnap I’ve heard of installing on another PC then moving the drive is that still the only option. Also is the situation the same with unraid ? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ n lrz says: 
+
+ 7th May 2023 at 1:28 pm 
+
+Can anyone help me understand the difference between container station, virtualization station and proxmox?
+
+For the moment I installed plex under container station, but isn’t it already virtualization? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Andreas Schmidt says: 
+
+ 29th April 2023 at 9:50 am 
+
+@NASCompares Thanks for that very great guide. Do you have some words and experience about performance comparison before and after? I have the 453Be with 16GB ram and while having the datavol1 with the OS part and the container apps on a SSD every action on the NAS is very sluggish with QTS. It got even worse with QTS5.1. I was thinking to install openmediavault, but wonder if the sluggishness is the hardware itself or the OS. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ bearxor says: 
+
+ 12th April 2023 at 4:54 pm 
+
+After you install proxmox, is it possible to then pass the eMMC that QTS is stored on and run QTS as a VM in proxmox? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Ayman says: 
+
+ 5th April 2023 at 10:13 pm 
+
+i have a problem making ts-453d storage to my Hik NVR by NFS…
+
+i do all the steps and after adding the storage it wont format its always gives device error
+
+can u help me? REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ ecotts says: 
+
+ 4th April 2023 at 7:48 pm 
+
+Proxmox is awesome software. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Adam York says: 
+
+ 4th April 2023 at 1:08 pm 
+
+Is QNAP the only NAS with a bios that will allow installation of other operating systems, or can you do that on Synology, Asustor and the like as well? 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ Keith says: 
+
+ 4th April 2023 at 9:51 am 
+
+Nice video guide and great to see users been made aware of Proxmox. Would be nice to make a follow up video and show how to get the QNAP install back up and running from within Proxmox. 
+REPLY ON YOUTUBE
+
+Loading...
+
+- 
+
+ OS CS says: 
+
+ 3rd April 2023 at 1:56 pm 
+
+ventoy is a much better tool to boot multiple iso images 
+REPLY ON YOUTUBE
+
+Loading...
+
+ Search for:
+
+ Your Name (required)
+
+ Your Country (required)
+
+ Your Email (required)
+
+ Subject
+
+ Estimated Budget
+
+ Storage in GB/TB Required (if NAS, DAS or SAN)
+
+ Use case environment (Business/Home)
+
+ Your Message (900 char. Or use Fast Track)
+
+By clicking SEND you accept this Privacy Policy
+
+Question will be added on Q&A forum. You will receive an email from us when someone replies to it.
+
+ 🔒Private Fast Track Message (1-24Hours)
+
+Δ
+
+Other Ways to support
+
+Δ
+
+🔒 Join Inner Circle
+
+ In a Rush? Need Help NOW? Go FAST! 
+
+If you are in a pinch and need advice in 24hrs, you can use the fast-track enquiry system. This will push your question directly to Eddie/Robbie immediately.
+
+Join the Inner Circle? The Inner Circle is a community of like-minded individuals who are passionate about the same things you are. You’ll have the opportunity to ask questions and get replies from me and other Inner Circle members who are dedicated to helping each other out.
+
+Join NAS Community
+
+##  🔒 Inner Circle
+
+✅ Direct Messages (Priority)
+
+✅ Content Voting
+
+✅ Priority Email
+
+✅ Exclusive Content
+
+✅ Private Discord Access
+
+✅ Direct Messages (Priority)
+
+✅ Exclusive Content
+
+✅ Exclusive Requests
+
+✅ Content Voting
+
+✅ Webinars
+
+✅ Priority Email
+
+ NAS Compares Tools 
+
+Eddie at NASCompares is ALWAYS working on new tools to help you find the best data/network storage solution for your needs. As tools are developed, they are added below (as well as embedded in many, many articles across the site). New ones are always being added (stay tuned for a HUGE update coming soon with the ULTIMATE NAS Configurator tool):
+
+NAS HDD Finder – Find the Best NAS media for your price/capacity right now | 
+
+RAID Calculator -Work out the best balance of # of drives vs Scale vs redundancy | 
+
+HDD Usable Space Calculator– Work out just how much space you will get in your NAS RAID | 
+
+Synology HDD Compatibility– A dynamic and growing list of confirmed compatible HDDs for Synology DSM | 
+
+Synology RAM – Community-based compatibility list. | 
+
+Compatible NVMe SSD– An ever-growing list of NAS-compatible NVMe M.2 NVMes | 
+
+Live NAS products – The FULL List of NAS’ that we have featured on the site + content we have made | 
+
+SMR/ CMR Drive finder – Worried about SMR Drives? Use our SMR/CMR/PMR Checker | 
+
+Power efficient NAS – Check the Power Efficiency of a NAS before you buy | 
+
+QNAP RAM – Check for QNAP Compatible Memory | 
+
+GPU for PLEX – Here is a list of NAS Compatible GFX Cards for NAS with PLEX | 
+
+Synology Buyers Guide – A Buyers Guide to Synology NAS | 
+
+Synology HDD compatibility – Quick Guide to Find a Synology Hard Drive | 
+
+NVMe SSD Endurance – A Guide on identifying the most enduring SSD for your needs | 
+
+10GbE Switches [List] – Find an Updated List of Recommended 10GbE Switches | 
+
+10GbE Thunderbolt Adapters [List] – Check for an approved 10G-to-Thunderbolt Adapter for Editing | 
+
+Silence your NAS [List] – Check for an approved fan list | 
+
+HDD noise Tests – Check HDD audio list | 
+
+MORE TOOLS BEING DEVELOPED SOON!
+
+Synology Plex Performance Guide 2023/2024 – A rundown of ALL Synology NAS and how they perform in PLEX | 
+
+QNAP RAM – Check for QNAP Compatible Memory | 
+
+Synology Buyers Guide – A Buyers Guide to Synology NAS | 
+
+Synology RAM 2023/2024– Check for Synology-compatible memory | 
+
+Synology Plex Performance Guide 2023/2024 – A rundown of ALL Synology NAS and how they perform in PLEX | 
+
+ Never Miss an Update: Follow Us on Facebook & X 
+
+[NEWS] Synology AI Admin Console – What it IS and What it ISN’T!
+
+[CHANGES] The New Synology GS (GridStation) Series – What Is It?
+
+[VIDEO] I spent £5,000 on Unifi – HELP ME!
+
+[VIDEO] Recommended NAS Hard Drives and SSDs?
+
+[VIDEO] How to Install Plex on a UGREEN NAS
+
+[COMMENT] I’m pretty happy with my DXP4800 plus as far as hardware goes.
+
+https://www.facebook.com/nascompares
+
+ Join Our Discord for Exclusive Content 
+
+ TRY CHAT 
+
+ By using this website, you agree with our Privacy Policy and the use of cookies to enhance your experience. Read About Cookies and Privacy Policy. Advertising Disclaimer 
+
+All pages contain links to Amazon. These links will take you to some of the products mentioned in today's article. As an Amazon Associate, we earn from qualifying purchases. Links to Plex Subscriptions are now affiliated and we earn a small commission on successful paid subscriptions though these links as of April 2025. AliExpress and UniFi product links are also subject to affiliate commissions based on items purchased via these links.
+
+ Top ⌃
+
+## Discover more from NAS Compares
+
+Subscribe now to keep reading and get access to the full archive.
+
+ Type your email… 
+
+ Subscribe 
+
+Continue reading
+
+ Subscribe 
+
+%d
+
+

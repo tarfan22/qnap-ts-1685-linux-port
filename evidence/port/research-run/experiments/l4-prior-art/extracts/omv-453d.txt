@@ -1,0 +1,602 @@
+
+
+ Issue with installing OMV on QNAP TS-453D-4G-US - General - openmediavault
+
+ Externer Inhalt
+
+Inhalte von externen Seiten werden ohne Ihre Zustimmung nicht automatisch geladen und angezeigt.
+
+ Inhalt einmalig anzeigen
+ Alle externen Inhalte anzeigen
+
+Durch die Aktivierung der externen Inhalte erklären Sie sich damit einverstanden, dass personenbezogene Daten an Drittplattformen übermittelt werden. Mehr Informationen dazu haben wir in unserer Datenschutzerklärung zur Verfügung gestellt.
+
+- 
+
+ Homepage
+
+- 
+
+ Dashboard
+
+- 
+
+ Forum
+
+- 
+
+- 
+ Anmelden
+
+- 
+ Registrieren
+
+- 
+ Suche
+
+ Dieses Thema
+
+- Alles
+
+- 
+
+- Dieses Thema 
+- Dieses Forum
+
+- 
+
+- Seiten
+
+- Forum
+
+- 
+
+- Erweiterte Suche
+
+- 
+
+ Dashboard
+
+- 
+
+ Forum
+
+- 
+
+ Installation
+
+- 
+
+ General
+
+## Issue with installing OMV on QNAP TS-453D-4G-US
+
+- 
+
+ Term Grecos 
+
+- 
+
+ 22. Dezember 2021 um 00:25
+
+ 1. offizieller Beitrag 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 00:25
+
+- 
+ #1
+
+I did the USB image and I am installing the vault on a USB but I am running into an issue with the driver aspect for ethernet. It seems OMV cannot detect what kind of network driver I should use. Going through the installation without the ethernet gives me a command line that works, but I would rather have the full OMV. Any ideas on how I can get the drivers for it? I do have a USB wifi thingy but I kind of need it for another computer of mine. Any suggestions? 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 00:54
+
+- Offizieller Beitrag 
+
+- 
+ #2
+
+You could do the installation with that USB wifi. Once complete, you can install the debian non-free package and check if you can configure your network interface. 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 00:59
+
+- 
+ #3
+
+Will the non-free package pop up or will I have to search for it? 
+
+- Zitieren 
+
+- 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 01:07
+
+- Offizieller Beitrag 
+
+- 
+ #4
+
+ Zitat von Term Grecos
+
+Will the non-free package pop up or will I have to search for it?
+
+You will have to add the debian repository.
+https://wiki.debian.org/SourcesList#sources.list_format 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:29
+
+- 
+ #5
+
+I've gotten further, but I keep getting a Bad archive mirror issue. Is this an issue with the internet connection? It seems to be for all of them. 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 01:35
+
+- Offizieller Beitrag 
+
+- 
+ #6
+
+If you cannot connect to a mirror, it is because your internet access is failing. Did the installer download the updates? 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:40
+
+- 
+ #7
+
+Seems like it connected once but then did not. Apparently I have to find out what ESSID is in the Configure network section. 
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:44
+
+- 
+ #8
+
+Doing:
+
+Code
+
+strace -v iwconfig wlan0
+
+Does not give me anything like it should. 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 01:44
+
+- Offizieller Beitrag 
+
+- 
+ #9
+
+https://forum.huawei.com/enterprise/en/…read/532057-869
+It seems to be the name of your Wi-Fi network. Usually SSID, in this case ESSID is Extended SSID. It's the same thing. 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:48
+
+- 
+ #10
+
+Going blank until Autoconfiguration just fails. 
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:50
+
+- 
+ #11
+
+Now ESSID comes up automatically. What is WEP security key? 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 01:52
+
+- Offizieller Beitrag 
+
+- 
+ #12
+
+The key to your wifi 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:54
+
+- 
+ #13
+
+So the password? 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 01:59
+
+- Offizieller Beitrag 
+
+- 
+ #14
+
+Yes, sorry, the password. 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 01:59
+
+- 
+ #15
+
+I did s:(wifi password) but it failed. 
+
+- Zitieren 
+
+- 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 14:38
+
+- 
+ #16
+
+I used the password directly listed in the router so it should have worked. Do I need to change a setting to get the auto thing working? 
+
+- Zitieren 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 15:29
+
+- Offizieller Beitrag 
+
+- 
+ #17
+
+ Zitat von Term Grecos
+
+I used the password directly listed in the router so it should have worked
+
+Did you use the password configured within the router interface that provides access to the Wi-Fi network? If so it should work. Pay attention to the type of authentication configured in your Wi-Fi network, it can be WEP or a different one. You must configure it the same on the client. 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 15:41
+
+- 
+ #18
+
+So I have two passwords of sort. The first one is a basic wifi password (different from original but I tested both) and the other is a Device Access Code. Should I be doing the regular password or the access code? 
+
+- Zitieren 
+
+- 
+
+- 
+
+ chente
+
+ Moderator
+
+ Reaktionen
+ 1.870
+
+ Beiträge
+ 11.247
+
+- 22. Dezember 2021 um 15:45
+
+- Offizieller Beitrag 
+
+- 
+ #19
+
+What do you mean by "access code"? A QR code? The password should be sufficient. 
+
+Problem number 1 in this forum since prehistory: Clear your browser's cache. Solutions to common problems
+openmediavault documentation  _____ wiki omv-extras, plugins, general guides _____ forum guides
+
+[How to] Migrate/Restore OMV Settings to Another System with omv-regen
+
+- Vorheriger offizieller Beitrag
+
+- Nächster offizieller Beitrag
+
+- Zitieren 
+
+- 
+
+ Term Grecos
+
+ Schüler
+
+ Beiträge
+ 59
+
+- 22. Dezember 2021 um 15:50
+
+- 
+ #20
+
+No idea. I need to enter it sometimes into the router to access different options. The model is BGW320-505. It is some kind of AT&T thing. 
+
+- Zitieren 
+
+- 
+
+## 
+ Jetzt mitmachen! 
+
+Sie haben noch kein Benutzerkonto auf unserer Seite? Registrieren Sie sich kostenlos und nehmen Sie an unserer Community teil!
+
+ Benutzerkonto erstellen
+ Anmelden
+
+- 
+
+ Datenschutzerklärung
+
+- 
+
+ Impressum
+
+Community-Software: WoltLab Suite™
+
+

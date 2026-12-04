@@ -1,0 +1,139 @@
+# truenas-qnap-lcd
+
+Drive the front-panel LCD of x86 QNAP NAS hardware under **TrueNAS SCALE**.
+
+If you install TrueNAS (or any plain Linux) on a QNAP box, the 2x16 character
+LCD stays stuck on `SYSTEM BOOTING >>>>>>>` forever, because only QNAP's QTS
+firmware knows how to talk to it. This little daemon takes over the display
+and rotates through useful system information instead:
+
+![QNAP LCD showing TrueNAS version and IP address](docs/lcd-example.png)
+
+| Page | Line 1 | Line 2 |
+|------|--------|--------|
+| Host | hostname | IP address |
+| Pool(s) | pool name | `23% 1.6T free` |
+| Memory | `RAM 5.2G/7.7G` | `67% used` |
+| Load | `Load 0.52 0.48` | `Up 3d 04:12` |
+| Alerts | `Alerts: 0` | `all OK` / first alert class |
+| Clock | `Mon 2026-08-24` | `10:45` |
+
+Pages switch every 5 seconds; pressing **ENTER** or **SELECT** on the front
+panel skips to the next page immediately. With more than one data pool, the
+pool page cycles through them.
+
+- Python standard library only — nothing to install on the sealed TrueNAS
+ root filesystem, no pip, no pyserial.
+- Survives reboots **and** TrueNAS updates: the daemon lives on a data pool
+ and is started by an init script registered in the TrueNAS config database.
+- Auto-restarts on crashes (runs as a transient systemd unit).
+- Shows a goodbye message on shutdown.
+
+## Hardware
+
+Tested on a **QNAP TS-453A** running TrueNAS SCALE 25.10. The same LCD
+controller (ICP "A125") and protocol are used across many x86 QNAP models of
+that era (TS-x53, TS-x69, TS-x70, TS-x79 families and others) — reports
+welcome.
+
+The LCD hangs off the second internal serial port:
+
+- Device: `/dev/ttyS1` (COM2, I/O 0x2F8) — `ttyS0` is the serial console header
+- Framing: 1200 baud, 8N1, no flow control
+- Display: 2 rows x 16 columns, ASCII, blue backlight (on/off only)
+
+Protocol essentials (all host commands start with `0x4D`, all panel
+responses with `0x53`):
+
+| Function | Bytes |
+|----------|-------|
+| Write line | `4D 0C 10` + 16 ASCII chars (row `00`/`01`) |
+| Backlight on / off | `4D 5E 01` / `4D 5E 00` |
+| Clear display | `4D 0D` |
+| Identify | `4D 00` → panel replies `53 01 00 7D` |
+| Button event (unsolicited) | `53 05 00 ` — `01`=ENTER, `02`=SELECT, `00`=released |
+
+The panel has no flow control: keep it to at most ~2 display updates per
+second or it shows garbage.
+
+## Install (TrueNAS SCALE)
+
+As root on the NAS:
+
+```sh
+# put the files somewhere on a DATA POOL (survives TrueNAS updates)
+git clone https://github.com/GaryCooper23/truenas-qnap-lcd.git # or download the files
+cd truenas-qnap-lcd
+./install.sh /mnt//scripts/qnap-lcd
+```
+
+`install.sh` copies the three files to the target directory, registers two
+init scripts in the TrueNAS config DB (POSTINIT starts the daemon, SHUTDOWN
+shows a goodbye message) and starts the daemon.
+
+Prefer doing it by hand? Copy `lcd.py`, `lcd-start.sh` and `lcd-shutdown.sh`
+onto a pool, then add the two entries under
+*System → Advanced Settings → Init/Shutdown Scripts* in the web UI
+(`lcd-start.sh` as POSTINIT, `lcd-shutdown.sh` as SHUTDOWN), and run
+`lcd-start.sh` once.
+
+Check it is running:
+
+```sh
+systemctl status qnap-lcd.service
+```
+
+Errors are logged to `lcd.log` next to `lcd.py`.
+
+### Uninstall
+
+```sh
+systemctl stop qnap-lcd.service
+midclt call initshutdownscript.query # note the two ids
+midclt call initshutdownscript.delete # for both entries
+rm -r /mnt//scripts/qnap-lcd
+```
+
+## Configuration
+
+Constants at the top of `lcd.py`:
+
+- `DEV` — serial device (default `/dev/ttyS1`)
+- `PAGE_SECONDS` — rotation interval (default 5)
+- `LANGUAGE` — `"en"` or `"de"` for the display strings
+
+Adding pages is trivial: write a function returning two 16-char strings and
+append it to `PAGES`.
+
+## Why systemd-run? (a TrueNAS 25.10 gotcha)
+
+Do **not** start the daemon by detaching it from an SSH session
+(`setsid lcd.py &`). On TrueNAS SCALE 25.10, once the launching login session
+ends, the orphaned process can no longer spawn children — every `fork`/`exec`
+fails with `ENOSYS` (`[Errno 38] Function not implemented`). The process keeps
+running and serial I/O still works, but the pool and alert pages silently
+break because `zfs` and `midclt` can no longer be executed.
+
+`lcd-start.sh` therefore launches the daemon with
+`systemd-run --unit=qnap-lcd`, which puts it in a proper service cgroup —
+and adds automatic restart on failure for free.
+
+## Prior art & credits
+
+The A125 serial protocol was reverse-engineered by others long before this
+project; this is just a small, dependency-free TrueNAS-flavored take on it:
+
+- [LCDproc](https://github.com/lcdproc/lcdproc)'s `icp_a106` driver
+- [bkram/qnapdisplay](https://github.com/bkram/qnapdisplay)
+- [vanschelven/qnap-x53](https://github.com/vanschelven/qnap-x53)
+- QnapFreeLCD and various TrueNAS/OpenWrt community forum threads
+- [0xGiddi/qnap8528](https://github.com/0xGiddi/qnap8528) — EC driver if you
+ also want the buzzer, extra buttons and LEDs (they are not on this serial
+ port)
+
+Not affiliated with QNAP or iXsystems. Use at your own risk.
+
+## License
+
+[MIT](LICENSE)
+

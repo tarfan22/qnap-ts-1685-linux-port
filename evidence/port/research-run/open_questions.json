@@ -1,0 +1,5 @@
+[{"question_id": "oq1", "text": "Is UEFI Secure Boot enabled on the TS-1685, and what is GRUB's check_signatures default on the DOM?", "branch": "boot_gates", "priority": "high", "status": "open"},
+ {"question_id": "oq2", "text": "Does mainline ahci bind to the Marvell 88SE1475 (1b4b:1475), or is the binary-only mv14xx.ko for 5.10.60 the only route to the 16 bays?", "branch": "kernel_drivers", "priority": "high", "status": "open"},
+ {"question_id": "oq3", "text": "Which ITE EC func/index registers hold fan PWM and temperatures on the QY380 board, and does the EC run a safe default fan curve without the QNAP HAL?", "branch": "ec_fans_leds_lcd", "priority": "high", "status": "open"},
+ {"question_id": "oq4", "text": "Can the BIOS boot menu be reached without a video card (serial console?), and will the firmware boot from USB/M.2/PCIe media?", "branch": "boot_gates", "priority": "high", "status": "open"},
+ {"question_id": "oq5", "text": "Is the unit Gene owns actually a TS-1685 (request said TS-1865)?", "branch": "prior_art_logistics", "priority": "medium", "status": "open"}]

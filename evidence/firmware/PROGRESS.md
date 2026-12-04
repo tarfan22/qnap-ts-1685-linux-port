@@ -1,0 +1,15 @@
+# QNAP TS-1685 firmware RE — progress (COMPLETE 2026-12-03)
+- [x] firmware downloaded (42 QTS/QuTS builds) /mnt/data/qnap-ts-1685/firmware
+- [x] container format mapped: 'icpnas' footer (74B), 1 MiB PC1-encrypted prefix (key QNAPNASVERSION4/5, digit ignored), body = plain tgz + trailing CMS
+- [x] decryptor: analysis/qnap_pc1.py (pure python, 1 MiB in 0.5 s). Decrypted 5.2.11.3683 -> extract/qts-5.2.11.3683/fw/
+- [x] unpack initrd.boot (cpio x2) / rootfs2.bz (LZMA tar) / kernel vmlinux (gzip payload @15281)
+- [x] boot chain + init scripts (init, rcS, S20init_check hal_app --boot, S30mountall rootfs_ext->md13, DOM A/B partitions)
+- [x] QTS stack map (Qthttpd 8080, stunnel 443, Apache 80/8081/5000, php-fpm, 70 daemons, LDAP auth)
+- [x] trust chain verified (CMS over SHA-1(file), RSA-2048 QNAP_CA, GRUB DSA/SHA-1 .sig, cs_daemon, PC1 4th-arg package sig)
+- [x] HAL command surface + TS-1685 model.conf (IT8528 SIO, MachXO2 CPLD, EC QY38 ED10, fans, disks, NIC, PCIe, USB, DIMM)
+- [x] kernel + shipped drivers (mpt3sas, dm-thin/tier/cache, igb/ixgbe/i40e/mlx5...); GPL QTS 5.2.3 kernel source + TS-X85 config pulled (gpl/)
+- [x] FIRMWARE.md (analysis/FIRMWARE.md)
+- [x] hardware BOM (analysis/notes/HARDWARE.md) — Xeon D-1521/D-1531 SoC, Marvell 88SE1475 (inferred), IT8528 EC, single DOM, single PSU
+- [x] REPORT.md top-level synthesis (analysis/REPORT.md)
+- [x] vault: 06-Research/Knowledge/QNAP TS-1685 Firmware and Hardware Internals.md + _runs/qnap-ts-1685-firmware-2026-12-03/ (commit c426b84e7)
+- [x] skill: 07-Skills/qnap-firmware (symlinked at ~/.hermes/skills/infrastructure/qnap-firmware)

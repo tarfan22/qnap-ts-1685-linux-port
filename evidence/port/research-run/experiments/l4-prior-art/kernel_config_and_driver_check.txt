@@ -1,0 +1,74 @@
+# Ubuntu kernel config check (run 2026-12-03 on gh-dt)
+# source debs: https://mirrors.kernel.org/ubuntu/pool/main/l/linux/linux-buildinfo-6.8.0-151-generic_6.8.0-151.151_amd64.deb and linux-buildinfo-7.0.0-44-generic_7.0.0-44.44_amd64.deb
+## kcfg/usr/lib/linux/6.8.0-151-generic/config
+CONFIG_X86_MCE_INTEL=y
+CONFIG_MICROCODE=y
+# CONFIG_MICROCODE_LATE_LOADING is not set
+CONFIG_ACPI_BUTTON=y
+CONFIG_INTEL_IDLE=y
+CONFIG_PCIEASPM_DEFAULT=y
+# CONFIG_PCIEASPM_POWERSAVE is not set
+# CONFIG_PCIEASPM_POWER_SUPERSAVE is not set
+# CONFIG_PCIEASPM_PERFORMANCE is not set
+CONFIG_BLK_DEV_MD=y
+CONFIG_MD_AUTODETECT=y
+CONFIG_MD_RAID1=m
+CONFIG_IGB=m
+CONFIG_IXGBE=m
+CONFIG_SERIAL_8250_CONSOLE=y
+CONFIG_I2C_I801=m
+CONFIG_SENSORS_CORETEMP=m
+CONFIG_SENSORS_IT87=m
+# CONFIG_WATCHDOG_NOWAYOUT is not set
+CONFIG_ITCO_WDT=m
+CONFIG_EDAC_SBRIDGE=m
+## kcfg7/usr/lib/linux/7.0.0-44-generic/config
+CONFIG_X86_MCE_INTEL=y
+CONFIG_MICROCODE=y
+# CONFIG_MICROCODE_LATE_LOADING is not set
+# CONFIG_MICROCODE_DBG is not set
+CONFIG_ACPI_BUTTON=y
+CONFIG_INTEL_IDLE=y
+CONFIG_PCIEASPM_DEFAULT=y
+# CONFIG_PCIEASPM_POWERSAVE is not set
+# CONFIG_PCIEASPM_POWER_SUPERSAVE is not set
+# CONFIG_PCIEASPM_PERFORMANCE is not set
+CONFIG_BLK_DEV_MD=y
+CONFIG_MD_AUTODETECT=y
+CONFIG_MD_RAID1=m
+CONFIG_IGB=m
+CONFIG_IXGBE=m
+CONFIG_SERIAL_8250_CONSOLE=y
+CONFIG_I2C_I801=m
+CONFIG_I2C_I801_MUX=y
+CONFIG_SENSORS_CORETEMP=m
+CONFIG_SENSORS_IT87=m
+# CONFIG_WATCHDOG_NOWAYOUT is not set
+CONFIG_ITCO_WDT=m
+CONFIG_EDAC_SBRIDGE=m
+## upstream 88SE1475 (1b4b:1475) check, torvalds/linux master + pci-ids.ucw.cz, 2026-12-03
+ahci.c matches for 1475: 0
+mv_init.c matches for 1475: 0
+mvumi.c matches for 1475: 0
+pci.ids 1b4b:1475 entry lines: 0
+## QTS GPL kernel_cfg/TS-X85/linux-5.10-x86_64.config
+CONFIG_KEXEC=y
+# CONFIG_KEXEC_FILE is not set
+CONFIG_KEXEC_JUMP=y
+CONFIG_KEXEC_CORE=y
+# CONFIG_MD_AUTODETECT is not set
+kexec binaries in extracted QTS 5.2.11.3683: 0
+## libuLinux_Storage.so strings (QTS 5.2.11.3683)
+%s:Volume(%d):RAID(%d) Use mdadm -CfR to expand MD size.
+/sbin/mdadm -CfR %s -e 0.90 
+/sbin/mdadm -CfR %s 
+/sbin/mdadm -CfR %s -e 1.0 --name %d 
+/sbin/mdadm -CfR %s -e 0.90 --chunk=%d -l%d -n%d -z %llu
+/sbin/mdadm -CfR %s -e 1.0 --name %d --chunk=%d -l%d -n%d -z %llu
+/sbin/lvcreate --type tier-thin-pool --bypassoff --thinpool tp%d %s --size %lluS --tier 0 %s --poolmetadatasize %lluS -c %u -Zn %s %s &>/dev/null 2>>/dev/null
+/sbin/lvcreate --type tier-thin-pool --thinpool tp%d %s --size %lluS --tier 2 %s --poolmetadatasize %lluS -c %u -Zn %s %s &>/dev/null 2>>/dev/null
+/sbin/lvcreate --type thin-pool --thinpool tp%d %s --size %lluS --poolmetadatasize %lluS -c %u -Zn %s %s &>/dev/null 2>>/dev/null
+/sbin/lvcreate --name lv%d %s %s --type thick --thinpool tp%d %s %s &>/dev/null 2>>/dev/null
+/sbin/lvdatac vg%d/lv%d --type thick &>/dev/null 2>>/dev/null
+/sbin/mdadm -CfR %s -e 1.0 --name %d --assume-clean --bitmap=none --level=1 --chunk=512 --raid-devices=1 %s
+/sbin/mdadm -CfR %s -e 1.0 --name %d --assume-clean --bitmap=none --level=1 --chunk=512 --raid-devices=2 %s %s

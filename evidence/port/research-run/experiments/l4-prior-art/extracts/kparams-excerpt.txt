@@ -1,0 +1,11 @@
+ intel_idle.max_cstate= [KNL,HW,ACPI,X86]
+ 0 disables intel_idle and fall back on acpi_idle.
+ 1 to 9 specify maximum depth of C-state.
+
+ pcie_aspm= [PCIE] Forcibly enable or ignore PCIe Active State Power
+ Management.
+ off Don't touch ASPM configuration at all. Leave any
+ configuration done by firmware unchanged.
+ force Enable ASPM even on devices that claim not to support it.
+ WARNING: Forcing ASPM on may cause system lockups.
+

@@ -1,0 +1,159 @@
+# DS1812+ findings as of 2026-09-23
+
+> Publication copy: network addresses, MACs, serials, UUIDs and host identities
+> are anonymized examples. Historical validation refers to the original lab
+> artifacts; configure and validate your own hardware before use.
+
+Historical pre-rebuild observations follow. For the current separate OS RAID1
+and data RAID6 installation and subsequent live checks, see the
+[OS separation execution log](ds1812-os-separation-plan.md).
+
+This record includes the verified revision-m cold boot. The detailed
+[test chronology](ds1812-takeover-2026-09-23.md) records earlier failures
+and subsequent repairs. It supersedes the older boot-chain conclusions,
+Debian 12 / OMV 7 goal, and “still on 3.10” status in the earlier lab notes.
+
+The machine is a Synology DS1812+ used as a bulk backup NAS. It is not a
+Ceph node. The finished system is Debian 13 and OpenMediaVault 8 on a
+kernel Debian 13 still updates. Linux 6.1 was the stepping stone that
+first brought the network up.
+
+## What is installed
+
+| Item | State |
+|---|---|
+| Volume | `vg1000/lv` on RAID6 `md127`, mounted and upgraded in place |
+| Debian | 13.7 (was 12.15) |
+| OpenMediaVault | 8.5.9-1, status installed (was 7.7.24-7) |
+| Hostname | `storage` |
+| Kernel package on the volume | `6.12.107+deb13-amd64` |
+| Kernel that has actually run on the metal | `6.12.107+deb13-amd64`, automatic systemd handoff with revision m |
+| Automatic boot into systemd | Revision m cold boot verified: Debian, SSH, OMV web page |
+
+The upgrade ran in a chroot from the 6.1 diagnostic shell. A later
+supervised revision-l boot started systemd as PID 1 and served OMV.
+A subsequent physical power cycle cold-booted automatic revision m.
+Software reboot from the earlier faulted kernel did not return; warm
+reboot from m remains unverified.
+
+## Boot path that works
+
+The BIOS only starts a USB device whose ID is `F400:F400`. A normal
+Debian installer stick does not start. The rear black USB 2.0 port next
+to LAN1 is the port that works with the case closed.
+
+The factory loader is GRUB 0.97. `chainloader` only loads an image. It
+does not start it. The next `kernel` line overwrites that choice, and
+the factory 3.10 kernel boots. A token on the factory command line does
+not prove the child program ran.
+
+The menu entry that reaches a child is tab-indented and has `boot`
+immediately after `chainloader`:
+
+```
+title DIAG61
+ root (hd0,0)
+ chainloader /EFI/boot/selector.efi
+ boot
+```
+
+After that child returns, the factory loader loops. It does not continue
+to the next title. `fallback` is not a watchdog. `savedefault 1` does
+not mean “boot entry 1” on this loader.
+
+`selector.efi` rewrites both menu files to the factory entries, then
+starts GRUB2. The rewrite happens first, so a dark experiment returns to
+the factory kernel on the following power-on. GRUB2 is loaded from a
+memory buffer, which leaves it with no disk. The selector copies a
+device handle into the loaded image at offset `0x18` before
+`StartImage`. For the 6.12 kernel, that handle is the FAT volume that
+contains `\vender` (the second partition), because the 12 MB kernel does
+not fit beside the bootloader on the 16 MB EFI partition. GRUB2’s
+embedded script is still:
+
+```
+linux /vmlinuz-6.1 console=ttyS0,115200
+initrd /initrd-6.1.gz
+boot
+```
+
+On the second partition those names now hold Linux 6.12.107 and
+initrd `diag-20260923o` (installed/read-back verified; revision m
+was the preceding successful cold boot). The factory `zImage` and `rd.gz` on that
+partition were not replaced.
+
+## Network
+
+The cabled port is the 82574L at PCI `0000:01:00.0`. The second 82574L
+is `0000:02:00.0`. The onboard 82567 at `0000:00:19.0` has no interrupt
+and must not be given DHCP.
+
+LAN1 uses sticker MAC `02:00:00:00:00:01` and the existing DHCP reservation
+`192.0.2.4`. The earlier revision-m boot used EEPROM MAC
+`02:00:00:00:00:02` and `.32`; this was corrected live with SSH and OMV
+verified at `.4`. Revision o sets the sticker MAC before ramdisk DHCP,
+and `/etc/systemd/network/10-ds1812-lan1.link` preserves it in Debian.
+The new image is installed but has not yet been reboot-tested.
+
+systemd names LAN1 `enp1s0`; the networkd bootstrap configuration owns its
+DHCP lease using `ClientIdentifier=mac`. Factory 3.10 recovery also uses
+the sticker MAC and `.4`. See the guide for installed-system network and
+graphics configuration. The router reservation was verified, not modified.
+
+BusyBox `udhcpc` looks for `/etc/udhcpc/default.script`. The script
+shipped at `/usr/share/udhcpc/default.script` is ignored unless `-s`
+points at it. Telnet needs a devpts mount or the shell has no terminal.
+
+kexec does not carry the NIC unlock across to the next kernel. Do not
+use it.
+
+## Disks
+
+The Intel AHCI controller `8086:3a22` has six ports. The last two bays
+are on the two ports of Silicon Image 3132 (`1095:3132`) at
+`0000:03:00.0`; the live bay mapping confirmed both there. A second
+3132 is present at `0000:04:00.0`. The last two disks stay invisible until `sata_sil24`
+is loaded. Bay LEDs were initially dark because the factory LED setup
+was missing. All eight green presence lights have now been restored live
+using the AHCI LED interface and GPIO24/29/47; see the
+[LED investigation](ds1812-leds-2026-09-23.md). After the read test,
+the user reported blinking followed by steady green. Green presence does
+not certify disk health.
+
+`md127` is RAID6, metadata 1.2, name `STORAGE:2`, UUID
+`11111111:22223333:44445555:0000000f`, eight members. Assemble that UUID
+only. Do not scan, create, or force it. With all eight present it
+starts cleanly and then begins a resync that sits at 0 KB/s. The boot
+image writes `frozen` to `/sys/block/md127/md/sync_action` before it
+touches the volume.
+
+`vg1000/lv` is the Debian filesystem. It is ext4, 4 KiB blocks, with
+7492 reserved group-descriptor blocks. Linux 4.7 and later reject a
+count above `blocksize/4` (1024 here) and refuse the mount. The volume
+was not rewritten. The ext4 driver in the ramdisk has that one
+conditional branch replaced with NOPs. The on-disk superblock is
+unchanged.
+
+## Upgrade traps
+
+The chassis clock came up as January 2001. APT then rejected every
+Release file as “not valid yet,” and a later cleanup step removed
+OpenMediaVault 7 because the new packages had never been fetched. Set
+the clock before `apt-get update`.
+
+The Atom D2700 has no SSE4.2. Debian’s `sse4.2-support` package aborts
+unless `IGNORE_ISA=1` is set in the environment.
+
+`omv-release-upgrade` is the supported 7-to-8 path. Its `whiptail`
+prompts and its `systemctl` stops do not work from a chroot whose PID 1
+is the ramdisk. The same pre-upgrade steps, a noninteractive
+`dist-upgrade`, and `apt-get install openmediavault` are what landed
+8.5.9-1.
+
+## Published files
+
+`release/ds1812-unlock/` holds the ramdisk, the selector, the init
+script, and checksums. The short procedure is
+`docs/ds1812-unlock-guide.md`. The narrative is
+`docs/ds1812-unlock-post.md`.
+

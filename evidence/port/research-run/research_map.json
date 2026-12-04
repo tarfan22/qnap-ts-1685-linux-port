@@ -1,0 +1,107 @@
+{
+ "question": "Replace QTS with Ubuntu on the QNAP TS-1685 keeping every device functional: every feasible route, step by step",
+ "scope": "tailored",
+ "depth": "exhaustive",
+ "branches": {
+  "boot_gates": {
+   "priority": "high",
+   "status": "strong",
+   "evidence_classes": {
+    "official_docs": "present",
+    "source_code": "present",
+    "community": "present"
+   },
+   "questions": [
+    "UEFI secure boot state on TS-1685",
+    "GRUB check_signatures default",
+    "BIOS/boot-menu access without video",
+    "DOM-less behaviour",
+    "kexec/chainload routes"
+   ]
+  },
+  "kernel_drivers": {
+   "priority": "high",
+   "status": "strong",
+   "evidence_classes": {
+    "source_code": "present",
+    "official_docs": "present",
+    "benchmark": "present"
+   },
+   "questions": [
+    "mainline support for Marvell 88SE1475 (1b4b:1475)",
+    "Ubuntu userland on QNAP 5.10.60 kernel",
+    "GPL kernel build from the 49-file drop",
+    "ixgbe X552/X557 status",
+    "md9/md13 wipe"
+   ]
+  },
+  "ec_fans_leds_lcd": {
+   "priority": "high",
+   "status": "strong",
+   "evidence_classes": {
+    "source_code": "present",
+    "community": "present",
+    "implementation_experience": "present"
+   },
+   "questions": [
+    "ITE EC register map for fan PWM/temps",
+    "it87 vs custom tool",
+    "bay LEDs via CPLD/libahci",
+    "A78 serial LCD protocol",
+    "EC autonomous behaviour",
+    "power button/ACPI"
+   ]
+  },
+  "prior_art_logistics": {
+   "priority": "high",
+   "status": "partial",
+   "evidence_classes": {
+    "community": "present",
+    "official_docs": "present",
+    "implementation_experience": "present"
+   },
+   "questions": [
+    "published non-QNAP OS installs on QNAP x86",
+    "headless serial Ubuntu install",
+    "boot device choice (512 MB DOM)",
+    "wiping QNAP arrays",
+    "VM/container alternatives",
+    "Xeon D caveats"
+   ]
+  },
+  "adversarial_failure_modes": {
+   "priority": "high",
+   "status": "strong",
+   "evidence_classes": {
+    "source_code": "present",
+    "community": "present"
+   },
+   "questions": [
+    "binary-only mv14xx and kernel ABI",
+    "no fan control without HAL = thermal risk",
+    "md autodetect grabbing QNAP arrays",
+    "locked GRUB / secure boot",
+    "DOM brick",
+    "X552 link-drop erratum",
+    "loss of LCD/LED/buzzer",
+    "GPL compliance for redistribution"
+   ]
+  },
+  "boot_device_and_dom": {
+   "priority": "high",
+   "status": "strong",
+   "evidence_classes": {
+    "source_code": "present",
+    "official_docs": "present",
+    "community": "present"
+   },
+   "questions": [
+    "DOM partition layout and size vs Ubuntu ESP minimum",
+    "USB/M.2 bootability from the BIOS",
+    "DOM connector and replacement",
+    "NVMe-on-PCIe boot reports"
+   ]
+  }
+ },
+ "novelty": "low after convergence sweep (lanes 1-4 returned no new branches beyond the map)"
+}

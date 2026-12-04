@@ -1,0 +1,41 @@
+{
+  "query": "Replace QTS with Ubuntu on the QNAP TS-1685 keeping every device functional: every feasible route, step by step",
+  "mode": "complex",
+  "provider_preference": "auto",
+  "provider_used": "web_search keyless fallback + web_extract",
+  "created_at": "2026-12-04T01:05:37Z",
+  "depth": "exhaustive",
+  "subagents_used": true,
+  "spot_checked_claims": [
+    "c1",
+    "c3",
+    "c5",
+    "c8",
+    "c12",
+    "c14",
+    "c25"
+  ],
+  "experiments": [
+    "experiments/ubuntu-config/driver-check.txt",
+    "experiments/ubuntu-config/config-6.8.0-151-generic",
+    "experiments/recovery-image-ts-x85/README.txt",
+    "experiments/l4-prior-art/kernel_config_and_driver_check.txt",
+    "/mnt/data/qnap-ts-1685/mv14xx/build-against-7.2.15.log"
+  ],
+  "second_pass": [
+    "GRUB enforcement contradiction (lane 2 inference vs lane 1 inspected image) resolved in favour of the inspected factory DOM; field-unit DOM left as open question oq1",
+    "lane 4 'no mv14xx source' superseded by lane 2's QNAP QXP-1600eS package find (verified locally)",
+    "Ubuntu ESP minimum (538 MiB) vs DOM size (492 MiB) checked; DOM /boot route requires manual partitioning",
+    "autodetect claim c22 re-snippeted against the live docs.kernel.org text (c22c)"
+  ],
+  "hardware_note": "no TS-1685 unit available; hands-on checks limited to host-side analysis of the firmware image, QNAP's GPL/mv14xx sources, the factory DOM image and Ubuntu's kernel config",
+  "spot_check_notes": "c1 DOM image dumps re-read (grub.cfg, moddep.lst); c3 QNAP recovery-guide extract re-read; c5 archlinux lspci dump refetched; c8 mv14xx source tree and com_product.h grep re-run; c12 qnap8528 README refetched (master); c14 PR #30 state via GitHub API; c25 archived owner quote located in pullpush extract",
+  "experiment_exempt": null,
+  "providers_used": [
+    "web_search",
+    "web_extract",
+    "urllib (GitHub API, raw.githubusercontent.com, docs.kernel.org, Ubuntu archive mirror)"
+  ],
+  "provider_used_at": "2026-12-04T01:35:00Z",
+  "refute_none_reason": "searched for mainline 88SE1475 support (ahci.c, mvsas, linux-scsi), published TS-1685 Ubuntu/Debian installs, locked GRUB on QTS 5.x DOMs; none found"
+}

@@ -1,0 +1,674 @@
+
+
+ If you are thinking about putting TrueNAS on your QNAP - it is just wow on mine! | TrueNAS Community
+
+TrueNAS
+iX
+
+- 
+
+ Forums
+
+ New posts
+
+ Search forums
+
+ Blog
+
+ Forum Rules
+
+ TrueNAS Community SLA
+
+ Need Help Logging In?
+
+- 
+
+ What's new
+
+ New posts
+
+ New resources
+
+ Latest activity
+
+- 
+
+ Documentation
+
+ FreeNAS
+
+ TrueNAS
+
+ TrueCommand
+
+- 
+
+ Download
+
+ TrueNAS CORE
+
+ TrueNAS SCALE
+
+ TrueCommand
+
+- 
+
+ Resources
+
+ Software Status
+
+ Latest reviews
+
+ Search resources
+
+- 
+
+ Report a Bug
+
+ Report TrueNAS Bug
+
+ Report TrueCommand Bug
+
+ How To Make a Good Bug Report
+
+- 
+
+ Careers
+
+ Log in
+
+ What's new
+
+ Search
+
+## Search
+
+ Everywhere
+Threads
+This forum
+This thread
+
+ Search titles only
+
+ By:
+
+ Search
+ Advanced search…
+
+- 
+
+ New posts
+
+- 
+
+ Search forums
+
+- 
+
+ Blog
+
+- 
+
+ Forum Rules
+
+- 
+
+ TrueNAS Community SLA
+
+- 
+
+ Need Help Logging In?
+
+ Menu
+
+ Log in
+
+Install the app
+ Install
+
+- 
+
+## Important Announcement for the TrueNAS Community.
+
+The TrueNAS Community has now been moved. This forum has become READ-ONLY for historical purposes. Please feel free to join us on the new TrueNAS Community Forums
+
+- 
+
+ Forums
+
+- 
+
+ TrueNAS
+
+- 
+
+ TrueNAS SCALE
+
+You are using an out of date browser. It may not display this or other websites correctly.
+You should upgrade or use an alternative browser.
+
+## If you are thinking about putting TrueNAS on your QNAP - it is just wow on mine!
+
+- 
+
+ Thread starter
+
+ tre4B
+
+- 
+
+ Start date
+
+ Jan 19, 2023
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Jan 19, 2023
+
+- 
+
+- 
+
+ #1
+
+I thought I would put this on here as others like me may have been concerned about QNAP OS breaches and wondered if there is something better and or safer out there than QTS to run on the hardware.
+
+I looked into this for quite a while and when I struggled initially getting it to boot nearly stopped trying. I am so glad that I did get TrueNAS going, it is like I have a whole new NAS. Compared to QTS my NAS is so fast, operations are completing so much quicker and things that in the past had taken days to copy to and from the QNAP are completing well within one day. This is all on exactly the same hardware. On my QNAP TrueNAS feels so responsive.
+
+Other issues have gone too. I never knew if I would be able to access the QNAP from windows. Some days it would show up in Networks others it would not, or would appear after a long time. It always opened each file and directory so slowly too, now they open almost as fast as the local hard drives.
+
+I'm only doing really basic stuff and only for one small household, so barely scratching the capabilities of TrueNAS, yet that is all I needed on the QNAP ever and had to deal with a lot of stuff I did not want slowing the box down. Granted TrueNAS may not work for your particular QNAP model, but if you are thinking of trying and have a model strong enough to try it, then it is really worth a go. 
+
+now all I need to do is manage to get iSCSI to start working 
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+- 
+
+Reactions:
+morganL, Damianos and HoneyBadger
+
+ L 
+
+## leigou
+ Dabbler
+
+ Joined
+ Jan 19, 2023
+
+ Messages
+ 11
+
+- 
+
+ Jan 19, 2023
+
+- 
+
+- 
+
+ #2
+
+Which QNAP model did you install TrueNas (Scale or Core?) on? Is your fan controller working or did you manually set at 100%?
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Jan 20, 2023
+
+- 
+
+- 
+
+ #3
+
+I'm using a TS543be (more details in signature). I've not specifically checked the fan operation, however I have kept an eye on the temps which seem about the same as when it was operating on QTS. Have you tried and had issues with this? I cannot say I have specifically checked it as it runs in a network cabinet in my understairs cupboard and that does tend to make things in there run hot (which is why I tend to keep an eye on temps). If there are any tests you would like me to run I am happy to do so, I may find out more about this. In truth TrueNAS is working so much better than QTS I would probably look for a way round anyway.
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+ L 
+
+## leigou
+ Dabbler
+
+ Joined
+ Jan 19, 2023
+
+ Messages
+ 11
+
+- 
+
+ Jan 23, 2023
+
+- 
+
+- 
+
+ #4
+
+The HHDs seldom get that hot. However, the x2 M.2 nvme 1TB SSDs RAID1 - QTS 'system' plus, VMs and Containers - can get hot so fans ramp up automatically. Thanks for offer and suggestion, yes I'll monitor the temps more closely this week and try installing TrueNAS weekend coming. Is there way to set a fixed speed (e.g. 50%) for fans in TureNAS (other than 100%)?
+
+ S 
+
+## Sirfucksworth
+ Cadet
+
+ Joined
+ Jul 17, 2023
+
+ Messages
+ 2
+
+- 
+
+ Jul 20, 2023
+
+- 
+
+- 
+
+ #5
+
+I decided to add a NAS to my homelab and sunset my old desktop that played that role. So I picked up a QNAP TVS-871U-RP 8x for a couple hundred bucks on eBay. Received the unit to find that the usb dom module was missing and I could not figure out how to get QTS onto the system. I decided to try out truenas core and it was surprisingly easy to setup and run jails. I however was curious about switching to scale and that's really where my rabbit hole started. I had my OS and App pools running on the m.2 SSD's I put into it and I could never get Kubernetes to work. It would always say the service was not running and apps would hang at 0%. I tried clean installs, setting and unsetting the pools, restarts, everything I could find online and nothing worked. Then I find a lonely post about someone with a mechanical drive that was having the same issues and switched to a SSD. So I plopped a nvme pcie into the unit and assigned that as the app pool and boom Kubernetes started working. So I image the speed of those m.2 drives or the slots are not fast enough for Kubernetes liking. Everything is currently running smooth. I will be swapping out the i5 for a i7 I got off eBay to add 4 more threads to the unit. My only gripe about this setup is the HDD lights on the hot swap bays do not seem to work with Truenas. I can live without that but it would be nice to get em working. Outside of that the fans can get loud but not loud enough to be heard on mic or my wife complaining about it. If anyone has any insight into getting the lights to work let me know. Other than that, I think it was a blessing that I couldn't get QTS to work and that sent me to Truenas.
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Aug 11, 2023
+
+- 
+
+- 
+
+ #6
+
+One thing I did not note above is that my QNAP has 16GB ram in it. Technically that is not supported by QNAP, but I read of others that had tried and it all worked, so I did the same to mine. That may give it an advantage over a standard 8GB one. In truth, I had forgotten about it until I saw your post.
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+## bklyngaucho
+ Dabbler
+
+ Joined
+ Jan 24, 2022
+
+ Messages
+ 13
+
+- 
+
+ Aug 24, 2023
+
+- 
+
+- 
+
+ #7
+
+ tre4B said:
+
+ I thought I would put this on here as others like me may have been concerned about QNAP OS breaches and wondered if there is something better and or safer out there than QTS to run on the hardware.
+
+I looked into this for quite a while and when I struggled initially getting it to boot nearly stopped trying. I am so glad that I did get TrueNAS going, it is like I have a whole new NAS. Compared to QTS my NAS is so fast, operations are completing so much quicker and things that in the past had taken days to copy to and from the QNAP are completing well within one day. This is all on exactly the same hardware. On my QNAP TrueNAS feels so responsive.
+
+Other issues have gone too. I never knew if I would be able to access the QNAP from windows. Some days it would show up in Networks others it would not, or would appear after a long time. It always opened each file and directory so slowly too, now they open almost as fast as the local hard drives.
+
+I'm only doing really basic stuff and only for one small household, so barely scratching the capabilities of TrueNAS, yet that is all I needed on the QNAP ever and had to deal with a lot of stuff I did not want slowing the box down. Granted TrueNAS may not work for your particular QNAP model, but if you are thinking of trying and have a model strong enough to try it, then it is really worth a go.
+
+now all I need to do is manage to get iSCSI to start working 
+
+Click to expand...
+
+Did you follow a particular guide to get this installed? If so, can you share?
+
+ T 
+
+## tre4B
+ Dabbler
+
+ Joined
+ Dec 6, 2022
+
+ Messages
+ 33
+
+- 
+
+ Aug 25, 2023
+
+- 
+
+- 
+
+ #8
+
+ bklyngaucho said:
+
+ Did you follow a particular guide to get this installed? If so, can you share?
+
+Click to expand...
+
+I didn't I am afraid, I worked it out as I went along.
+
+My biggest challenge was that the QNAP refused to boot from the NVME disks I added via its internal PCI bus. This meant in the end I used a pair of USB3 connected NVME drives for the booting of the machine. USB devices boot happily, and I reasoned if they were NVME drives and not USB sticks this should be reliable, and it has proven to be. I even shutdown the machine every night and restart it every morning as otherwise the noise keeps my other half awake.
+
+In truth because of the use of USB drives this was all non-destructive as you can install TrueNas to those and run it up without affecting any other disks in the machine. If it seems to work okay from there you can then choose to make use of the other drives within the box. This worked well for me as I had installed the internal NVME drives in the QNAP so I could simply use them as data stores in TrueNAS without affecting the main spinning disk array.
+
+ Show : See My TrueNAS system
+
+Home user of:
+
+TrueNAS Scale version: TrueNAS-SCALE-22.12.0
+
+Hardware:
+
+QNAP TS453Be
+
+(Intel® Celeron® J3455 4-core 1.5 GHz)
+
+16GB ram,
+
+4x8TB internal Hard Disk,
+
+2x500GB internal SSD,
+
+Boot drive 2xUSB 3 connected 128GB SSD
+
+Network: 2 ports Zyxcel 1900 24E managed network switch
+
+- 
+
+Reactions:
+bklyngaucho
+
+## bklyngaucho
+ Dabbler
+
+ Joined
+ Jan 24, 2022
+
+ Messages
+ 13
+
+- 
+
+ Aug 25, 2023
+
+- 
+
+- 
+
+ #9
+
+Thank you, sounds like a risk free way to try it out.
+
+ You must log in or register to reply here.
+
+New Forums
+
+## Important Announcement for the TrueNAS Community.
+
+ The TrueNAS Community has now been moved.
+ This forum will now become READ-ONLY for historical purposes.
+ Please feel free to join us on the new TrueNAS Community Forums.
+
+## 
+ Related topics on
+ forums.truenas.com
+ for thread: "If you are thinking about putting TrueNAS on your QNAP - it is just wow on mine!"
+
+## 
+ Similar threads
+
+ E 
+
+ Adventures in TrueNAS SCALE on QNAP Hardware
+
+- elvisimprsntr
+
+- Sep 16, 2021
+
+- TrueNAS SCALE
+
+ 3
+
+ 4
+
+ 5
+
+ 6
+
+ 7
+
+ Replies
+ 135
+
+ Views
+ 86K
+
+ May 29, 2023
+
+ NugentS
+
+ C 
+
+ Replication from Truenas Scale to my old Qnap NAS
+
+- corin.corvus
+
+- Nov 11, 2022
+
+- TrueNAS SCALE
+
+ Replies
+ 8
+
+ Views
+ 8K
+
+ May 8, 2023
+
+ sammael
+
+ QNAP to TrueNAS Scale - migrate data by physically moving discs?
+
+- Lord Baldrick
+
+- Oct 5, 2023
+
+- TrueNAS SCALE
+
+ Replies
+ 6
+
+ Views
+ 7K
+
+ Oct 15, 2023
+
+ danb35
+
+ D 
+
+ Has anyone installed TrueNas Scale on a QNAP TS-659 Pro ?
+
+- ddos127
+
+- Jan 29, 2022
+
+- TrueNAS SCALE
+
+ Replies
+ 7
+
+ Views
+ 8K
+
+ Jul 26, 2023
+
+ ddos127
+
+ D 
+
+ L 
+
+ TrueNAS Scale on a QNAP TVS-672XT?
+
+- leigou
+
+- Jan 19, 2023
+
+- General
+
+ Replies
+ 0
+
+ Views
+ 3K
+
+ Jan 19, 2023
+
+ leigou
+
+ L 
+
+ Share:
+
+ Facebook
+
+ Twitter
+
+ Reddit
+
+ Pinterest
+
+ Tumblr
+
+ WhatsApp
+
+ Email
+
+ Share
+
+ Link
+
+- 
+
+ Forums
+
+- 
+
+ TrueNAS
+
+- 
+
+ TrueNAS SCALE
+
+- 
+ TrueNAS Light Theme
+
+- Privacy policy
+
+- Help
+
+- RSS
+
+- 
+
+ Forum is Read Only.
+
+ Top
+
+

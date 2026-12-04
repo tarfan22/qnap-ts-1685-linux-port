@@ -1,0 +1,7 @@
+url: https://www.truenas.com/community/threads/attempting-to-use-qnap-ts-1886xu.92815/
+
+# Attempting to use QNap TS-1886XU
+## [pbrunnen](https://www.truenas.com/community/members/pbrunnen.86025/)
+### Dabbler
+Hello all,
+Just an update here as I've had some discussion in the Scale forums, but I wanted to put the detail here for completeness...

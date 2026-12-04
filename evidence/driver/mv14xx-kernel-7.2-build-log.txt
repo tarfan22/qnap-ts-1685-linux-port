@@ -1,0 +1,2079 @@
+make ARCH=x86_64 CC=gcc LD=ld CROSS_COMPILE= V= -C /lib/modules/7.2.15-4-omarchy/build M=/home/ghively/.hermes/cache/scratch/l2/mvbuild modules
+make[1]: Entering directory '/usr/lib/modules/7.2.15-4-omarchy/build'
+make[2]: Entering directory '/home/ghively/.hermes/cache/scratch/l2/mvbuild'
+  CC [M]  linux/linux_main.o
+  CC [M]  linux/hba_exp.o
+  CC [M]  linux/hba_mod.o
+  CC [M]  linux/hba_timer.o
+  CC [M]  linux/mv_os.o
+  CC [M]  linux/linux_iface.o
+  CC [M]  lib/common/com_util.o
+  CC [M]  lib/common/com_u64.o
+linux/hba_exp.c: In function ‘HBA_ModuleInitialize’:
+linux/hba_exp.c:586:25: warning: cast between incompatible function types from ‘void (*)(struct hba_extension *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]
+  586 |                         (void (*)(unsigned long))run_tasklet, (unsigned long)phba);
+      |                         ^
+linux/linux_iface.c:185:6: warning: no previous prototype for ‘ioctlcallback’ [-Wmissing-prototypes]
+  185 | void ioctlcallback(MV_PVOID This, PMV_Request req)
+      |      ^~~~~~~~~~~~~
+linux/linux_iface.c:1172:5: warning: no previous prototype for ‘mv_ata_task_ioctl’ [-Wmissing-prototypes]
+ 1172 | int mv_ata_task_ioctl(struct scsi_device *scsidev, void __user *arg)
+      |     ^~~~~~~~~~~~~~~~~
+linux/linux_iface.c: In function ‘mv_ata_task_ioctl’:
+linux/linux_iface.c:1212:13: error: implicit declaration of function ‘scsi_execute_req’; did you mean ‘scsi_execute_cmd’? [-Wimplicit-function-declaration]
+ 1212 |         if (scsi_execute_req(scsidev, scsi_cmd, DMA_NONE, NULL, 0, &sshdr,
+      |             ^~~~~~~~~~~~~~~~
+      |             scsi_execute_cmd
+linux/linux_iface.c: In function ‘mv_ial_ht_ata_cmd’:
+linux/linux_iface.c:1310:22: error: implicit declaration of function ‘scsi_execute’; did you mean ‘scsi_execute_cmd’? [-Wimplicit-function-declaration]
+ 1310 |         cmd_result = scsi_execute(scsidev, scsi_cmd, data_dir, argbuf, argsize,
+      |                      ^~~~~~~~~~~~
+      |                      scsi_execute_cmd
+linux/linux_iface.c:1318:13: error: implicit declaration of function ‘driver_byte’ [-Wimplicit-function-declaration]
+ 1318 |         if (driver_byte(cmd_result) == DRIVER_SENSE) {/* sense data available */
+      |             ^~~~~~~~~~~
+linux/hba_timer.c:195:9: warning: no previous prototype for ‘hba_scan_host’ [-Wmissing-prototypes]
+  195 | int     hba_scan_host(void)
+      |         ^~~~~~~~~~~~~
+linux/hba_mod.c:89:21: warning: no previous prototype for ‘__dev_to_desc’ [-Wmissing-prototypes]
+   89 | struct mv_adp_desc *__dev_to_desc(struct pci_dev *dev)
+      |                     ^~~~~~~~~~~~~
+linux/hba_timer.c:498:8: warning: no previous prototype for ‘Timer_GetRequestCount’ [-Wmissing-prototypes]
+  498 | MV_U16 Timer_GetRequestCount(MV_U16 maxIo)
+      |        ^~~~~~~~~~~~~~~~~~~~~
+linux/linux_iface.c:1318:40: error: ‘DRIVER_SENSE’ undeclared (first use in this function)
+ 1318 |         if (driver_byte(cmd_result) == DRIVER_SENSE) {/* sense data available */
+      |                                        ^~~~~~~~~~~~
+linux/linux_iface.c:1318:40: note: each undeclared identifier is reported only once for each function it appears in
+linux/linux_iface.c: At top level:
+linux/linux_iface.c:1375:15: warning: no previous prototype for ‘excute_taskfile’ [-Wmissing-prototypes]
+ 1375 | unsigned char excute_taskfile(struct scsi_device *dev,ide_task_request_t *req_task,u8
+      |               ^~~~~~~~~~~~~~~
+linux/mv_os.c: In function ‘ossw_add_timer’:
+linux/mv_os.c:99:17: error: implicit declaration of function ‘del_timer’; did you mean ‘add_timer’? [-Wimplicit-function-declaration]
+   99 |                 del_timer(timer);
+      |                 ^~~~~~~~~
+      |                 add_timer
+linux/linux_iface.c: In function ‘excute_taskfile’:
+linux/linux_iface.c:1433:40: error: ‘DRIVER_SENSE’ undeclared (first use in this function)
+ 1433 |         if (driver_byte(cmd_result) == DRIVER_SENSE) {/* sense data available */
+      |                                        ^~~~~~~~~~~~
+linux/linux_iface.c: At top level:
+linux/linux_iface.c:1464:4: warning: no previous prototype for ‘mv_do_taskfile_ioctl’ [-Wmissing-prototypes]
+ 1464 | u8 mv_do_taskfile_ioctl(struct scsi_device *dev,void __user *arg){
+      |    ^~~~~~~~~~~~~~~~~~~~
+linux/hba_mod.c: In function ‘__release_consistent_mem’:
+linux/hba_mod.c:314:9: error: implicit declaration of function ‘pci_free_consistent’ [-Wimplicit-function-declaration]
+  314 |         pci_free_consistent(dev,
+      |         ^~~~~~~~~~~~~~~~~~~
+linux/mv_os.c: In function ‘ossw_pci_pool_create’:
+linux/mv_os.c:799:16: error: implicit declaration of function ‘pci_pool_create’; did you mean ‘dma_pool_create’? [-Wimplicit-function-declaration]
+  799 |         return pci_pool_create(name, dev, size, align, alloc);
+      |                ^~~~~~~~~~~~~~~
+      |                dma_pool_create
+linux/mv_os.c:799:16: error: returning ‘int’ from a function with return type ‘struct pci_pool *’ makes pointer from integer without a cast [-Wint-conversion]
+  799 |         return pci_pool_create(name, dev, size, align, alloc);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+lib/common/com_util.c:705:8: warning: no previous prototype for ‘MV_CRC_LOOP’ [-Wmissing-prototypes]
+  705 | MV_U32 MV_CRC_LOOP(
+      |        ^~~~~~~~~~~
+lib/common/com_util.c:947:8: warning: no previous prototype for ‘get_available_target_id’ [-Wmissing-prototypes]
+  947 | MV_U16 get_available_target_id(MV_U16 *map_table, MV_U16 id)
+      |        ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/srcu.h:21,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/notifier.h:16,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/arch/x86/include/asm/uprobes.h:13,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/uprobes.h:66,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/mm_types.h:16,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/mmzone.h:22,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/gfp.h:7,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/umh.h:4,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/kmod.h:9,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/module.h:18,
+                 from linux/mv_os.h:77,
+                 from linux/hba_header.h:68,
+                 from linux/hba_timer.c:65:
+linux/hba_timer.c: In function ‘hba_house_keeper_exit’:
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/workqueue.h:802:9: warning: call to ‘__warn_flushing_systemwide_wq’ declared with attribute warning: Please avoid flushing system-wide workqueues. [-Wattribute-warning]
+  802 |         __warn_flushing_systemwide_wq();                                \
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+linux/hba_timer.c:434:9: note: in expansion of macro ‘flush_scheduled_work’
+  434 |         flush_scheduled_work();
+      |         ^~~~~~~~~~~~~~~~~~~~
+linux/linux_iface.c: In function ‘mv_new_ioctl’:
+linux/linux_iface.c:1683:10: error: implicit declaration of function ‘blk_get_request’; did you mean ‘blk_abort_request’? [-Wimplicit-function-declaration]
+ 1683 |     rq = blk_get_request(q, writing ? REQ_OP_SCSI_OUT : REQ_OP_SCSI_IN, 0);
+      |          ^~~~~~~~~~~~~~~
+      |          blk_abort_request
+linux/linux_main.c: In function ‘mv_probe’:
+linux/linux_main.c:279:11: error: implicit declaration of function ‘pci_set_dma_mask’ [-Wimplicit-function-declaration]
+  279 |     if ( !pci_set_dma_mask(dev, DMA_BIT_MASK(64)) ) {
+      |           ^~~~~~~~~~~~~~~~
+linux/mv_os.c: In function ‘ossw_pci_pool_destroy’:
+linux/mv_os.c:804:9: error: implicit declaration of function ‘pci_pool_destroy’; did you mean ‘dma_pool_destroy’? [-Wimplicit-function-declaration]
+  804 |         pci_pool_destroy(pool);
+      |         ^~~~~~~~~~~~~~~~
+      |         dma_pool_destroy
+  CC [M]  lib/common/com_scsi.o
+linux/mv_os.c: In function ‘ossw_pci_pool_alloc’:
+linux/mv_os.c:809:16: error: implicit declaration of function ‘pci_pool_alloc’; did you mean ‘dma_pool_alloc’? [-Wimplicit-function-declaration]
+  809 |         return pci_pool_alloc(pool, GFP_ATOMIC, (dma_addr_t *)dma_handle);
+      |                ^~~~~~~~~~~~~~
+      |                dma_pool_alloc
+linux/mv_os.c:809:16: error: returning ‘int’ from a function with return type ‘void *’ makes pointer from integer without a cast [-Wint-conversion]
+  809 |         return pci_pool_alloc(pool, GFP_ATOMIC, (dma_addr_t *)dma_handle);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+linux/hba_mod.c: In function ‘__alloc_consistent_mem’:
+linux/hba_mod.c:341:41: error: implicit declaration of function ‘pci_alloc_consistent’ [-Wimplicit-function-declaration]
+  341 |         mod_res->virt_addr = (MV_PVOID) pci_alloc_consistent(dev,
+      |                                         ^~~~~~~~~~~~~~~~~~~~
+linux/hba_mod.c:341:30: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  341 |         mod_res->virt_addr = (MV_PVOID) pci_alloc_consistent(dev,
+      |                              ^
+linux/linux_iface.c:1683:39: error: ‘REQ_OP_SCSI_OUT’ undeclared (first use in this function); did you mean ‘REQ_OP_DRV_OUT’?
+ 1683 |     rq = blk_get_request(q, writing ? REQ_OP_SCSI_OUT : REQ_OP_SCSI_IN, 0);
+      |                                       ^~~~~~~~~~~~~~~
+      |                                       REQ_OP_DRV_OUT
+linux/hba_mod.c: At top level:
+linux/hba_mod.c:671:23: warning: no previous prototype for ‘__mv_get_ext_from_adp_id’ [-Wmissing-prototypes]
+  671 | struct hba_extension *__mv_get_ext_from_adp_id(int id)
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from linux/mv_os.h:76,
+                 from linux/hba_header.h:68,
+                 from linux/hba_mod.c:65:
+linux/hba_mod.c: In function ‘mv_hba_stop’:
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/list.h:817:22: error: passing argument 1 of ‘list_is_head’ from incompatible pointer type [-Wincompatible-pointer-types]
+  817 |         list_is_head(&pos->member, (head))
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/list.h:827:15: note: in expansion of macro ‘list_entry_is_head’
+  827 |              !list_entry_is_head(pos, head, member);                    \
+      |               ^~~~~~~~~~~~~~~~~~
+linux/hba_mod.c:836:17: note: in expansion of macro ‘list_for_each_entry’
+  836 |                 list_for_each_entry(hba_desc, &mv_online_adapter_list, hba_entry)
+      |                 ^~~~~~~~~~~~~~~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/list.h:400:56: note: expected ‘const struct list_head *’ but argument is of type ‘List_Head *’ {aka ‘struct _List_Head *’}
+  400 | static inline int list_is_head(const struct list_head *list, const struct list_head *head)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+linux/hba_mod.c:836:47: error: passing argument 2 of ‘list_is_head’ from incompatible pointer type [-Wincompatible-pointer-types]
+  836 |                 list_for_each_entry(hba_desc, &mv_online_adapter_list, hba_entry)
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/list.h:817:37: note: in definition of macro ‘list_entry_is_head’
+  817 |         list_is_head(&pos->member, (head))
+      |                                     ^~~~
+linux/hba_mod.c:836:17: note: in expansion of macro ‘list_for_each_entry’
+  836 |                 list_for_each_entry(hba_desc, &mv_online_adapter_list, hba_entry)
+      |                 ^~~~~~~~~~~~~~~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/list.h:400:86: note: expected ‘const struct list_head *’ but argument is of type ‘List_Head *’ {aka ‘struct _List_Head *’}
+  400 | static inline int list_is_head(const struct list_head *list, const struct list_head *head)
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+linux/mv_os.c: In function ‘ossw_pci_pool_free’:
+linux/mv_os.c:814:9: error: implicit declaration of function ‘pci_pool_free’; did you mean ‘dma_pool_free’? [-Wimplicit-function-declaration]
+  814 |         pci_pool_free(pool, vaddr, addr);
+      |         ^~~~~~~~~~~~~
+      |         dma_pool_free
+linux/mv_os.c: In function ‘MV_DUMP_CTX’:
+linux/mv_os.c:988:13: error: implicit declaration of function ‘in_irq’ [-Wimplicit-function-declaration]
+  988 |         if( in_irq())
+      |             ^~~~~~
+make[4]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/scripts/Makefile.build:289: linux/hba_mod.o] Error 1
+linux/linux_iface.c:1683:57: error: ‘REQ_OP_SCSI_IN’ undeclared (first use in this function); did you mean ‘REQ_OP_DRV_IN’?
+ 1683 |     rq = blk_get_request(q, writing ? REQ_OP_SCSI_OUT : REQ_OP_SCSI_IN, 0);
+      |                                                         ^~~~~~~~~~~~~~
+      |                                                         REQ_OP_DRV_IN
+  CC [M]  lib/common/com_tag.o
+linux/linux_iface.c:1706:9: error: implicit declaration of function ‘scsi_req’; did you mean ‘scsi_prot’? [-Wimplicit-function-declaration]
+ 1706 |         scsi_req(rq)->cmd_len = psptdwb->sptd.CdbLength;
+      |         ^~~~~~~~
+      |         scsi_prot
+linux/linux_iface.c:1706:21: error: invalid type argument of ‘->’ (have ‘int’)
+ 1706 |         scsi_req(rq)->cmd_len = psptdwb->sptd.CdbLength;
+      |                     ^~
+In file included from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/string.h:383,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/bitmap.h:13,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/cpumask.h:11,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/arch/x86/include/asm/paravirt.h:19,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/arch/x86/include/asm/irqflags.h:100,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/irqflags.h:18,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/spinlock.h:59,
+                 from linux/linux_iface.c:72:
+linux/linux_iface.c:1723:28: error: invalid type argument of ‘->’ (have ‘int’)
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |                            ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:578:34: note: in definition of macro ‘__fortify_memcpy_chk’
+  578 |         const size_t __p_size = (p_size);                               \
+      |                                  ^~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:641:17: note: in expansion of macro ‘__struct_size’
+  641 |                 __struct_size(p), __struct_size(q),                     \
+      |                 ^~~~~~~~~~~~~
+linux/linux_iface.c:1723:9: note: in expansion of macro ‘memcpy’
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |         ^~~~~~
+linux/linux_iface.c:1723:28: error: invalid type argument of ‘->’ (have ‘int’)
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |                            ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:580:40: note: in definition of macro ‘__fortify_memcpy_chk’
+  580 |         const size_t __p_size_field = (p_size_field);                   \
+      |                                        ^~~~~~~~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:642:17: note: in expansion of macro ‘__member_size’
+  642 |                 __member_size(p), __member_size(q),                     \
+      |                 ^~~~~~~~~~~~~
+linux/linux_iface.c:1723:9: note: in expansion of macro ‘memcpy’
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |         ^~~~~~
+make[4]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/scripts/Makefile.build:289: linux/mv_os.o] Error 1
+linux/linux_iface.c:1723:28: error: invalid type argument of ‘->’ (have ‘int’)
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |                            ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:595:27: note: in definition of macro ‘__fortify_memcpy_chk’
+  595 |         __underlying_##op(p, q, __copy_size);                           \
+      |                           ^
+linux/linux_iface.c:1723:9: note: in expansion of macro ‘memcpy’
+ 1723 |         memcpy(scsi_req(rq)->cmd, psptdwb->sptd.Cdb, psptdwb->sptd.CdbLength);
+      |         ^~~~~~
+linux/linux_iface.c:1726:38: error: passing argument 1 of ‘blk_rq_map_kern’ from incompatible pointer type [-Wincompatible-pointer-types]
+ 1726 |         if(length && blk_rq_map_kern(q, rq,kbuf, length, __GFP_WAIT)){
+      |                                      ^
+      |                                      |
+      |                                      struct request_queue *
+In file included from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/t10-pi.h:6,
+                 from /usr/lib/modules/7.2.15-4-omarchy/build/include/scsi/scsi_cmnd.h:7,
+                 from linux/mv_os.h:123,
+                 from linux/hba_header.h:68,
+                 from linux/linux_main.h:68,
+                 from linux/linux_iface.c:74:
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/blk-mq.h:1076:37: note: expected ‘struct request *’ but argument is of type ‘struct request_queue *’
+ 1076 | int blk_rq_map_kern(struct request *rq, void *kbuf, unsigned int len,
+      |                     ~~~~~~~~~~~~~~~~^~
+linux/linux_iface.c:1726:44: error: passing argument 3 of ‘blk_rq_map_kern’ makes integer from pointer without a cast [-Wint-conversion]
+ 1726 |         if(length && blk_rq_map_kern(q, rq,kbuf, length, __GFP_WAIT)){
+      |                                            ^~~~
+      |                                            |
+      |                                            void *
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/blk-mq.h:1076:66: note: expected ‘unsigned int’ but argument is of type ‘void *’
+ 1076 | int blk_rq_map_kern(struct request *rq, void *kbuf, unsigned int len,
+      |                                                     ~~~~~~~~~~~~~^~~
+linux/linux_iface.c:1726:22: error: too many arguments to function ‘blk_rq_map_kern’; expected 4, have 5
+ 1726 |         if(length && blk_rq_map_kern(q, rq,kbuf, length, __GFP_WAIT)){
+      |                      ^~~~~~~~~~~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/blk-mq.h:1076:5: note: declared here
+ 1076 | int blk_rq_map_kern(struct request *rq, void *kbuf, unsigned int len,
+      |     ^~~~~~~~~~~~~~~
+linux/linux_iface.c:1731:21: error: invalid type argument of ‘->’ (have ‘int’)
+ 1731 |         scsi_req(rq)->retries = 1;
+      |                     ^~
+linux/linux_iface.c:1750:47: error: invalid type argument of ‘->’ (have ‘int’)
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |                                               ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:579:34: note: in definition of macro ‘__fortify_memcpy_chk’
+  579 |         const size_t __q_size = (q_size);                               \
+      |                                  ^~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:641:35: note: in expansion of macro ‘__struct_size’
+  641 |                 __struct_size(p), __struct_size(q),                     \
+      |                                   ^~~~~~~~~~~~~
+linux/linux_iface.c:1750:9: note: in expansion of macro ‘memcpy’
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |         ^~~~~~
+linux/linux_iface.c:1750:47: error: invalid type argument of ‘->’ (have ‘int’)
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |                                               ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:581:40: note: in definition of macro ‘__fortify_memcpy_chk’
+  581 |         const size_t __q_size_field = (q_size_field);                   \
+      |                                        ^~~~~~~~~~~~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:642:35: note: in expansion of macro ‘__member_size’
+  642 |                 __member_size(p), __member_size(q),                     \
+      |                                   ^~~~~~~~~~~~~
+linux/linux_iface.c:1750:9: note: in expansion of macro ‘memcpy’
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |         ^~~~~~
+linux/linux_iface.c:1750:47: error: invalid type argument of ‘->’ (have ‘int’)
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |                                               ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/fortify-string.h:595:30: note: in definition of macro ‘__fortify_memcpy_chk’
+  595 |         __underlying_##op(p, q, __copy_size);                           \
+      |                              ^
+linux/linux_iface.c:1750:9: note: in expansion of macro ‘memcpy’
+ 1750 |         memcpy((void*)mvcdb[nbit],scsi_req(rq)->cmd,16);
+      |         ^~~~~~
+linux/linux_iface.c:1755:9: error: too many arguments to function ‘blk_execute_rq’; expected 2, have 3
+ 1755 |         blk_execute_rq(NULL, rq, 0);
+      |         ^~~~~~~~~~~~~~           ~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/blk-mq.h:1080:14: note: declared here
+ 1080 | blk_status_t blk_execute_rq(struct request *rq, bool at_head);
+      |              ^~~~~~~~~~~~~~
+linux/linux_iface.c:1786:34: error: invalid type argument of ‘->’ (have ‘int’)
+ 1786 |                 if ( scsi_req(rq)->sense_len && scsi_req(rq)->sense && ((MV_PU8)scsi_req(rq)->sense)[0]) {
+      |                                  ^~
+linux/linux_iface.c:1786:61: error: invalid type argument of ‘->’ (have ‘int’)
+ 1786 |                 if ( scsi_req(rq)->sense_len && scsi_req(rq)->sense && ((MV_PU8)scsi_req(rq)->sense)[0]) {
+      |                                                             ^~
+linux/linux_iface.c:1786:93: error: invalid type argument of ‘->’ (have ‘int’)
+ 1786 |                 if ( scsi_req(rq)->sense_len && scsi_req(rq)->sense && ((MV_PU8)scsi_req(rq)->sense)[0]) {
+      |                                                                                             ^~
+In file included from ././include/com_list.c:67,
+                 from ././include/com_list.h:342,
+                 from ././include/com_type.h:69,
+                 from linux/hba_header.h:69:
+linux/linux_iface.c:1787:102: error: invalid type argument of ‘->’ (have ‘int’)
+ 1787 |                         MV_DPRINT(("%s has sense,rq->sense[0]=0x%x\n", __func__,((MV_PU8)scsi_req(rq)->sense)[0]));
+      |                                                                                                      ^~
+././include/com_dbg.h:159:62: note: in definition of macro ‘MV_PRINT’
+  159 | #define MV_PRINT(format, arg...)        ossw_printk(format,##arg);
+      |                                                              ^~~
+linux/linux_iface.c:1787:25: note: in expansion of macro ‘MV_DPRINT’
+ 1787 |                         MV_DPRINT(("%s has sense,rq->sense[0]=0x%x\n", __func__,((MV_PU8)scsi_req(rq)->sense)[0]));
+      |                         ^~~~~~~~~
+  CC [M]  lib/common/com_sgd.o
+linux/linux_iface.c:1811:9: error: implicit declaration of function ‘blk_put_request’; did you mean ‘blk_abort_request’? [-Wimplicit-function-declaration]
+ 1811 |         blk_put_request(rq);
+      |         ^~~~~~~~~~~~~~~
+      |         blk_abort_request
+linux/linux_iface.c: At top level:
+linux/linux_iface.c:521:12: warning: ‘mv_proc_hba_info’ defined but not used [-Wunused-function]
+  521 | static int mv_proc_hba_info(struct Scsi_Host *host, char *pBuffer)
+      |            ^~~~~~~~~~~~~~~~
+linux/linux_main.c:281:15: error: implicit declaration of function ‘pci_set_consistent_dma_mask’ [-Wimplicit-function-declaration]
+  281 |         ret = pci_set_consistent_dma_mask(dev, DMA_BIT_MASK(64));
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c: At top level:
+linux/linux_main.c:430:14: warning: no previous prototype for ‘mv_hba_msix_intr_handler’ [-Wmissing-prototypes]
+  430 |  irqreturn_t mv_hba_msix_intr_handler(int irq, void *dev_id)
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:533:14: warning: no previous prototype for ‘mv_intr_handler’ [-Wmissing-prototypes]
+  533 |  irqreturn_t mv_intr_handler(int irq, void *dev_id)
+      |              ^~~~~~~~~~~~~~~
+In file included from linux/linux_main.c:72:
+linux/linux_main.c: In function ‘generate_sg_table’:
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1245:13: note: in expansion of macro ‘MV_SCp’
+ 1245 |         if (MV_SCp(scmd)->mapped == 0){
+      |             ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1261:25: note: in expansion of macro ‘MV_SCp’
+ 1261 |                         MV_SCp(scmd)->mapped = 1;
+      |                         ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1305:21: note: in expansion of macro ‘MV_SCp’
+ 1305 |                 if (MV_SCp(scmd)->mapped == 0) {
+      |                     ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1312:25: note: in expansion of macro ‘MV_SCp’
+ 1312 |                         MV_SCp(scmd)->bus_address = busaddr;
+      |                         ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1313:25: note: in expansion of macro ‘MV_SCp’
+ 1313 |                         MV_SCp(scmd)->mapped = 1;
+      |                         ^~~~~~
+make[4]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/scripts/Makefile.build:289: linux/linux_iface.o] Error 1
+  CC [M]  lib/common/com_nvram.o
+linux/linux_main.c: In function ‘mv_eedp_error_handling’:
+linux/linux_main.c:1456:25: error: ‘DRIVER_SENSE’ undeclared (first use in this function)
+ 1456 |         scmd->result = (DRIVER_SENSE << 24) | (DID_OK << 16);
+      |                         ^~~~~~~~~~~~
+linux/linux_main.c:1456:25: note: each undeclared identifier is reported only once for each function it appears in
+linux/linux_main.c: In function ‘mv_complete_request’:
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:1468:21: note: in expansion of macro ‘MV_SCp’
+ 1468 |                 if (MV_SCp(scmd)->mapped) {
+      |                     ^~~~~~
+In file included from /usr/lib/modules/7.2.15-4-omarchy/build/include/linux/pci.h:2891,
+                 from linux/mv_os.h:92,
+                 from linux/hba_header.h:68,
+                 from linux/linux_main.h:68:
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+/usr/lib/modules/7.2.15-4-omarchy/build/include/linux/dma-mapping.h:604:64: note: in definition of macro ‘dma_unmap_single’
+  604 | #define dma_unmap_single(d, a, s, r) dma_unmap_single_attrs(d, a, s, r, 0)
+      |                                                                ^
+linux/linux_main.c:1481:50: note: in expansion of macro ‘MV_SCp’
+ 1481 |                                                  MV_SCp(scmd)->bus_address,
+      |                                                  ^~~~~~
+linux/linux_main.c:1518:34: error: ‘DRIVER_SENSE’ undeclared (first use in this function)
+ 1518 |                 scmd->result  = (DRIVER_SENSE << 24) | (DID_OK << 16) |
+      |                                  ^~~~~~~~~~~~
+  CC [M]  linux/hba_priv.o
+  CC [M]  hba_sm/cc.o
+linux/linux_main.c:1544:33: error: ‘DID_TARGET_FAILURE’ undeclared (first use in this function)
+ 1544 |                 scmd->result = (DID_TARGET_FAILURE << 16);
+      |                                 ^~~~~~~~~~~~~~~~~~
+linux/linux_main.c:1547:32: error: ‘DRIVER_INVALID’ undeclared (first use in this function); did you mean ‘RPM_INVALID’?
+ 1547 |                 scmd->result = DRIVER_INVALID << 24 | DID_ABORT << 16;
+      |                                ^~~~~~~~~~~~~~
+      |                                RPM_INVALID
+linux/linux_main.c:1550:24: error: ‘struct scsi_cmnd’ has no member named ‘scsi_done’
+ 1550 |         if(scmd && scmd->scsi_done) {
+      |                        ^~
+linux/linux_main.c:1555:21: error: ‘struct scsi_cmnd’ has no member named ‘scsi_done’
+ 1555 |                 scmd->scsi_done(scmd);
+      |                     ^~
+linux/linux_main.c: In function ‘scsi_cmd_to_req_conv’:
+linux/linux_main.c:1619:47: error: ‘struct scsi_cmnd’ has no member named ‘request’
+ 1619 |         pReq->Time_Out = jiffies_to_msecs(scmd->request->timeout)/1000;
+      |                                               ^~
+linux/linux_main.c:1673:35: error: ‘struct scsi_cmnd’ has no member named ‘tag’
+ 1673 |         pReq->Tag           = scmd->tag;
+      |                                   ^~
+linux/linux_main.c:1679:31: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1679 |         pReq->Device_Id     = (MV_U16)scmd->device->hostdata;
+      |                               ^
+linux/linux_main.c: In function ‘hba_ioctl_req_callback’:
+linux/linux_main.c:1711:9: error: implicit declaration of function ‘scsi_req’; did you mean ‘scsi_prot’? [-Wimplicit-function-declaration]
+ 1711 |         scsi_req(scmd->request)->sense = pReq->Sense_Info_Buffer;
+      |         ^~~~~~~~
+      |         scsi_prot
+linux/linux_main.c:1711:22: error: ‘struct scsi_cmnd’ has no member named ‘request’
+ 1711 |         scsi_req(scmd->request)->sense = pReq->Sense_Info_Buffer;
+      |                      ^~
+linux/linux_main.c:1712:22: error: ‘struct scsi_cmnd’ has no member named ‘request’
+ 1712 |         scsi_req(scmd->request)->sense_len = pReq->Sense_Info_Buffer_Length;
+      |                      ^~
+linux/linux_main.c: In function ‘scsi_ioctl_cmd_adjust’:
+linux/linux_main.c:1751:22: error: ‘struct scsi_cmnd’ has no member named ‘request’
+ 1751 |         scsi_req(scmd->request)->result = 0;
+      |                      ^~
+linux/linux_main.c:1752:55: error: ‘struct scsi_cmnd’ has no member named ‘request’
+ 1752 |         pReq->Sense_Info_Buffer_Length = scsi_req(scmd->request)->sense_len;
+      |                                                       ^~
+linux/linux_main.c: At top level:
+linux/linux_main.c:1995:6: warning: no previous prototype for ‘dump_scsi_cmd’ [-Wmissing-prototypes]
+ 1995 | void dump_scsi_cmd(const char * prefix, struct scsi_cmnd * scmd)
+      |      ^~~~~~~~~~~~~
+linux/linux_main.c: In function ‘mv_linux_queue_command’:
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:2031:9: note: in expansion of macro ‘MV_SCp’
+ 2031 |         MV_SCp(scmd)->bus_address = 0;
+      |         ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:2032:9: note: in expansion of macro ‘MV_SCp’
+ 2032 |         MV_SCp(scmd)->mapped = 0;
+      |         ^~~~~~
+linux/linux_main.h:111:67: error: ‘struct scsi_cmnd’ has no member named ‘SCp’
+  111 | #define MV_SCp(cmd) ((struct _MV_SCP *)(&((struct scsi_cmnd *)cmd)->SCp))
+      |                                                                   ^~
+linux/linux_main.c:2033:9: note: in expansion of macro ‘MV_SCp’
+ 2033 |         MV_SCp(scmd)->map_atomic = 0;
+      |         ^~~~~~
+linux/linux_main.c:2113:13: error: ‘struct scsi_cmnd’ has no member named ‘scsi_done’
+ 2113 |         scmd->scsi_done(scmd);
+      |             ^~
+linux/linux_main.c: At top level:
+linux/linux_main.c:2158:6: warning: no previous prototype for ‘tm_cmd_callback’ [-Wmissing-prototypes]
+ 2158 | void tm_cmd_callback(MV_PVOID This, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~
+linux/linux_main.c: In function ‘tm_cmd_to_req_conv’:
+linux/linux_main.c:2186:47: error: ‘struct scsi_cmnd’ has no member named ‘tag’
+ 2186 |         pReq->Tag                       = scmd->tag;
+      |                                               ^~
+linux/linux_main.c:2223:40: error: ‘struct scsi_cmnd’ has no member named ‘tag’
+ 2223 |             pReq->Cdb[3] = (MV_U8)(scmd->tag&0xff);
+      |                                        ^~
+linux/linux_main.c:2224:44: error: ‘struct scsi_cmnd’ has no member named ‘tag’
+ 2224 |                 pReq->Cdb[4] = (MV_U8)(scmd->tag>>8);
+      |                                            ^~
+linux/linux_main.c: In function ‘mv_scsi_slave_alloc’:
+linux/linux_main.c:2370:26: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 2370 |         sdev->hostdata = (void *)base_id;
+      |                          ^
+linux/linux_main.c: At top level:
+linux/linux_main.c:2435:6: warning: no previous prototype for ‘hba_send_internal_ioctl’ [-Wmissing-prototypes]
+ 2435 | void hba_send_internal_ioctl(struct scsi_device *sdev, MV_PVOID extension, MV_PVOID buffer, MV_U8 cdb1)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2649:41: error: initialization of ‘enum scsi_qc_status (*)(struct Scsi_Host *, struct scsi_cmnd *)’ from incompatible pointer type ‘int (*)(struct Scsi_Host *, struct scsi_cmnd *)’ [-Wincompatible-pointer-types]
+ 2649 |         .queuecommand                =  mv_linux_queue_command,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2649:41: note: (near initialization for ‘mv_driver_template.queuecommand’)
+linux/linux_main.c:2009:12: note: ‘mv_linux_queue_command’ declared here
+ 2009 | static int mv_linux_queue_command(struct Scsi_Host *shost, struct scsi_cmnd *scmd)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2660:10: error: ‘struct scsi_host_template’ has no member named ‘slave_alloc’
+ 2660 |         .slave_alloc                = mv_scsi_slave_alloc,
+      |          ^~~~~~~~~~~
+linux/linux_main.c:2660:39: error: initialization of ‘int (*)(struct scsi_cmnd *)’ from incompatible pointer type ‘int (*)(struct scsi_device *)’ [-Wincompatible-pointer-types]
+ 2660 |         .slave_alloc                = mv_scsi_slave_alloc,
+      |                                       ^~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2660:39: note: (near initialization for ‘mv_driver_template.eh_host_reset_handler’)
+linux/linux_main.c:2353:12: note: ‘mv_scsi_slave_alloc’ declared here
+ 2353 | static int mv_scsi_slave_alloc(struct scsi_device *sdev)
+      |            ^~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2661:10: error: ‘struct scsi_host_template’ has no member named ‘slave_configure’; did you mean ‘sdev_configure’?
+ 2661 |         .slave_configure         = mv_scsi_slave_configure,
+      |          ^~~~~~~~~~~~~~~
+      |          sdev_configure
+linux/linux_main.c:2662:10: error: ‘struct scsi_host_template’ has no member named ‘slave_destroy’; did you mean ‘sdev_destroy’?
+ 2662 |         .slave_destroy            = mv_scsi_slave_destroy,
+      |          ^~~~~~~~~~~~~
+      |          sdev_destroy
+linux/linux_main.c:2662:37: error: initialization of ‘int (*)(struct scsi_device *, struct queue_limits *)’ from incompatible pointer type ‘void (*)(struct scsi_device *)’ [-Wincompatible-pointer-types]
+ 2662 |         .slave_destroy            = mv_scsi_slave_destroy,
+      |                                     ^~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2662:37: note: (near initialization for ‘mv_driver_template.sdev_configure’)
+linux/linux_main.c:2399:13: note: ‘mv_scsi_slave_destroy’ declared here
+ 2399 | static void mv_scsi_slave_destroy(struct scsi_device *sdev)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2670:41: error: initialization of ‘enum scsi_timeout_action (*)(struct scsi_cmnd *)’ from incompatible pointer type ‘enum blk_eh_timer_return (*)(struct scsi_cmnd *)’ [-Wincompatible-pointer-types]
+ 2670 |         .eh_timed_out                =  mv_linux_timed_out,
+      |                                         ^~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2670:41: note: (near initialization for ‘mv_driver_template.eh_timed_out’)
+linux/linux_main.c:1986:33: note: ‘mv_linux_timed_out’ declared here
+ 1986 | static enum blk_eh_timer_return mv_linux_timed_out(struct scsi_cmnd *cmd)
+      |                                 ^~~~~~~~~~~~~~~~~~
+linux/linux_main.c:2689:10: error: ‘struct scsi_host_template’ has no member named ‘shost_attrs’
+ 2689 |         .shost_attrs            = mvs_host_attrs,
+      |          ^~~~~~~~~~~
+linux/linux_main.c:2689:35: error: initialization of ‘int (*)(struct scsi_device *, unsigned int,  void *)’ from incompatible pointer type ‘struct device_attribute **’ [-Wincompatible-pointer-types]
+ 2689 |         .shost_attrs            = mvs_host_attrs,
+      |                                   ^~~~~~~~~~~~~~
+linux/linux_main.c:2689:35: note: (near initialization for ‘mv_driver_template.compat_ioctl’)
+  CC [M]  hba_sm/hba_api.o
+linux/linux_main.c: In function ‘tm_cmd_to_req_conv’:
+linux/linux_main.c:2210:24: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 2210 |                 tm_func= CSMI_SAS_SSP_LOGICAL_UNIT_RESET;
+linux/linux_main.c:2211:9: note: here
+ 2211 |         case MV_TASK_MANAGEMENT:
+      |         ^~~~
+linux/linux_main.c: In function ‘scsi_cmd_to_req_conv’:
+linux/linux_main.c:1603:32: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1603 |                 pReq->Cmd_Flag |= CMD_FLAG_DATA_IN;
+linux/linux_main.c:1604:9: note: here
+ 1604 |         case DMA_TO_DEVICE:
+      |         ^~~~
+linux/linux_main.c: At top level:
+linux/linux_main.c:1724:12: warning: ‘scsi_ioctl_cmd_adjust’ defined but not used [-Wunused-function]
+ 1724 | static int scsi_ioctl_cmd_adjust(struct hba_extension *phba,
+      |            ^~~~~~~~~~~~~~~~~~~~~
+make[4]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/scripts/Makefile.build:289: linux/linux_main.o] Error 1
+  CC [M]  core/api/core_api.o
+  CC [M]  core/api/core_api_exp.o
+lib/common/com_sgd.c:78:5: warning: no previous prototype for ‘sg_iter_walk’ [-Wmissing-prototypes]
+   78 | int sg_iter_walk(
+      |     ^~~~~~~~~~~~
+lib/common/com_sgd.c:449:6: warning: no previous prototype for ‘sgdl_dump’ [-Wmissing-prototypes]
+  449 | void sgdl_dump(sgd_t* sg, char* prefix )
+      |      ^~~~~~~~~
+lib/common/com_sgd.c:503:6: warning: no previous prototype for ‘sgdt_clear_eot’ [-Wmissing-prototypes]
+  503 | void sgdt_clear_eot(
+      |      ^~~~~~~~~~~~~~
+lib/common/com_nvram.c:1390:6: warning: no previous prototype for ‘prepare_page_header’ [-Wmissing-prototypes]
+ 1390 | void prepare_page_header(IN OUT void* in_p_page,IN MV_U32 page_size,IN MV_U8 page_code ,IN  MV_U16 next_page)
+      |      ^~~~~~~~~~~~~~~~~~~
+lib/common/com_nvram.c:1419:8: warning: no previous prototype for ‘find_page_offset’ [-Wmissing-prototypes]
+ 1419 | MV_U32 find_page_offset(AdapterInfo *pAI, MV_U8 page_code)
+      |        ^~~~~~~~~~~~~~~~
+lib/common/com_nvram.c:1469:7: warning: no previous prototype for ‘read_modify_write_spi_flash’ [-Wmissing-prototypes]
+ 1469 | MV_U8 read_modify_write_spi_flash(
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+linux/hba_priv.c:80:6: warning: no previous prototype for ‘mvGetAdapterInfo’ [-Wmissing-prototypes]
+   80 | void mvGetAdapterInfo( MV_PVOID This, PMV_Request pReq )
+      |      ^~~~~~~~~~~~~~~~
+  CC [M]  core/api/core_api_bbu.o
+hba_sm/hba_api.c:125:6: warning: no previous prototype for ‘HBA_SmartThresholdStatusCallback’ [-Wmissing-prototypes]
+  125 | void HBA_SmartThresholdStatusCallback(MV_PVOID pModule, PMV_Request pMvReq)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+hba_sm/hba_api.c:180:6: warning: no previous prototype for ‘HBA_CheckSmartStatus’ [-Wmissing-prototypes]
+  180 | void HBA_CheckSmartStatus (MV_PVOID pModule, MV_PVOID temp)
+      |      ^~~~~~~~~~~~~~~~~~~~
+hba_sm/hba_api.c:236:6: warning: no previous prototype for ‘HBA_SmartOnCallback’ [-Wmissing-prototypes]
+  236 | void HBA_SmartOnCallback(MV_PVOID pModule, PMV_Request pMvReq)
+      |      ^~~~~~~~~~~~~~~~~~~
+hba_sm/hba_api.c:274:6: warning: no previous prototype for ‘hba_handle_set_smart’ [-Wmissing-prototypes]
+  274 | void hba_handle_set_smart(MV_PVOID pModule, PMV_Request pReq)
+      |      ^~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:231:7: warning: no previous prototype for ‘core_get_disk_info’ [-Wmissing-prototypes]
+  231 | MV_U8 core_get_disk_info(MV_PVOID core_p, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~
+core/api/core_api.c:273:7: warning: no previous prototype for ‘core_set_disk_queue_depth’ [-Wmissing-prototypes]
+  273 | MV_U8 core_set_disk_queue_depth(MV_PVOID core_p, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:344:7: warning: no previous prototype for ‘core_set_disk_queue_type’ [-Wmissing-prototypes]
+  344 | MV_U8 core_set_disk_queue_type(MV_PVOID core_p, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:650:1: warning: no previous prototype for ‘core_get_pm_information’ [-Wmissing-prototypes]
+  650 | core_get_pm_information(core_extension *core, domain_pm *pm,
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/api/core_api_flash.o
+core/api/core_api.c:686:1: warning: no previous prototype for ‘core_get_pm_info’ [-Wmissing-prototypes]
+  686 | core_get_pm_info(MV_PVOID extension, MV_PVOID buffer)
+      | ^~~~~~~~~~~~~~~~
+core/api/core_api.c:734:1: warning: no previous prototype for ‘core_pd_request_get_pm_info’ [-Wmissing-prototypes]
+  734 | core_pd_request_get_pm_info(core_extension * core_p, PMV_Request req)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:775:7: warning: no previous prototype for ‘core_pd_request_bsl_dump’ [-Wmissing-prototypes]
+  775 | MV_U8 core_pd_request_bsl_dump(core_extension * core_p, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:816:6: warning: no previous prototype for ‘Core_GetDeviceId’ [-Wmissing-prototypes]
+  816 | void Core_GetDeviceId(MV_PVOID pModule,MV_U16 begin_id,PDevice_Index pDeviceIndex)
+      |      ^~~~~~~~~~~~~~~~
+core/api/core_api.c:850:1: warning: no previous prototype for ‘core_pass_thru_cal_correct_length’ [-Wmissing-prototypes]
+  850 | core_pass_thru_cal_correct_length (
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:861:1: warning: no previous prototype for ‘core_pass_thru_callback’ [-Wmissing-prototypes]
+  861 | core_pass_thru_callback(MV_PVOID root_p, MV_Request *req)
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:941:1: warning: no previous prototype for ‘core_pass_thru_send_scsi_command’ [-Wmissing-prototypes]
+  941 | core_pass_thru_send_scsi_command(
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:1065:1: warning: no previous prototype for ‘core_pass_thru_send_ata_command’ [-Wmissing-prototypes]
+ 1065 | core_pass_thru_send_ata_command(
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:1239:12: warning: no previous prototype for ‘is_old_version_format’ [-Wmissing-prototypes]
+ 1239 | MV_BOOLEAN is_old_version_format(MV_PU8 buff)
+      |            ^~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c:1252:6: warning: no previous prototype for ‘Core_Flash_BIOS_Version’ [-Wmissing-prototypes]
+ 1252 | void Core_Flash_BIOS_Version(MV_PVOID extension,PMV_Request req)// extern declared in mvGetAdapterInfo is "req" not "Req"
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api.c: In function ‘api_verify_command’:
+core/api/core_api.c:214:20: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  214 |                 if ((req->Cdb[1] == CDB_CORE_MODULE)
+      |                    ^
+core/api/core_api.c:222:9: note: here
+  222 |         default:
+      |         ^~~~~~~
+  CC [M]  core/api/core_api_led.o
+  CC [M]  core/api/core_api_pd.o
+core/api/core_api_exp.c:427:1: warning: no previous prototype for ‘core_get_enc_information’ [-Wmissing-prototypes]
+  427 | core_get_enc_information(core_extension *core, domain_enclosure *enc,
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_exp.c:484:9: warning: no previous prototype for ‘core_get_enc_info’ [-Wmissing-prototypes]
+  484 | MV_VOID core_get_enc_info( MV_PVOID extension, MV_PVOID buffer)
+      |         ^~~~~~~~~~~~~~~~~
+  CC [M]  core/api/core_api_test.o
+  CC [M]  core/core/core_alarm.o
+  CC [M]  core/core/core_device.o
+  CC [M]  core/core/core_err_inj.o
+  CC [M]  core/core/core_error.o
+core/api/core_api_led.c:315:9: warning: no previous prototype for ‘core_sgpio_control_active_led’ [-Wmissing-prototypes]
+  315 | MV_VOID core_sgpio_control_active_led(MV_PVOID core_p, domain_base * base)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_led.c:341:9: warning: no previous prototype for ‘core_sgpio_led_off_timeout’ [-Wmissing-prototypes]
+  341 | MV_VOID core_sgpio_led_off_timeout(domain_base * base, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_led.c:373:6: warning: no previous prototype for ‘core_expander_set_led’ [-Wmissing-prototypes]
+  373 | void core_expander_set_led(
+      |      ^~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_led.c:430:1: warning: no previous prototype for ‘core_send_ses_command_callback’ [-Wmissing-prototypes]
+  430 | core_send_ses_command_callback(MV_PVOID root_p, MV_Request *req)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_led.c:456:1: warning: no previous prototype for ‘core_send_ses_command’ [-Wmissing-prototypes]
+  456 | core_send_ses_command(domain_enclosure *enc, PMV_Request req)
+      | ^~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_bbu.c:78:7: warning: no previous prototype for ‘core_get_battery_status’ [-Wmissing-prototypes]
+   78 | MV_U8 core_get_battery_status(MV_PVOID this)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_bbu.c:100:1: warning: no previous prototype for ‘mv_get_bbu_info’ [-Wmissing-prototypes]
+  100 | mv_get_bbu_info(MV_PVOID core, PMV_Request pReq)
+      | ^~~~~~~~~~~~~~~
+core/api/core_api_bbu.c:122:1: warning: no previous prototype for ‘mv_set_bbu_threshold’ [-Wmissing-prototypes]
+  122 | mv_set_bbu_threshold(MV_PVOID core, PMV_Request pReq)
+      | ^~~~~~~~~~~~~~~~~~~~
+core/api/core_api_bbu.c:213:1: warning: no previous prototype for ‘mv_bbu_power_change’ [-Wmissing-prototypes]
+  213 | mv_bbu_power_change(MV_PVOID core, PMV_Request pReq)
+      | ^~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:90:1: warning: no previous prototype for ‘do_test_pdwr_callback’ [-Wmissing-prototypes]
+   90 | do_test_pdwr_callback(MV_PVOID root_p, MV_Request *req)
+      | ^~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:115:1: warning: no previous prototype for ‘core_dbg_request_pdrw’ [-Wmissing-prototypes]
+  115 | core_dbg_request_pdrw(
+      | ^~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:207:7: warning: no previous prototype for ‘core_dbg_request_add_core_error’ [-Wmissing-prototypes]
+  207 | MV_U8 core_dbg_request_add_core_error(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:258:7: warning: no previous prototype for ‘core_dbg_request_remove_core_error’ [-Wmissing-prototypes]
+  258 | MV_U8 core_dbg_request_remove_core_error(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:304:7: warning: no previous prototype for ‘core_dbg_request_remove_all_core_error’ [-Wmissing-prototypes]
+  304 | MV_U8 core_dbg_request_remove_all_core_error(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:335:7: warning: no previous prototype for ‘core_dbg_request_get_core_error’ [-Wmissing-prototypes]
+  335 | MV_U8 core_dbg_request_get_core_error(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:437:7: warning: no previous prototype for ‘core_dbg_request_abort_task’ [-Wmissing-prototypes]
+  437 | MV_U8 core_dbg_request_abort_task(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_test.c:528:7: warning: no previous prototype for ‘core_dbg_request_smp_phy_control’ [-Wmissing-prototypes]
+  528 | MV_U8 core_dbg_request_smp_phy_control(core_extension *core, PMV_Request req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/core/core_event.o
+core/api/core_api_pd.c:79:1: warning: no previous prototype for ‘core_get_hd_information’ [-Wmissing-prototypes]
+   79 | core_get_hd_information(core_extension *core, domain_device *dev,
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:276:1: warning: no previous prototype for ‘Core_GetHDInfo’ [-Wmissing-prototypes]
+  276 | Core_GetHDInfo(
+      | ^~~~~~~~~~~~~~
+core/api/core_api_pd.c:375:1: warning: no previous prototype for ‘core_get_hd_information_ext’ [-Wmissing-prototypes]
+  375 | core_get_hd_information_ext(core_extension * core_p, domain_device *dev,
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:608:9: warning: no previous prototype for ‘core_get_hd_info_ext’ [-Wmissing-prototypes]
+  608 | MV_VOID core_get_hd_info_ext(MV_PVOID extension, MV_U16 hd_id, MV_PVOID buffer)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:691:9: warning: no previous prototype for ‘core_get_hd_configuration’ [-Wmissing-prototypes]
+  691 | MV_VOID core_get_hd_configuration(core_extension *core, domain_port *port,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:721:9: warning: no previous prototype for ‘core_get_hd_config’ [-Wmissing-prototypes]
+  721 | MV_VOID core_get_hd_config(MV_PVOID extension, MV_PVOID buffer)
+      |         ^~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:802:7: warning: no previous prototype for ‘core_pd_request_smart_return_status_sata_callback’ [-Wmissing-prototypes]
+  802 | MV_U8 core_pd_request_smart_return_status_sata_callback(MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:814:7: warning: no previous prototype for ‘core_pd_request_smart_return_status_ssp_callback’ [-Wmissing-prototypes]
+  814 | MV_U8 core_pd_request_smart_return_status_ssp_callback(MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:840:9: warning: no previous prototype for ‘core_pd_request_get_hd_status_callback’ [-Wmissing-prototypes]
+  840 | MV_VOID core_pd_request_get_hd_status_callback(MV_PVOID root_p,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:941:13: warning: no previous prototype for ‘core_pd_make_sata_hd_request’ [-Wmissing-prototypes]
+  941 | MV_Request *core_pd_make_sata_hd_request(pl_root *root,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c:1159:1: warning: no previous prototype for ‘core_pd_request_set_hd_config_callback’ [-Wmissing-prototypes]
+ 1159 | core_pd_request_set_hd_config_callback(MV_PVOID root_p, MV_Request *req)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/api/core_api_pd.c: In function ‘core_pd_request_set_hd_config_callback’:
+core/api/core_api_pd.c:1180:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1180 |                 if (req->Sense_Info_Buffer != NULL &&
+      |                 ^~
+core/api/core_api_pd.c:1187:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1187 |                         core_queue_completed_req(core, org_req);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/core/core_large_req.o
+  CC [M]  core/core/core_manager.o
+core/core/core_device.c: In function ‘get_device_by_id’:
+core/core/core_device.c:103:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  103 |     if (id >= MAX_ID)
+      |     ^~
+core/core/core_device.c:106:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  106 |         return lib_dev->device_map[id];
+      |         ^~~~~~
+  CC [M]  core/core/core_multi_path.o
+core/core/core_error.c:341:1: warning: no previous prototype for ‘sas_wait_for_spinup’ [-Wmissing-prototypes]
+  341 | sas_wait_for_spinup(MV_PVOID dev, MV_PVOID  tmp)
+      | ^~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1004:9: warning: no previous prototype for ‘core_clean_error_queue’ [-Wmissing-prototypes]
+ 1004 | MV_VOID core_clean_error_queue(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1023:9: warning: no previous prototype for ‘core_handle_error_queue’ [-Wmissing-prototypes]
+ 1023 | MV_VOID core_handle_error_queue(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1358:6: warning: no previous prototype for ‘pal_clean_req_callback’ [-Wmissing-prototypes]
+ 1358 | void pal_clean_req_callback(pl_root *root, MV_Request *req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1399:8: warning: no previous prototype for ‘pal_complete_hw_waiting_queue’ [-Wmissing-prototypes]
+ 1399 | MV_U32 pal_complete_hw_waiting_queue(pl_root *root, domain_base *base,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1452:8: warning: no previous prototype for ‘pal_complete_device_waiting_queue’ [-Wmissing-prototypes]
+ 1452 | MV_U32 pal_complete_device_waiting_queue(pl_root *root, domain_base *base,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1751:8: warning: no previous prototype for ‘pal_complete_base_waiting_queue’ [-Wmissing-prototypes]
+ 1751 | MV_U32 pal_complete_base_waiting_queue(pl_root *root, domain_base *base,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:1763:8: warning: no previous prototype for ‘pal_complete_device_error_queue’ [-Wmissing-prototypes]
+ 1763 | MV_U32 pal_complete_device_error_queue(pl_root *root, domain_base *base,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:2018:6: warning: no previous prototype for ‘pal_set_disk_offline’ [-Wmissing-prototypes]
+ 2018 | void pal_set_disk_offline(pl_root *root, domain_device *dev, MV_BOOLEAN notify_os)
+      |      ^~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:2205:7: warning: no previous prototype for ‘pal_check_disk_exist’ [-Wmissing-prototypes]
+ 2205 | MV_U8 pal_check_disk_exist(void *ext, MV_U16 device_target_id, MV_U16 device_lun)
+      |       ^~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:2220:7: warning: no previous prototype for ‘pal_set_down_disk_from_upper’ [-Wmissing-prototypes]
+ 2220 | MV_U8 pal_set_down_disk_from_upper(void *ext, MV_U16 device_target_id, MV_U16 device_lun)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_error.c:2308:6: warning: no previous prototype for ‘pal_set_down_pm’ [-Wmissing-prototypes]
+ 2308 | void pal_set_down_pm(pl_root *root, domain_pm *pm, MV_BOOLEAN notify_os)
+      |      ^~~~~~~~~~~~~~~
+  CC [M]  core/core/core_pd_map.o
+  CC [M]  core/core/core_protocol.o
+  CC [M]  core/core/core_resource.o
+core/core/core_event.c:100:12: warning: no previous prototype for ‘pal_check_duplicate_event’ [-Wmissing-prototypes]
+  100 | MV_BOOLEAN pal_check_duplicate_event(pl_root *root, event_record *old_event,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_event.c:179:6: warning: no previous prototype for ‘core_clean_event_queue’ [-Wmissing-prototypes]
+  179 | void core_clean_event_queue(core_extension *core)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_event.c:193:6: warning: no previous prototype for ‘core_handle_event_queue’ [-Wmissing-prototypes]
+  193 | void core_handle_event_queue(core_extension *core)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:135:6: warning: no previous prototype for ‘scsi_log_err_cmd’ [-Wmissing-prototypes]
+  135 | void scsi_log_err_cmd(const char *func_name, core_extension *core, MV_Request *req)
+      |      ^~~~~~~~~~~~~~~~
+core/core/core_manager.c:236:9: warning: no previous prototype for ‘init_virtual_device’ [-Wmissing-prototypes]
+  236 | MV_VOID init_virtual_device(pl_root *root, lib_resource_mgr *rsrc, lib_device_mgr *lib_dev)
+      |         ^~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:341:8: warning: no previous prototype for ‘core_get_chip_info’ [-Wmissing-prototypes]
+  341 | MV_U32 core_get_chip_info(void *core_p)
+      |        ^~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:411:9: warning: no previous prototype for ‘core_set_multi_queue_num’ [-Wmissing-prototypes]
+  411 | MV_VOID core_set_multi_queue_num(core_extension *core, MV_U16 max_io)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c: In function ‘core_set_multi_queue_num’:
+core/core/core_manager.c:427:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  427 |     if(queue_num < 1)
+      |     ^~
+core/core/core_manager.c:429:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  429 |         for(i = core->chip_info->start_host;
+      |         ^~~
+core/core/core_manager.c: At top level:
+core/core/core_manager.c:667:6: warning: no previous prototype for ‘core_io_chip_init_done’ [-Wmissing-prototypes]
+  667 | void core_io_chip_init_done(core_extension *core, MV_BOOLEAN single)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:688:6: warning: no previous prototype for ‘core_handle_init_queue’ [-Wmissing-prototypes]
+  688 | void core_handle_init_queue(core_extension *core, MV_BOOLEAN single)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:780:9: warning: no previous prototype for ‘core_clean_init_queue_entry’ [-Wmissing-prototypes]
+  780 | MV_VOID core_clean_init_queue_entry(MV_PVOID root_p, domain_base *base)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:969:25: warning: no previous prototype for ‘core_send_request’ [-Wmissing-prototypes]
+  969 | MV_QUEUE_COMMAND_RESULT core_send_request(core_extension *core, MV_Request *req)
+      |                         ^~~~~~~~~~~~~~~~~
+core/core/core_manager.c:1178:9: warning: no previous prototype for ‘core_clean_single_queue’ [-Wmissing-prototypes]
+ 1178 | MV_VOID core_clean_single_queue(core_extension *core, pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:1209:9: warning: no previous prototype for ‘core_clean_all_queues’ [-Wmissing-prototypes]
+ 1209 | MV_VOID core_clean_all_queues(core_extension * core)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:1266:10: warning: no previous prototype for ‘core_get_hw_queue’ [-Wmissing-prototypes]
+ 1266 | MV_VOID *core_get_hw_queue(MV_PVOID core_p, MV_PVOID req_p)
+      |          ^~~~~~~~~~~~~~~~~
+core/core/core_manager.c:1284:9: warning: no previous prototype for ‘io_chip_handle_waiting_queue’ [-Wmissing-prototypes]
+ 1284 | MV_VOID io_chip_handle_waiting_queue(core_extension *core, Counted_List_Head *queue, pl_root *root, spinlock_t *lock)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c: In function ‘io_chip_handle_waiting_queue’:
+core/core/core_manager.c:1388:1: warning: label ‘ending’ defined but not used [-Wunused-label]
+ 1388 | ending:
+      | ^~~~~~
+core/core/core_manager.c: At top level:
+core/core/core_manager.c:1727:7: warning: no previous prototype for ‘Core_CheckQueueShadow’ [-Wmissing-prototypes]
+ 1727 | MV_U8 Core_CheckQueueShadow(pl_queue *queue)
+      |       ^~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:1997:9: warning: no previous prototype for ‘generic_post_callback’ [-Wmissing-prototypes]
+ 1997 | MV_VOID generic_post_callback(core_extension *core, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2117:9: warning: no previous prototype for ‘io_chip_complete_requests’ [-Wmissing-prototypes]
+ 2117 | MV_VOID io_chip_complete_requests(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2260:9: warning: no previous prototype for ‘core_check_init_done’ [-Wmissing-prototypes]
+ 2260 | MV_VOID core_check_init_done(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2285:9: warning: no previous prototype for ‘core_push_core_queues’ [-Wmissing-prototypes]
+ 2285 | MV_VOID core_push_core_queues(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2345:9: warning: no previous prototype for ‘core_handle_root_waiting_queue_ex’ [-Wmissing-prototypes]
+ 2345 | MV_VOID core_handle_root_waiting_queue_ex(core_extension *core,pl_root *root)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2418:9: warning: no previous prototype for ‘core_handle_waiting_queue_ex’ [-Wmissing-prototypes]
+ 2418 | MV_VOID core_handle_waiting_queue_ex(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2491:9: warning: no previous prototype for ‘core_push_root_waiting_queues’ [-Wmissing-prototypes]
+ 2491 | MV_VOID core_push_root_waiting_queues(core_extension *core,pl_root *root)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2525:9: warning: no previous prototype for ‘core_push_waiting_queues’ [-Wmissing-prototypes]
+ 2525 | MV_VOID core_push_waiting_queues(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2634:9: warning: no previous prototype for ‘io_chip_complete_hw_requests’ [-Wmissing-prototypes]
+ 2634 | MV_VOID io_chip_complete_hw_requests(core_extension *core, pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2672:9: warning: no previous prototype for ‘core_complete_hw_requests’ [-Wmissing-prototypes]
+ 2672 | MV_VOID core_complete_hw_requests(core_extension *core, pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2702:9: warning: no previous prototype for ‘io_chip_handle_hw_waiting_queue’ [-Wmissing-prototypes]
+ 2702 | MV_VOID io_chip_handle_hw_waiting_queue(core_extension *core,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2810:9: warning: no previous prototype for ‘core_handle_hw_waiting_queue’ [-Wmissing-prototypes]
+ 2810 | MV_VOID core_handle_hw_waiting_queue(core_extension *core, pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:2846:9: warning: no previous prototype for ‘core_push_hw_waiting_queue’ [-Wmissing-prototypes]
+ 2846 | MV_VOID core_push_hw_waiting_queue(core_extension *core, pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:3000:9: warning: no previous prototype for ‘update_base_id’ [-Wmissing-prototypes]
+ 3000 | MV_VOID update_base_id(pl_root *root,domain_port *port,domain_device *dev,MV_U8 skip){
+      |         ^~~~~~~~~~~~~~
+core/core/core_manager.c:3022:6: warning: no previous prototype for ‘sas_set_up_new_device’ [-Wmissing-prototypes]
+ 3022 | void sas_set_up_new_device(pl_root *root, domain_port *port, domain_device *dev)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:3068:6: warning: no previous prototype for ‘sas_init_port’ [-Wmissing-prototypes]
+ 3068 | void sas_init_port(pl_root *root, domain_port *port)
+      |      ^~~~~~~~~~~~~
+core/core/core_manager.c:3147:6: warning: no previous prototype for ‘sas_init_target_device’ [-Wmissing-prototypes]
+ 3147 | void sas_init_target_device(pl_root *root, domain_port *port, domain_device *dev, MV_U16 targetid, MV_U16 lun)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:3174:6: warning: no previous prototype for ‘sata_init_port’ [-Wmissing-prototypes]
+ 3174 | void sata_init_port(pl_root *root, domain_port *port)
+      |      ^~~~~~~~~~~~~~
+core/core/core_manager.c:3236:12: warning: no previous prototype for ‘Core_PHYEnablePowerState’ [-Wmissing-prototypes]
+ 3236 | MV_BOOLEAN Core_PHYEnablePowerState(
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:3409:6: warning: no previous prototype for ‘write_wide_port_register’ [-Wmissing-prototypes]
+ 3409 | void write_wide_port_register(pl_root *root, domain_port *port)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_manager.c:3428:6: warning: no previous prototype for ‘init_port’ [-Wmissing-prototypes]
+ 3428 | void init_port(pl_root *root, domain_port *port)
+      |      ^~~~~~~~~
+core/core/core_manager.c:3462:15: warning: no previous prototype for ‘get_port’ [-Wmissing-prototypes]
+ 3462 | domain_port * get_port(pl_root *root, domain_phy *phy)
+      |               ^~~~~~~~
+core/core/core_manager.c:3592:9: warning: no previous prototype for ‘sas_port_reset’ [-Wmissing-prototypes]
+ 3592 | MV_VOID sas_port_reset(pl_root *root, domain_port *port)
+      |         ^~~~~~~~~~~~~~
+core/core/core_large_req.c:75:8: warning: no previous prototype for ‘core_get_free_intl_req_count’ [-Wmissing-prototypes]
+   75 | MV_U16 core_get_free_intl_req_count(pl_root *root)
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_large_req.c:81:6: warning: no previous prototype for ‘core_sub_request_cmpltn_callback’ [-Wmissing-prototypes]
+   81 | void core_sub_request_cmpltn_callback(MV_PVOID root_p, MV_Request *req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_large_req.c:138:6: warning: no previous prototype for ‘core_construct_sub_request’ [-Wmissing-prototypes]
+  138 | void core_construct_sub_request(core_extension *core,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/core/core_util.o
+core/core/core_multi_path.c:80:9: warning: no previous prototype for ‘lib_multi_path_initialize’ [-Wmissing-prototypes]
+   80 | MV_VOID lib_multi_path_initialize(MV_U32 max_io)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/pl/core_bbu.o
+  CC [M]  core/pl/core_gpio.o
+core/core/core_manager.c: In function ‘scsi_log_err_cmd’:
+core/core/core_manager.c:196:1: warning: the frame size of 2096 bytes is larger than 2048 bytes [-Wframe-larger-than=]
+  196 | }
+      | ^
+core/core/core_protocol.c:761:9: warning: no previous prototype for ‘prot_release_sata_register_set’ [-Wmissing-prototypes]
+  761 | MV_VOID prot_release_sata_register_set(core_extension *core, pl_root *root, domain_device *dev, MV_Request *req){
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_protocol.c:801:9: warning: no previous prototype for ‘prot_release_pm_register_set’ [-Wmissing-prototypes]
+  801 | MV_VOID prot_release_pm_register_set(core_extension *core, pl_root *root, domain_pm *pm, MV_Request *req){
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_protocol.c:829:9: warning: no previous prototype for ‘prot_release_register_set’ [-Wmissing-prototypes]
+  829 | MV_VOID prot_release_register_set(core_extension *core, pl_root *root, domain_base *base){
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_protocol.c:1074:9: warning: no previous prototype for ‘prot_process_cmpl_req’ [-Wmissing-prototypes]
+ 1074 | MV_VOID prot_process_cmpl_req(pl_root *root, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+  CC [M]  core/pl/core_i2c.o
+core/core/core_resource.c:361:12: warning: no previous prototype for ‘lib_rsrc_allocate_device’ [-Wmissing-prototypes]
+  361 | MV_BOOLEAN lib_rsrc_allocate_device(lib_resource_mgr *rsrc, MV_U16 max_io)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+core/core/core_resource.c:490:12: warning: no previous prototype for ‘lib_rsrc_allocate’ [-Wmissing-prototypes]
+  490 | MV_BOOLEAN lib_rsrc_allocate(lib_resource_mgr *rsrc, MV_U16 max_io)
+      |            ^~~~~~~~~~~~~~~~~
+core/core/core_resource.c:1164:12: warning: no previous prototype for ‘core_init_obj’ [-Wmissing-prototypes]
+ 1164 | MV_BOOLEAN core_init_obj(lib_resource_mgr *rsrc, void *obj, MV_U8 obj_type)
+      |            ^~~~~~~~~~~~~
+  CC [M]  core/pl/core_rmw_flash.o
+  CC [M]  core/pl/core_eeprom.o
+core/core/core_util.c:90:5: warning: no previous prototype for ‘core_suspend’ [-Wmissing-prototypes]
+   90 | int core_suspend(void *ext)
+      |     ^~~~~~~~~~~~
+core/core/core_util.c:99:5: warning: no previous prototype for ‘core_resume’ [-Wmissing-prototypes]
+   99 | int core_resume(void *ext)
+      |     ^~~~~~~~~~~
+core/core/core_util.c:179:7: warning: no previous prototype for ‘enable_spin_up’ [-Wmissing-prototypes]
+  179 | MV_U8 enable_spin_up(MV_PVOID hba){
+      |       ^~~~~~~~~~~~~~
+  CC [M]  core/pm/core_pm.o
+  CC [M]  core/sas_base/sas_error.o
+core/pl/core_gpio.c: In function ‘sgpio_initialize’:
+core/pl/core_gpio.c:399:27: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+  399 |                         } else
+      |                           ^~~~
+core/pl/core_gpio.c:401:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+  401 |                                 if (i == 10) {
+      |                                 ^~
+core/pl/core_gpio.c:449:25: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  449 |                         if (core->enable_sgpio)
+      |                         ^~
+In file included from ././include/com_nvram.h:69,
+                 from ././core/core/core_type.h:75,
+                 from core/pl/core_gpio.c:66:
+core/pl/core_gpio.c:454:57: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  454 |                                                         tmp);
+      |                                                         ^~~
+././product/athena/core_hal.h:1608:10: note: in definition of macro ‘mv_sgpio_read_register’
+ 1608 |          value = MV_REG_READ_DWORD(mmio, SGPIO_REG_BASE+reg)
+      |          ^~~~~
+core/pl/core_gpio.c: At top level:
+core/pl/core_gpio.c:778:6: warning: no previous prototype for ‘sgpio_smpreq_callback’ [-Wmissing-prototypes]
+  778 | void sgpio_smpreq_callback(core_extension * core, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:813:6: warning: no previous prototype for ‘sgpio_smprequest_read’ [-Wmissing-prototypes]
+  813 | void sgpio_smprequest_read(pl_root * root, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:843:6: warning: no previous prototype for ‘sgpio_smprequest_write’ [-Wmissing-prototypes]
+  843 | void sgpio_smprequest_write(core_extension * core)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:874:6: warning: no previous prototype for ‘sgpio_process_sdin’ [-Wmissing-prototypes]
+  874 | void sgpio_process_sdin(MV_PVOID this, MV_U32 sgpio)
+      |      ^~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:931:7: warning: no previous prototype for ‘sgpio_send_sdout’ [-Wmissing-prototypes]
+  931 | MV_U8 sgpio_send_sdout(MV_PVOID This, MV_U8 byte_len, MV_PVOID pbuffer,
+      |       ^~~~~~~~~~~~~~~~
+core/pl/core_gpio.c: In function ‘sgpio_send_sdout’:
+core/pl/core_gpio.c:969:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  969 |         for(j=0;j<(byte_len%4);j++)
+      |         ^~~
+././product/athena/core_hal.h:1605:10: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+ 1605 |          MV_REG_WRITE_DWORD(mmio, SGPIO_REG_BASE+reg, value)
+      |          ^~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:971:17: note: in expansion of macro ‘mv_sgpio_write_register’
+  971 |                 mv_sgpio_write_register(mmio,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c: At top level:
+core/pl/core_gpio.c:1001:7: warning: no previous prototype for ‘sgpio_read_register’ [-Wmissing-prototypes]
+ 1001 | MV_U8 sgpio_read_register(MV_PVOID this, MV_U8  reg_type, MV_U8 reg_indx,
+      |       ^~~~~~~~~~~~~~~~~~~
+core/pl/core_gpio.c:1068:7: warning: no previous prototype for ‘sgpio_write_register’ [-Wmissing-prototypes]
+ 1068 | MV_U8 sgpio_write_register( MV_PVOID this,MV_U8 reg_type,MV_U8 reg_indx,
+      |       ^~~~~~~~~~~~~~~~~~~~
+core/pl/core_i2c.c:1243:6: warning: no previous prototype for ‘i2c_read_cable_mode_command’ [-Wmissing-prototypes]
+ 1243 | void i2c_read_cable_mode_command(core_extension *core)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/pl/core_i2c.c:1270:6: warning: no previous prototype for ‘i2c_send_frame’ [-Wmissing-prototypes]
+ 1270 | void i2c_send_frame(core_extension *core, PMV_Request req,
+      |      ^~~~~~~~~~~~~~
+core/pl/core_i2c.c:1285:6: warning: no previous prototype for ‘make_i2c_request’ [-Wmissing-prototypes]
+ 1285 | void make_i2c_request(core_extension *core)
+      |      ^~~~~~~~~~~~~~~~
+  CC [M]  core/sas_base/sas_handler.o
+  CC [M]  core/sas_base/sas_util.o
+  CC [M]  core/sas_base/sas_init.o
+  CC [M]  core/sas_smp/core_expander.o
+  CC [M]  core/sata_base/core_sata.o
+core/sas_base/sas_error.c: In function ‘ssp_media_error_state_machine’:
+core/sas_base/sas_error.c:399:20: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  399 |                 if (IS_BEHIND_EXP(dev)) {
+      |                    ^
+core/sas_base/sas_error.c:409:9: note: here
+  409 |         case SAS_EH_MEDIA_STATE_RETRY:
+      |         ^~~~
+core/pm/core_pm.c:87:9: warning: no previous prototype for ‘sata_pm_disk_unplug’ [-Wmissing-prototypes]
+   87 | MV_VOID sata_pm_disk_unplug(domain_pm *pm, MV_U8 unplug_index)
+      |         ^~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:97:9: warning: no previous prototype for ‘pm_wait_for_spinup’ [-Wmissing-prototypes]
+   97 | MV_VOID pm_wait_for_spinup(MV_PVOID pm_p, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:114:9: warning: no previous prototype for ‘_pm_sig_time_out’ [-Wmissing-prototypes]
+  114 | MV_VOID _pm_sig_time_out(domain_pm *pm, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~~
+core/pm/core_pm.c:146:9: warning: no previous prototype for ‘pm_sig_time_out’ [-Wmissing-prototypes]
+  146 | MV_VOID pm_sig_time_out(domain_pm *pm, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~
+core/pm/core_pm.c:160:9: warning: no previous prototype for ‘pm_init_req_callback’ [-Wmissing-prototypes]
+  160 | MV_VOID pm_init_req_callback(MV_PVOID ext, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:403:9: warning: no previous prototype for ‘pm_hot_plug_req_callback’ [-Wmissing-prototypes]
+  403 | MV_VOID pm_hot_plug_req_callback(MV_PVOID ext, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:511:9: warning: no previous prototype for ‘pm_hot_plug’ [-Wmissing-prototypes]
+  511 | MV_VOID pm_hot_plug(domain_pm *pm)
+      |         ^~~~~~~~~~~
+core/pm/core_pm.c:518:9: warning: no previous prototype for ‘pm_device_phy_reset’ [-Wmissing-prototypes]
+  518 | MV_VOID pm_device_phy_reset(domain_pm *pm, MV_U8 device_port)
+      |         ^~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:527:13: warning: no previous prototype for ‘pm_make_pm_register_req’ [-Wmissing-prototypes]
+  527 | MV_Request *pm_make_pm_register_req(domain_pm *pm, MV_BOOLEAN op,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c: In function ‘pm_state_machine’:
+core/pm/core_pm.c:623:27: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  623 |                 pm->state = PM_STATE_READ_ID_DONE; /*no find valid autoload, go to next step directly.*/
+      |                 ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:624:9: note: here
+  624 |         case PM_STATE_READ_INFO_DONE:
+      |         ^~~~
+core/pm/core_pm.c:686:35: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  686 |                         pm->state = PM_STATE_SIG_DONE;
+      |                         ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+core/pm/core_pm.c:689:9: note: here
+  689 |         case PM_STATE_SIG_DONE:
+      |         ^~~~
+  CC [M]  core/sata_base/sata_error.o
+core/sas_base/sas_handler.c:907:9: warning: no previous prototype for ‘ssp_ata_host_string2ata’ [-Wmissing-prototypes]
+  907 | MV_VOID ssp_ata_host_string2ata(MV_U16 *source, MV_U16 *target,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:1487:9: warning: no previous prototype for ‘ssp_prepare_task_management_command’ [-Wmissing-prototypes]
+ 1487 | MV_VOID ssp_prepare_task_management_command(pl_root *root,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:1532:9: warning: no previous prototype for ‘ssp_prepare_io_command’ [-Wmissing-prototypes]
+ 1532 | MV_VOID ssp_prepare_io_command(pl_root *root, domain_device *dev,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:1974:9: warning: no previous prototype for ‘sas_process_command_error’ [-Wmissing-prototypes]
+ 1974 | MV_VOID sas_process_command_error(pl_root *root, domain_base *base,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2097:9: warning: no previous prototype for ‘sas_process_over_under_flow’ [-Wmissing-prototypes]
+ 2097 | MV_VOID sas_process_over_under_flow(pl_root *root, MV_Request *req,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2161:12: warning: no previous prototype for ‘ssp_sense_valid’ [-Wmissing-prototypes]
+ 2161 | MV_BOOLEAN ssp_sense_valid(MV_PSB_HDR sshdr)
+      |            ^~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2169:12: warning: no previous prototype for ‘ssp_normalize_sense’ [-Wmissing-prototypes]
+ 2169 | MV_BOOLEAN ssp_normalize_sense(MV_PU8 sense_buffer, MV_U32 sb_len, MV_PSB_HDR sshdr)
+      |            ^~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2204:12: warning: no previous prototype for ‘parse_sense_error’ [-Wmissing-prototypes]
+ 2204 | MV_BOOLEAN parse_sense_error(MV_PU8 sense_buffer, MV_U32 sb_len)
+      |            ^~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2488:7: warning: no previous prototype for ‘smp_translate_reset_sata_phy_req’ [-Wmissing-prototypes]
+ 2488 | MV_U8 smp_translate_reset_sata_phy_req(pl_root *root,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2549:7: warning: no previous prototype for ‘smp_translate_clear_aff_all_req’ [-Wmissing-prototypes]
+ 2549 | MV_U8 smp_translate_clear_aff_all_req(pl_root *root,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2653:7: warning: no previous prototype for ‘smp_translate_phy_req’ [-Wmissing-prototypes]
+ 2653 | MV_U8 smp_translate_phy_req(pl_root *root, domain_expander *exp,
+      |       ^~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2798:8: warning: no previous prototype for ‘smp_get_request_len’ [-Wmissing-prototypes]
+ 2798 | MV_U32 smp_get_request_len(MV_U8 function)
+      |        ^~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c:2858:8: warning: no previous prototype for ‘smp_get_response_len’ [-Wmissing-prototypes]
+ 2858 | MV_U32 smp_get_response_len(MV_U8 function)
+      |        ^~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:85:9: warning: no previous prototype for ‘_sas_cmd_start_stop_unit_time_out’ [-Wmissing-prototypes]
+   85 | MV_VOID _sas_cmd_start_stop_unit_time_out(MV_PVOID root_p, MV_PVOID req)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:450:6: warning: no previous prototype for ‘parse_evpd_inquiry’ [-Wmissing-prototypes]
+  450 | void parse_evpd_inquiry(domain_device *dev, MV_PU8 buf)
+      |      ^~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:502:6: warning: no previous prototype for ‘parse_standard_inquiry’ [-Wmissing-prototypes]
+  502 | void parse_standard_inquiry(domain_device *dev, MV_PU8 buf)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:619:8: warning: no previous prototype for ‘sas_get_exist_target_lun’ [-Wmissing-prototypes]
+  619 | MV_U16 sas_get_exist_target_lun( pl_root *root, MV_U16 target, MV_U16 *lun_map)
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:642:9: warning: no previous prototype for ‘sas_check_target_lun’ [-Wmissing-prototypes]
+  642 | MV_U16  sas_check_target_lun( pl_root *root, MV_U16 target, MV_U16 lun)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:665:5: warning: no previous prototype for ‘mv_scsilun_to_int’ [-Wmissing-prototypes]
+  665 | int mv_scsilun_to_int(struct mv_scsi_lun *scsilun)
+      |     ^~~~~~~~~~~~~~~~~
+core/sas_base/sas_handler.c: In function ‘ssp_prepare_io_command’:
+core/sas_base/sas_handler.c:1658:33: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1658 |                                 switch ((req->Cdb[8]<<8) + req->Cdb[9])
+      |                                 ^~~~~~
+core/sas_base/sas_handler.c:1710:25: note: here
+ 1710 |                         case SCSI_CMD_FORMAT_UNIT:
+      |                         ^~~~
+core/sas_base/sas_init.c: In function ‘sas_init_state_machine’:
+core/sas_base/sas_init.c:142:31: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  142 |                 device->state = DEVICE_STATE_CHECK_DUPLICATE_DONE;
+      |                 ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:144:9: note: here
+  144 |         case DEVICE_STATE_CHECK_DUPLICATE_DONE:
+      |         ^~~~
+core/sas_base/sas_init.c:236:20: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  236 |                 if (device->base.LUN == 0) {
+      |                    ^
+core/sas_base/sas_init.c:244:5: note: here
+  244 |     case DEVICE_STATE_DUPLICATE_DEVICE:
+      |     ^~~~
+core/sas_base/sas_init.c:257:31: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  257 |                 device->state = DEVICE_STATE_INIT_DONE;
+      |                 ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_init.c:260:9: note: here
+  260 |         case DEVICE_STATE_INIT_DONE:
+      |         ^~~~
+core/sas_smp/core_expander.c:83:9: warning: no previous prototype for ‘exp_bcst_unplug_dev’ [-Wmissing-prototypes]
+   83 | MV_VOID exp_bcst_unplug_dev(domain_expander *exp, domain_device *unplug_dev)
+      |         ^~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:89:9: warning: no previous prototype for ‘exp_bcst_unplug_exp_phy’ [-Wmissing-prototypes]
+   89 | MV_VOID exp_bcst_unplug_exp_phy(domain_expander *exp, domain_expander *unplug_exp,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:128:6: warning: no previous prototype for ‘get_new_and_update_base_id’ [-Wmissing-prototypes]
+  128 | void get_new_and_update_base_id(pl_root *root,domain_base *base){
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:224:18: warning: no previous prototype for ‘exp_check_existing_expander’ [-Wmissing-prototypes]
+  224 | domain_expander *exp_check_existing_expander(domain_port *port,
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:302:14: warning: no previous prototype for ‘exp_search_phy’ [-Wmissing-prototypes]
+  302 | domain_base *exp_search_phy(domain_expander *exp, MV_U8 phy_id)
+      |              ^~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:330:9: warning: no previous prototype for ‘smp_process_discover’ [-Wmissing-prototypes]
+  330 | MV_VOID smp_process_discover(smp_response *smp_resp, domain_expander *exp, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:460:9: warning: no previous prototype for ‘smp_req_callback’ [-Wmissing-prototypes]
+  460 | MV_VOID smp_req_callback(MV_PVOID root_p, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:581:9: warning: no previous prototype for ‘smp_req_discover_callback’ [-Wmissing-prototypes]
+  581 | MV_VOID smp_req_discover_callback(MV_PVOID root_p, MV_Request *req, MV_PVOID exp_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:625:9: warning: no previous prototype for ‘smp_req_reset_sata_phy_callback’ [-Wmissing-prototypes]
+  625 | MV_VOID smp_req_reset_sata_phy_callback(MV_PVOID root_p, MV_Request *req, MV_PVOID exp_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:656:9: warning: no previous prototype for ‘smp_req_clear_aff_callback’ [-Wmissing-prototypes]
+  656 | MV_VOID smp_req_clear_aff_callback(MV_PVOID root_p, MV_Request *req, MV_PVOID exp_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:727:18: warning: no previous prototype for ‘exp_find_config_route_ancestor’ [-Wmissing-prototypes]
+  727 | domain_expander *exp_find_config_route_ancestor(pl_root *root,
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:749:9: warning: no previous prototype for ‘smp_req_config_route_callback’ [-Wmissing-prototypes]
+  749 | MV_VOID smp_req_config_route_callback(MV_PVOID root_p, MV_Request *req, MV_PVOID exp_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:825:9: warning: no previous prototype for ‘smp_req_fill_common_fields’ [-Wmissing-prototypes]
+  825 | MV_VOID smp_req_fill_common_fields(MV_Request *req, domain_expander *exp,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:846:9: warning: no previous prototype for ‘smp_physical_req_callback’ [-Wmissing-prototypes]
+  846 | MV_VOID smp_physical_req_callback(MV_PVOID root_p, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:900:13: warning: no previous prototype for ‘smp_make_report_general_req’ [-Wmissing-prototypes]
+  900 | MV_Request *smp_make_report_general_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:917:13: warning: no previous prototype for ‘smp_make_report_manu_info_req’ [-Wmissing-prototypes]
+  917 | MV_Request *smp_make_report_manu_info_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:937:13: warning: no previous prototype for ‘smp_make_discover_req’ [-Wmissing-prototypes]
+  937 | MV_Request *smp_make_discover_req(domain_expander *exp, MV_Request *vir_req,
+      |             ^~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:969:13: warning: no previous prototype for ‘smp_make_config_route_req’ [-Wmissing-prototypes]
+  969 | MV_Request *smp_make_config_route_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1027:13: warning: no previous prototype for ‘smp_make_phy_crtl_by_id_req’ [-Wmissing-prototypes]
+ 1027 | MV_Request *smp_make_phy_crtl_by_id_req(MV_PVOID exp_p,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1052:13: warning: no previous prototype for ‘smp_make_report_phy_sata_req’ [-Wmissing-prototypes]
+ 1052 | MV_Request *smp_make_report_phy_sata_req(domain_device *device,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1073:13: warning: no previous prototype for ‘smp_make_report_phy_sata_by_id_req’ [-Wmissing-prototypes]
+ 1073 | MV_Request *smp_make_report_phy_sata_by_id_req(MV_PVOID exp_p,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1093:13: warning: no previous prototype for ‘smp_make_virtual_discover_req’ [-Wmissing-prototypes]
+ 1093 | MV_Request *smp_make_virtual_discover_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1116:13: warning: no previous prototype for ‘smp_make_virtual_reset_sata_phy_req’ [-Wmissing-prototypes]
+ 1116 | MV_Request *smp_make_virtual_reset_sata_phy_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1140:13: warning: no previous prototype for ‘smp_make_vir_clear_aff_all_req’ [-Wmissing-prototypes]
+ 1140 | MV_Request *smp_make_vir_clear_aff_all_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1166:13: warning: no previous prototype for ‘smp_make_virtual_config_route_req’ [-Wmissing-prototypes]
+ 1166 | MV_Request *smp_make_virtual_config_route_req(domain_expander *exp,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1235:9: warning: no previous prototype for ‘exp_init_reset_wait_callback’ [-Wmissing-prototypes]
+ 1235 | MV_VOID exp_init_reset_wait_callback(pl_root *root, domain_expander *exp)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1274:9: warning: no previous prototype for ‘exp_push_next_expander’ [-Wmissing-prototypes]
+ 1274 | MV_VOID exp_push_next_expander(pl_root *root, domain_port *port)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1404:6: warning: no previous prototype for ‘exp_update_direct_attached_phys’ [-Wmissing-prototypes]
+ 1404 | void exp_update_direct_attached_phys(domain_port *port)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_util.c:335:9: warning: no previous prototype for ‘ssp_ata_parse_smart_return_status’ [-Wmissing-prototypes]
+  335 | MV_VOID ssp_ata_parse_smart_return_status(domain_device *dev,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_util.c:446:1: warning: no previous prototype for ‘stp_req_report_phy_sata_callback’ [-Wmissing-prototypes]
+  446 | stp_req_report_phy_sata_callback(MV_PVOID root_p, MV_Request *req, MV_PVOID exp_p)
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_util.c:509:9: warning: no previous prototype for ‘stp_req_disc_callback’ [-Wmissing-prototypes]
+  509 | MV_VOID stp_req_disc_callback(MV_PVOID root_p, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_util.c:553:13: warning: no previous prototype for ‘stp_make_report_phy_sata_req’ [-Wmissing-prototypes]
+  553 | MV_Request *stp_make_report_phy_sata_req(domain_device *dev, MV_ReqCompletion callback)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sas_base/sas_util.c:574:13: warning: no previous prototype for ‘stp_make_phy_reset_req’ [-Wmissing-prototypes]
+  574 | MV_Request *stp_make_phy_reset_req(domain_device *device, MV_U8 operation,
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c: In function ‘exp_state_machine’:
+core/sas_smp/core_expander.c:1329:20: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1329 |                 if (exp_find_config_route_ancestor(root, exp) != NULL) {
+      |                    ^
+core/sas_smp/core_expander.c:1335:9: note: here
+ 1335 |         case EXP_STATE_NEXT_TIER:
+      |         ^~~~
+core/sas_smp/core_expander.c:1387:28: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1387 |                 exp->state = EXP_STATE_DONE;
+      |                 ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+core/sas_smp/core_expander.c:1389:9: note: here
+ 1389 |         case EXP_STATE_DONE:
+      |         ^~~~
+  CC [M]  core/scsi/core_sat.o
+  CC [M]  core/scsi/core_ses.o
+  CC [M]  product/athena/core_spi.o
+core/sata_base/core_sata.c:98:9: warning: no previous prototype for ‘sata_ata2host_string’ [-Wmissing-prototypes]
+   98 | MV_VOID sata_ata2host_string(MV_U16 *source, MV_U16 *target,
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:108:7: warning: no previous prototype for ‘sata_entry_exist’ [-Wmissing-prototypes]
+  108 | MV_U8 sata_entry_exist(List_Head *list, List_Head *entry)
+      |       ^~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:124:8: warning: no previous prototype for ‘sata_create_wwn_ata8’ [-Wmissing-prototypes]
+  124 | MV_U64 sata_create_wwn_ata8(ata_identify_data *identify_data)
+      |        ^~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:168:8: warning: no previous prototype for ‘sata_create_wwn_old’ [-Wmissing-prototypes]
+  168 | MV_U64 sata_create_wwn_old(ata_identify_data *identify_data)
+      |        ^~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:180:8: warning: no previous prototype for ‘sata_create_wwn’ [-Wmissing-prototypes]
+  180 | MV_U64 sata_create_wwn(ata_identify_data *identify_data)
+      |        ^~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:205:5: warning: no previous prototype for ‘dec_queue_depth_workaround’ [-Wmissing-prototypes]
+  205 | int dec_queue_depth_workaround(ata_identify_data *identify_data,domain_device *device){
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:212:5: warning: no previous prototype for ‘esata_workaround’ [-Wmissing-prototypes]
+  212 | int esata_workaround(ata_identify_data *identify_data,domain_device *device){
+      |     ^~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:219:6: warning: no previous prototype for ‘check_model_number’ [-Wmissing-prototypes]
+  219 | void check_model_number(ata_identify_data *identify_data,domain_device *device,struct model_number *check_model,unsigned int num){
+      |      ^~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:230:9: warning: no previous prototype for ‘sata_parse_identify_data’ [-Wmissing-prototypes]
+  230 | MV_VOID sata_parse_identify_data(domain_device *device,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:427:9: warning: no previous prototype for ‘sata_port_intl_req_callback’ [-Wmissing-prototypes]
+  427 | MV_VOID sata_port_intl_req_callback(MV_PVOID root_p, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:459:9: warning: no previous prototype for ‘sata_device_intl_req_callback’ [-Wmissing-prototypes]
+  459 | MV_VOID sata_device_intl_req_callback(MV_PVOID root_p, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:544:13: warning: no previous prototype for ‘sata_make_soft_reset_req’ [-Wmissing-prototypes]
+  544 | MV_Request *sata_make_soft_reset_req(domain_port *port, domain_device *device,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:564:13: warning: no previous prototype for ‘sata_make_identify_req’ [-Wmissing-prototypes]
+  564 | MV_Request *sata_make_identify_req(domain_device *device,
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:592:13: warning: no previous prototype for ‘sata_make_enable_dipm_req’ [-Wmissing-prototypes]
+  592 | MV_Request *sata_make_enable_dipm_req(domain_device *device,MV_U8 enable)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:613:13: warning: no previous prototype for ‘sata_make_set_pio_mode_req’ [-Wmissing-prototypes]
+  613 | MV_Request *sata_make_set_pio_mode_req(domain_device *device)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:644:13: warning: no previous prototype for ‘sata_make_set_udma_mode_req’ [-Wmissing-prototypes]
+  644 | MV_Request *sata_make_set_udma_mode_req(domain_device *device)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:672:13: warning: no previous prototype for ‘sata_make_enable_write_cache_req’ [-Wmissing-prototypes]
+  672 | MV_Request *sata_make_enable_write_cache_req(domain_device *device,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:694:13: warning: no previous prototype for ‘sata_make_enable_read_ahead_req’ [-Wmissing-prototypes]
+  694 | MV_Request *sata_make_enable_read_ahead_req(domain_device *device)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:712:13: warning: no previous prototype for ‘sata_make_set_feature_spinup_req’ [-Wmissing-prototypes]
+  712 | MV_Request *sata_make_set_feature_spinup_req(domain_device *device)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:730:13: warning: no previous prototype for ‘sata_make_start_stop_req’ [-Wmissing-prototypes]
+  730 | MV_Request *sata_make_start_stop_req(domain_device *device,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:754:9: warning: no previous prototype for ‘sata_set_up_new_device’ [-Wmissing-prototypes]
+  754 | MV_VOID sata_set_up_new_device(pl_root *root, domain_port *port,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:766:9: warning: no previous prototype for ‘sata_port_process_new’ [-Wmissing-prototypes]
+  766 | MV_VOID sata_port_process_new(domain_port *port)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:859:9: warning: no previous prototype for ‘_sata_sig_time_out’ [-Wmissing-prototypes]
+  859 | MV_VOID _sata_sig_time_out(domain_port *port, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:880:9: warning: no previous prototype for ‘sata_sig_time_out’ [-Wmissing-prototypes]
+  880 | MV_VOID sata_sig_time_out(domain_port *port, MV_PVOID tmp)
+      |         ^~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1083:12: warning: no previous prototype for ‘sata_port_store_sig’ [-Wmissing-prototypes]
+ 1083 | MV_BOOLEAN sata_port_store_sig(domain_port *port, MV_BOOLEAN from_sig_reg)
+      |            ^~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1269:9: warning: no previous prototype for ‘sata_scsi_report_lun’ [-Wmissing-prototypes]
+ 1269 | MV_VOID sata_scsi_report_lun(pl_root *root, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1310:9: warning: no previous prototype for ‘sata_scsi_fill_self_test_log_page’ [-Wmissing-prototypes]
+ 1310 | MV_VOID sata_scsi_fill_self_test_log_page(MV_PU8 buf,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1340:8: warning: no previous prototype for ‘sata_scsi_fill_log_sense_supported’ [-Wmissing-prototypes]
+ 1340 | MV_U32 sata_scsi_fill_log_sense_supported(domain_device *device,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1362:8: warning: no previous prototype for ‘sata_scsi_fill_log_sense_self_test’ [-Wmissing-prototypes]
+ 1362 | MV_U32 sata_scsi_fill_log_sense_self_test(MV_PU8 data_buf)
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1374:8: warning: no previous prototype for ‘sata_scsi_fill_log_sense_error_counter’ [-Wmissing-prototypes]
+ 1374 | MV_U32 sata_scsi_fill_log_sense_error_counter(MV_PU8 data_buf,
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1386:8: warning: no previous prototype for ‘sata_scsi_fill_log_sense_temperature’ [-Wmissing-prototypes]
+ 1386 | MV_U32 sata_scsi_fill_log_sense_temperature(MV_PU8 data_buf)
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1404:7: warning: no previous prototype for ‘sata_scsi_log_sense’ [-Wmissing-prototypes]
+ 1404 | MV_U8 sata_scsi_log_sense(pl_root *root, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c: In function ‘sata_scsi_log_sense’:
+core/sata_base/core_sata.c:1425:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1425 |                 if (req->Data_Transfer_Length >= 11)
+      |                 ^~
+core/sata_base/core_sata.c:1428:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1428 |                         break;
+      |                         ^~~~~
+core/sata_base/core_sata.c:1431:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1431 |                 if (req->Data_Transfer_Length >= 404)
+      |                 ^~
+core/sata_base/core_sata.c:1434:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1434 |                         break;
+      |                         ^~~~~
+core/sata_base/core_sata.c: At top level:
+core/sata_base/core_sata.c:1473:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_direct_access’ [-Wmissing-prototypes]
+ 1473 | MV_U8 sata_scsi_fill_mode_page_direct_access(MV_PU8 buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1482:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_caching’ [-Wmissing-prototypes]
+ 1482 | MV_U8 sata_scsi_fill_mode_page_caching(MV_PU8 buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1521:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_rw_error’ [-Wmissing-prototypes]
+ 1521 | MV_U8 sata_scsi_fill_mode_page_rw_error(MV_PU8 data_buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1539:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_ctrl’ [-Wmissing-prototypes]
+ 1539 | MV_U8 sata_scsi_fill_mode_page_ctrl(MV_PU8 data_buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1562:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_port’ [-Wmissing-prototypes]
+ 1562 | MV_U8 sata_scsi_fill_mode_page_port(MV_PU8 data_buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1571:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_iec’ [-Wmissing-prototypes]
+ 1571 | MV_U8 sata_scsi_fill_mode_page_iec(MV_PU8 data_buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1590:7: warning: no previous prototype for ‘sata_scsi_fill_mode_page_all’ [-Wmissing-prototypes]
+ 1590 | MV_U8 sata_scsi_fill_mode_page_all(MV_PU8 data_buf, domain_device *device)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1604:7: warning: no previous prototype for ‘sata_check_page_control’ [-Wmissing-prototypes]
+ 1604 | MV_U8 sata_check_page_control(MV_Request *req,MV_U8 page_control){
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1626:12: warning: no previous prototype for ‘sata_scsi_maintenance_in’ [-Wmissing-prototypes]
+ 1626 | MV_BOOLEAN sata_scsi_maintenance_in(pl_root *root, MV_Request *req)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1639:9: warning: no previous prototype for ‘sata_scsi_mode_sense’ [-Wmissing-prototypes]
+ 1639 | MV_VOID sata_scsi_mode_sense(pl_root *root, MV_Request *req)
+      |         ^~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1744:1: warning: no previous prototype for ‘mode_select_helper’ [-Wmissing-prototypes]
+ 1744 | mode_select_helper(pl_root *root, MV_Request *req)
+      | ^~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1868:12: warning: no previous prototype for ‘sata_scsi_mode_select’ [-Wmissing-prototypes]
+ 1868 | MV_BOOLEAN sata_scsi_mode_select(pl_root *root, MV_Request *req)
+      |            ^~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1910:6: warning: no previous prototype for ‘sata_scsi_read_defect_data’ [-Wmissing-prototypes]
+ 1910 | void sata_scsi_read_defect_data(pl_root *root, MV_Request *req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1977:12: warning: no previous prototype for ‘sata_check_instant_req’ [-Wmissing-prototypes]
+ 1977 | MV_BOOLEAN sata_check_instant_req(pl_root *root, domain_device *device,
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c: In function ‘sata_verify_command’:
+core/sata_base/core_sata.c:2212:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 2212 |                 if((device->setting & DEVICE_SETTING_STOP_RUN_NCQ) && (!CORE_IS_EH_REQ(ctx) && !CORE_IS_INIT_REQ(ctx)
+      |                 ^~
+In file included from ././include/com_list.c:67,
+                 from ././include/com_list.h:342,
+                 from ././include/com_type.h:69,
+                 from ././core/core/core_type.h:70,
+                 from core/sata_base/core_sata.c:66:
+././include/com_dbg.h:215:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  215 | #define MV_DASSERT(x)           do {\
+      |                                 ^~
+core/sata_base/core_sata.c:2223:33: note: in expansion of macro ‘MV_DASSERT’
+ 2223 |                                 MV_DASSERT(device->base.outstanding_req < 32);
+      |                                 ^~~~~~~~~~
+core/sata_base/core_sata.c: At top level:
+core/sata_base/core_sata.c:2250:9: warning: no previous prototype for ‘sata_prepare_command_header’ [-Wmissing-prototypes]
+ 2250 | MV_VOID sata_prepare_command_header(MV_Request *req,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:2293:9: warning: no previous prototype for ‘sata_prepare_command_table’ [-Wmissing-prototypes]
+ 2293 | MV_VOID sata_prepare_command_table(MV_Request *req, mv_command_table *cmd_table,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:2592:10: warning: no previous prototype for ‘sata_store_received_fis’ [-Wmissing-prototypes]
+ 2592 | MV_PVOID sata_store_received_fis(pl_root *root, MV_U8 register_set, MV_U32 flag)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c: In function ‘sata_port_state_machine’:
+core/sata_base/core_sata.c:918:37: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  918 |                         port->state = PORT_SATA_STATE_SOFT_RESET_1;
+core/sata_base/core_sata.c:921:9: note: here
+  921 |         case PORT_SATA_STATE_SOFT_RESET_1:
+      |         ^~~~
+core/sata_base/core_sata.c:947:37: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  947 |                         port->state = PORT_SATA_STATE_SIG_DONE;
+core/sata_base/core_sata.c:950:9: note: here
+  950 |         case PORT_SATA_STATE_SIG_DONE:
+      |         ^~~~
+core/sata_base/core_sata.c: In function ‘sata_device_state_machine’:
+core/sata_base/core_sata.c:1010:30: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1010 |                 device->state=DEVICE_STATE_SPIN_UP_DONE;
+      |                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1011:9: note: here
+ 1011 |         case DEVICE_STATE_SPIN_UP_DONE:
+      |         ^~~~
+core/sata_base/core_sata.c:1030:31: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1030 |                 device->state = DEVICE_STATE_ENABLE_DIPM_DONE;
+      |                 ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1031:9: note: here
+ 1031 |         case DEVICE_STATE_ENABLE_DIPM_DONE:
+      |         ^~~~
+core/sata_base/core_sata.c:1046:39: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1046 |                         device->state = DEVICE_STATE_ENABLE_WRITE_CACHE_DONE;
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1047:9: note: here
+ 1047 |         case DEVICE_STATE_ENABLE_WRITE_CACHE_DONE:
+      |         ^~~~
+core/sata_base/core_sata.c:1052:39: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1052 |                         device->state = DEVICE_STATE_ENABLE_READ_AHEAD_DONE;
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/core_sata.c:1054:9: note: here
+ 1054 |         case DEVICE_STATE_ENABLE_READ_AHEAD_DONE:
+      |         ^~~~
+core/sata_base/core_sata.c:1061:19: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1061 |                 if(device->status & DEVICE_STATUS_NO_DEVICE){
+      |                   ^
+core/sata_base/core_sata.c:1066:5: note: here
+ 1066 |     case DEVICE_STATE_DUPLICATE_DEVICE:
+      |     ^~~~
+  CC [M]  product/athena/core_hal.o
+core/sata_base/sata_error.c:409:12: warning: no previous prototype for ‘pm_eh_make_init_ports_reqs’ [-Wmissing-prototypes]
+  409 | MV_BOOLEAN pm_eh_make_init_ports_reqs(
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:1315:6: warning: no previous prototype for ‘sata_log_err_cmd’ [-Wmissing-prototypes]
+ 1315 | void sata_log_err_cmd(MV_Request *req)
+      |      ^~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c: In function ‘pm_eh_make_init_ports_reqs’:
+core/sata_base/sata_error.c:557:38: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  557 |                 pm_err_ctx->eh_state = PM_EH_CLEAR_X_BIT;
+      |                 ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:560:9: note: here
+  560 |         case PM_EH_CLEAR_X_BIT:
+      |         ^~~~
+core/sata_base/sata_error.c:596:46: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  596 |                         pm_err_ctx->eh_state = PM_EH_SIG_DONE;
+      |                         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:599:9: note: here
+  599 |         case PM_EH_SIG_DONE:
+      |         ^~~~
+core/sata_base/sata_error.c:600:20: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  600 |                 if (!reset_device) {
+      |                    ^
+core/sata_base/sata_error.c:622:9: note: here
+  622 |         case PM_EH_ENABLE_ASYNOTIFY:
+      |         ^~~~
+core/sata_base/sata_error.c: In function ‘sata_timeout_state_machine_behind_pm’:
+core/sata_base/sata_error.c:759:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  759 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_SOFT_RESET_0;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:762:9: note: here
+  762 |         case SATA_EH_TIMEOUT_STATE_SOFT_RESET_0:
+      |         ^~~~
+core/sata_base/sata_error.c:781:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  781 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_DEV_HARD_RESET;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:783:9: note: here
+  783 |         case SATA_EH_TIMEOUT_STATE_DEV_HARD_RESET:
+      |         ^~~~
+core/sata_base/sata_error.c:799:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  799 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_DEV_HARD_RESET_DONE;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:802:9: note: here
+  802 |         case SATA_EH_TIMEOUT_STATE_DEV_HARD_RESET_DONE:
+      |         ^~~~
+core/sata_base/sata_error.c:849:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  849 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_PM_SRST_1;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:852:9: note: here
+  852 |         case SATA_EH_TIMEOUT_STATE_PM_SRST_1:
+      |         ^~~~
+core/sata_base/sata_error.c:891:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  891 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_PM_REINIT;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:894:9: note: here
+  894 |         case SATA_EH_TIMEOUT_STATE_PM_REINIT:
+      |         ^~~~
+core/sata_base/sata_error.c: In function ‘sata_timeout_state_machine’:
+core/sata_base/sata_error.c:258:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  258 |                         err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_SOFT_RESET_0;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:261:9: note: here
+  261 |         case SATA_EH_TIMEOUT_STATE_SOFT_RESET_0:
+      |         ^~~~
+core/sata_base/sata_error.c:311:35: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  311 |                 err_ctx->eh_state = SATA_EH_TIMEOUT_STATE_HARD_RESET;
+      |                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:314:9: note: here
+  314 |         case SATA_EH_TIMEOUT_STATE_HARD_RESET:
+      |         ^~~~
+core/sata_base/sata_error.c: In function ‘sata_media_error_state_machine’:
+core/sata_base/sata_error.c:1186:28: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1186 |                         if ((org_req->Cmd_Flag&CMD_FLAG_NCQ)
+      |                            ^
+core/sata_base/sata_error.c:1201:9: note: here
+ 1201 |         case SATA_EH_MEDIA_STATE_READ_LOG_EXTENT:
+      |         ^~~~
+core/sata_base/sata_error.c:1293:43: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1293 |                         err_ctx->eh_state = SATA_EH_MEDIA_STATE_RETRY;
+      |                         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/sata_base/sata_error.c:1296:9: note: here
+ 1296 |         case SATA_EH_MEDIA_STATE_RETRY:
+      |         ^~~~
+core/scsi/core_ses.c:111:6: warning: no previous prototype for ‘ses_parse_supported_page’ [-Wmissing-prototypes]
+  111 | void ses_parse_supported_page(domain_enclosure *enc,    PMV_Request     req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:124:12: warning: no previous prototype for ‘ses_check_supported_page’ [-Wmissing-prototypes]
+  124 | MV_BOOLEAN ses_check_supported_page(domain_enclosure *enc, MV_U8 page_code)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:135:6: warning: no previous prototype for ‘ses_assign_device_element_number’ [-Wmissing-prototypes]
+  135 | void ses_assign_device_element_number(domain_enclosure *enc,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:155:6: warning: no previous prototype for ‘ses_parse_element_status_request’ [-Wmissing-prototypes]
+  155 | void ses_parse_element_status_request(domain_enclosure *enc,    PMV_Request     req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:207:6: warning: no previous prototype for ‘ses_assign_device_overall_element_number’ [-Wmissing-prototypes]
+  207 | void ses_assign_device_overall_element_number(domain_enclosure *enc,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:230:12: warning: no previous prototype for ‘ses_find_repeat_enclosure’ [-Wmissing-prototypes]
+  230 | MV_BOOLEAN ses_find_repeat_enclosure(domain_enclosure *enc,
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:266:12: warning: no previous prototype for ‘ses_parse_configuration_request’ [-Wmissing-prototypes]
+  266 | MV_BOOLEAN ses_parse_configuration_request(
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:345:7: warning: no previous prototype for ‘find_ascii_number’ [-Wmissing-prototypes]
+  345 | MV_U8 find_ascii_number(MV_U8 *string, MV_U16 length)
+      |       ^~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:365:6: warning: no previous prototype for ‘ses_assign_element_slot_number’ [-Wmissing-prototypes]
+  365 | void ses_assign_element_slot_number(
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:390:6: warning: no previous prototype for ‘ses_parse_element_descriptor_request’ [-Wmissing-prototypes]
+  390 | void ses_parse_element_descriptor_request(
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:437:6: warning: no previous prototype for ‘ses_internal_req_callback’ [-Wmissing-prototypes]
+  437 | void ses_internal_req_callback(MV_PVOID root_p, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:488:12: warning: no previous prototype for ‘ses_state_machine’ [-Wmissing-prototypes]
+  488 | MV_BOOLEAN ses_state_machine(MV_PVOID enc_p)
+      |            ^~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:537:6: warning: no previous prototype for ‘ses_get_status_callback’ [-Wmissing-prototypes]
+  537 | void ses_get_status_callback(MV_PVOID root_p, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:601:6: warning: no previous prototype for ‘ses_fill_enclosure_element_status’ [-Wmissing-prototypes]
+  601 | void ses_fill_enclosure_element_status(domain_enclosure *enc,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:676:6: warning: no previous prototype for ‘ses_update_control_buffer’ [-Wmissing-prototypes]
+  676 | void ses_update_control_buffer(enclosure_control_page *control_page,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:708:6: warning: no previous prototype for ‘ses_send_control_callback’ [-Wmissing-prototypes]
+  708 | void ses_send_control_callback(MV_PVOID root_p, PMV_Request req)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c: In function ‘ses_state_machine’:
+core/scsi/core_ses.c:508:36: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  508 |                         enc->state = ENCLOSURE_GET_DEVICE_ELEMENT_DONE;
+      |                         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:509:9: note: here
+  509 |         case ENCLOSURE_GET_DEVICE_ELEMENT_DONE:
+      |         ^~~~
+core/scsi/core_ses.c:514:36: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  514 |                         enc->state = ENCLOSURE_GET_CONFIGUATION_DONE;
+      |                         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:515:9: note: here
+  515 |         case ENCLOSURE_GET_CONFIGUATION_DONE:
+      |         ^~~~
+core/scsi/core_ses.c:520:36: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  520 |                         enc->state = ENCLOSURE_GET_ELEMENT_DISCRIPTER_DONE;
+      |                         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:521:9: note: here
+  521 |         case ENCLOSURE_GET_ELEMENT_DISCRIPTER_DONE:
+      |         ^~~~
+core/scsi/core_ses.c:522:28: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  522 |                 enc->state = ENCLOSURE_INIT_DONE;
+      |                 ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_ses.c:523:9: note: here
+  523 |         case ENCLOSURE_INIT_DONE:
+      |         ^~~~
+  CC [M]  product/athena/core_init.o
+product/athena/core_spi.c:130:1: warning: no previous prototype for ‘SPI_Cmd’ [-Wmissing-prototypes]
+  130 | SPI_Cmd
+      | ^~~~~~~
+product/athena/core_spi.c:141:1: warning: no previous prototype for ‘OdinSPI_WaitDataReady’ [-Wmissing-prototypes]
+  141 | OdinSPI_WaitDataReady
+      | ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:176:1: warning: no previous prototype for ‘OdinSPI_WaitCmdIssued’ [-Wmissing-prototypes]
+  176 | OdinSPI_WaitCmdIssued
+      | ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:203:1: warning: no previous prototype for ‘SPI_BuildCmd’ [-Wmissing-prototypes]
+  203 | SPI_BuildCmd
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:234:1: warning: no previous prototype for ‘OdinSPI_IssueCmd’ [-Wmissing-prototypes]
+  234 | OdinSPI_IssueCmd
+      | ^~~~~~~~~~~~~~~~
+product/athena/core_spi.c:251:1: warning: no previous prototype for ‘OdinSPI_RDSR’ [-Wmissing-prototypes]
+  251 | OdinSPI_RDSR
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:285:1: warning: no previous prototype for ‘OdinSPI_EWSR’ [-Wmissing-prototypes]
+  285 | OdinSPI_EWSR
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:314:1: warning: no previous prototype for ‘OdinSPI_WRSR’ [-Wmissing-prototypes]
+  314 | OdinSPI_WRSR
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:366:1: warning: no previous prototype for ‘OdinSPI_PollSR’ [-Wmissing-prototypes]
+  366 | OdinSPI_PollSR
+      | ^~~~~~~~~~~~~~
+product/athena/core_spi.c:398:1: warning: no previous prototype for ‘OdinSPI_WREN’ [-Wmissing-prototypes]
+  398 | OdinSPI_WREN
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:426:1: warning: no previous prototype for ‘OdinSPI_WRDI’ [-Wmissing-prototypes]
+  426 | OdinSPI_WRDI
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:451:1: warning: no previous prototype for ‘OdinSPI_RDPT’ [-Wmissing-prototypes]
+  451 | OdinSPI_RDPT
+      | ^~~~~~~~~~~~
+product/athena/core_spi.c:485:1: warning: no previous prototype for ‘OdinSPI_SectUnprotect’ [-Wmissing-prototypes]
+  485 | OdinSPI_SectUnprotect
+      | ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:608:1: warning: no previous prototype for ‘OdinSPI_Write_autoinc’ [-Wmissing-prototypes]
+  608 | OdinSPI_Write_autoinc
+      | ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c: In function ‘OdinSPI_Read’:
+product/athena/core_spi.c:777:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  777 |     if( Size > 4 )
+      |     ^~
+product/athena/core_spi.c:200:26: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  200 | #define OdinSPI_BuildCmd SPI_BuildCmd
+      |                          ^~~~~~~~~~~~
+product/athena/core_spi.c:780:9: note: in expansion of macro ‘OdinSPI_BuildCmd’
+  780 |         OdinSPI_BuildCmd( BarAdr, &dwTmp,
+      |         ^~~~~~~~~~~~~~~~
+product/athena/core_spi.c: At top level:
+product/athena/core_spi.c:894:1: warning: no previous prototype for ‘OdinSPI_SSTIdentify’ [-Wmissing-prototypes]
+  894 | OdinSPI_SSTIdentify
+      | ^~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:938:1: warning: no previous prototype for ‘OdinSPI_AtmelIdentify’ [-Wmissing-prototypes]
+  938 | OdinSPI_AtmelIdentify
+      | ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:974:1: warning: no previous prototype for ‘OdinSPI_AtmelIdentify_41A_021’ [-Wmissing-prototypes]
+  974 | OdinSPI_AtmelIdentify_41A_021
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:1021:1: warning: no previous prototype for ‘OdinSPI_WinbondIdentify’ [-Wmissing-prototypes]
+ 1021 | OdinSPI_WinbondIdentify
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:1057:1: warning: no previous prototype for ‘OdinSPI_MxicIdentify’ [-Wmissing-prototypes]
+ 1057 | OdinSPI_MxicIdentify
+      | ^~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:1097:1: warning: no previous prototype for ‘OdinSPI_EONIdentify_F20’ [-Wmissing-prototypes]
+ 1097 | OdinSPI_EONIdentify_F20
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:1134:1: warning: no previous prototype for ‘OdinSPI_MicronIdentify_M25PX’ [-Wmissing-prototypes]
+ 1134 | OdinSPI_MicronIdentify_M25PX
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_spi.c:1240:1: warning: no previous prototype for ‘InitHBAInfo’ [-Wmissing-prototypes]
+ 1240 | InitHBAInfo
+      | ^~~~~~~~~~~
+product/athena/core_spi.c:1257:1: warning: no previous prototype for ‘GetHBAInfoChksum’ [-Wmissing-prototypes]
+ 1257 | GetHBAInfoChksum
+      | ^~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:180:12: warning: no previous prototype for ‘atapi_categorize_cdb’ [-Wmissing-prototypes]
+  180 | MV_BOOLEAN atapi_categorize_cdb(MV_Request *req)
+      |            ^~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:458:6: warning: no previous prototype for ‘scsi_ata_fill_lba_cdb6’ [-Wmissing-prototypes]
+  458 | void scsi_ata_fill_lba_cdb6(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:473:6: warning: no previous prototype for ‘scsi_ata_fill_lba_cdb10’ [-Wmissing-prototypes]
+  473 | void scsi_ata_fill_lba_cdb10(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:488:6: warning: no previous prototype for ‘scsi_ata_fill_lba_cdb16’ [-Wmissing-prototypes]
+  488 | void scsi_ata_fill_lba_cdb16(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:503:9: warning: no previous prototype for ‘scsi_ata_fill_data_field’ [-Wmissing-prototypes]
+  503 | MV_VOID scsi_ata_fill_data_field(MV_U8 *des, MV_U8 *src, MV_U32 len)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:641:6: warning: no previous prototype for ‘scsi_ata_fill_format_taskfile’ [-Wmissing-prototypes]
+  641 | void scsi_ata_fill_format_taskfile(domain_device *device, MV_U8 ata_cmd,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:699:6: warning: no previous prototype for ‘sat_copy_request’ [-Wmissing-prototypes]
+  699 | void sat_copy_request(MV_Request *req1, MV_Request *req2)
+      |      ^~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:743:13: warning: no previous prototype for ‘sat_replicate_req’ [-Wmissing-prototypes]
+  743 | MV_Request *sat_replicate_req(pl_root *root,
+      |             ^~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:826:7: warning: no previous prototype for ‘scsi_ata_format_unit_callback’ [-Wmissing-prototypes]
+  826 | MV_U8 scsi_ata_format_unit_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:895:6: warning: no previous prototype for ‘scsi_ata_format_unit_fill_taskfile’ [-Wmissing-prototypes]
+  895 | void scsi_ata_format_unit_fill_taskfile(domain_device *device, MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1014:9: warning: no previous prototype for ‘scsi_ata_inquiry_callback’ [-Wmissing-prototypes]
+ 1014 | MV_VOID scsi_ata_inquiry_callback(MV_PVOID root_p,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1302:6: warning: no previous prototype for ‘scsi_ata_inquiry_fill_taskfile’ [-Wmissing-prototypes]
+ 1302 | void scsi_ata_inquiry_fill_taskfile(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1324:7: warning: no previous prototype for ‘scsi_ata_inquiry_translation’ [-Wmissing-prototypes]
+ 1324 | MV_U8 scsi_ata_inquiry_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1358:6: warning: no previous prototype for ‘scsi_ata_read_write_fill_taskfile’ [-Wmissing-prototypes]
+ 1358 | void scsi_ata_read_write_fill_taskfile(MV_Request *req, MV_U8 tag,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1457:6: warning: no previous prototype for ‘scsi_ata_read_capacity_callback’ [-Wmissing-prototypes]
+ 1457 | void scsi_ata_read_capacity_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1553:6: warning: no previous prototype for ‘scsi_ata_read_capacity_fill_taskfile’ [-Wmissing-prototypes]
+ 1553 | void scsi_ata_read_capacity_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1576:7: warning: no previous prototype for ‘scsi_ata_read_capacity_translation’ [-Wmissing-prototypes]
+ 1576 | MV_U8 scsi_ata_read_capacity_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1622:6: warning: no previous prototype for ‘scsi_ata_verify_fill_taskfile’ [-Wmissing-prototypes]
+ 1622 | void scsi_ata_verify_fill_taskfile(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1665:6: warning: no previous prototype for ‘scsi_ata_sync_cache_callback’ [-Wmissing-prototypes]
+ 1665 | void scsi_ata_sync_cache_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1670:6: warning: no previous prototype for ‘scsi_ata_sync_cache_fill_taskfile’ [-Wmissing-prototypes]
+ 1670 | void scsi_ata_sync_cache_fill_taskfile(domain_device *device, MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1709:7: warning: no previous prototype for ‘scsi_ata_sync_cache_translation’ [-Wmissing-prototypes]
+ 1709 | MV_U8 scsi_ata_sync_cache_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1744:7: warning: no previous prototype for ‘scsi_ata_send_diag_callback’ [-Wmissing-prototypes]
+ 1744 | MV_U8 scsi_ata_send_diag_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1789:7: warning: no previous prototype for ‘scsi_ata_send_diag_verify_fill_req’ [-Wmissing-prototypes]
+ 1789 | MV_U8 scsi_ata_send_diag_verify_fill_req(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1820:6: warning: no previous prototype for ‘scsi_ata_send_diag_fill_taskfile’ [-Wmissing-prototypes]
+ 1820 | void scsi_ata_send_diag_fill_taskfile(domain_device *device, MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1869:7: warning: no previous prototype for ‘scsi_ata_send_diag_translation’ [-Wmissing-prototypes]
+ 1869 | MV_U8 scsi_ata_send_diag_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:1992:7: warning: no previous prototype for ‘scsi_ata_start_stop_callback’ [-Wmissing-prototypes]
+ 1992 | MV_U8 scsi_ata_start_stop_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2048:6: warning: no previous prototype for ‘scsi_ata_start_stop_fill_taskfile’ [-Wmissing-prototypes]
+ 2048 | void scsi_ata_start_stop_fill_taskfile(domain_device *device, MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2115:7: warning: no previous prototype for ‘scsi_ata_start_stop_translation’ [-Wmissing-prototypes]
+ 2115 | MV_U8 scsi_ata_start_stop_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2257:6: warning: no previous prototype for ‘scsi_ata_test_unit_ready_callback’ [-Wmissing-prototypes]
+ 2257 | void scsi_ata_test_unit_ready_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2318:6: warning: no previous prototype for ‘scsi_ata_test_unit_ready_fill_taskfile’ [-Wmissing-prototypes]
+ 2318 | void scsi_ata_test_unit_ready_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2344:7: warning: no previous prototype for ‘scsi_ata_test_unit_ready_translation’ [-Wmissing-prototypes]
+ 2344 | MV_U8 scsi_ata_test_unit_ready_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2371:6: warning: no previous prototype for ‘scsi_ata_request_sense_callback’ [-Wmissing-prototypes]
+ 2371 | void scsi_ata_request_sense_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2423:6: warning: no previous prototype for ‘scsi_ata_request_sense_fill_taskfile’ [-Wmissing-prototypes]
+ 2423 | void scsi_ata_request_sense_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2449:7: warning: no previous prototype for ‘scsi_ata_request_sense_translation’ [-Wmissing-prototypes]
+ 2449 | MV_U8 scsi_ata_request_sense_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2482:6: warning: no previous prototype for ‘scsi_ata_log_sense_callback’ [-Wmissing-prototypes]
+ 2482 | void scsi_ata_log_sense_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2538:6: warning: no previous prototype for ‘scsi_ata_log_sense_fill_taskfile’ [-Wmissing-prototypes]
+ 2538 | void scsi_ata_log_sense_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2559:7: warning: no previous prototype for ‘scsi_ata_log_sense_translation’ [-Wmissing-prototypes]
+ 2559 | MV_U8 scsi_ata_log_sense_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2592:7: warning: no previous prototype for ‘scsi_ata_mode_select_callback’ [-Wmissing-prototypes]
+ 2592 | MV_U8 scsi_ata_mode_select_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2658:6: warning: no previous prototype for ‘scsi_ata_mode_select_fill_taskfile’ [-Wmissing-prototypes]
+ 2658 | void scsi_ata_mode_select_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2678:7: warning: no previous prototype for ‘scsi_ata_mode_select_translation’ [-Wmissing-prototypes]
+ 2678 | MV_U8 scsi_ata_mode_select_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2760:7: warning: no previous prototype for ‘scsi_ata_reassign_blocks_callback’ [-Wmissing-prototypes]
+ 2760 | MV_U8 scsi_ata_reassign_blocks_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2868:6: warning: no previous prototype for ‘scsi_ata_reassign_blocks_fill_taskfile’ [-Wmissing-prototypes]
+ 2868 | void scsi_ata_reassign_blocks_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:2888:7: warning: no previous prototype for ‘scsi_ata_reassign_blocks_translation’ [-Wmissing-prototypes]
+ 2888 | MV_U8 scsi_ata_reassign_blocks_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3016:6: warning: no previous prototype for ‘scsi_ata_soft_reset_fill_taskfile’ [-Wmissing-prototypes]
+ 3016 | void scsi_ata_soft_reset_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3041:6: warning: no previous prototype for ‘scsi_atapi_core_identify_fill_taskfile’ [-Wmissing-prototypes]
+ 3041 | void scsi_atapi_core_identify_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3062:6: warning: no previous prototype for ‘scsi_ata_core_identify_fill_taskfile’ [-Wmissing-prototypes]
+ 3062 | void scsi_ata_core_identify_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3082:6: warning: no previous prototype for ‘scsi_ata_set_udma_mode_fill_taskfile’ [-Wmissing-prototypes]
+ 3082 | void scsi_ata_set_udma_mode_fill_taskfile(domain_device *device,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3116:6: warning: no previous prototype for ‘scsi_ata_set_pio_mode_fill_taskfile’ [-Wmissing-prototypes]
+ 3116 | void scsi_ata_set_pio_mode_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3137:6: warning: no previous prototype for ‘scsi_ata_DIPM_fill_taskfile’ [-Wmissing-prototypes]
+ 3137 | void scsi_ata_DIPM_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3163:6: warning: no previous prototype for ‘scsi_ata_write_cache_fill_taskfile’ [-Wmissing-prototypes]
+ 3163 | void scsi_ata_write_cache_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3189:6: warning: no previous prototype for ‘scsi_ata_pois_to_spinup_fill_taskfile’ [-Wmissing-prototypes]
+ 3189 | void scsi_ata_pois_to_spinup_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3213:6: warning: no previous prototype for ‘scsi_ata_enable_smart_fill_taskfile’ [-Wmissing-prototypes]
+ 3213 | void scsi_ata_enable_smart_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3239:7: warning: no previous prototype for ‘scsi_ata_enable_smart_translation’ [-Wmissing-prototypes]
+ 3239 | MV_U8 scsi_ata_enable_smart_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3256:6: warning: no previous prototype for ‘scsi_ata_smart_return_status_callback’ [-Wmissing-prototypes]
+ 3256 | void scsi_ata_smart_return_status_callback(pl_root *root,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3301:6: warning: no previous prototype for ‘scsi_ata_smart_return_status_fill_taskfile’ [-Wmissing-prototypes]
+ 3301 | void scsi_ata_smart_return_status_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3322:7: warning: no previous prototype for ‘scsi_ata_smart_return_status_translation’ [-Wmissing-prototypes]
+ 3322 | MV_U8 scsi_ata_smart_return_status_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3343:6: warning: no previous prototype for ‘scsi_ata_shudown_fill_taskfile’ [-Wmissing-prototypes]
+ 3343 | void scsi_ata_shudown_fill_taskfile(domain_device *device, MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3369:6: warning: no previous prototype for ‘scsi_ata_enable_read_ahead_fill_taskfile’ [-Wmissing-prototypes]
+ 3369 | void scsi_ata_enable_read_ahead_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3395:6: warning: no previous prototype for ‘scsi_ata_read_log_fill_taskfile’ [-Wmissing-prototypes]
+ 3395 | void scsi_ata_read_log_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3416:6: warning: no previous prototype for ‘scsi_ata_pm_read_reg_fill_taskfile’ [-Wmissing-prototypes]
+ 3416 | void scsi_ata_pm_read_reg_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3437:6: warning: no previous prototype for ‘scsi_ata_pm_write_reg_fill_taskfile’ [-Wmissing-prototypes]
+ 3437 | void scsi_ata_pm_write_reg_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3458:6: warning: no previous prototype for ‘scsi_ata_os_smart_cmd_callback’ [-Wmissing-prototypes]
+ 3458 | void scsi_ata_os_smart_cmd_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3529:6: warning: no previous prototype for ‘scsi_ata_os_smart_cmd_fill_taskfile’ [-Wmissing-prototypes]
+ 3529 | void scsi_ata_os_smart_cmd_fill_taskfile(MV_Request *req,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3550:7: warning: no previous prototype for ‘scsi_ata_os_smart_cmd_translation’ [-Wmissing-prototypes]
+ 3550 | MV_U8 scsi_ata_os_smart_cmd_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3605:1: warning: no previous prototype for ‘scsi_ata_fill_taskfile_cmd’ [-Wmissing-prototypes]
+ 3605 | scsi_ata_fill_taskfile_cmd(MV_Request *req,
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3626:6: warning: no previous prototype for ‘scsi_ata_api_request_callback’ [-Wmissing-prototypes]
+ 3626 | void scsi_ata_api_request_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3723:1: warning: no previous prototype for ‘scsi_ata_api_request_translation’ [-Wmissing-prototypes]
+ 3723 | scsi_ata_api_request_translation(domain_device *dev,
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3748:6: warning: no previous prototype for ‘scsi_ata_ata_passthru_callback’ [-Wmissing-prototypes]
+ 3748 | void scsi_ata_ata_passthru_callback(MV_PVOID root_p,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3899:6: warning: no previous prototype for ‘scsi_ata_ata_passthru_12_fill_taskfile’ [-Wmissing-prototypes]
+ 3899 | void scsi_ata_ata_passthru_12_fill_taskfile(MV_Request *req, MV_U8 tag,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3926:6: warning: no previous prototype for ‘scsi_ata_trim_request_fill_taskfile’ [-Wmissing-prototypes]
+ 3926 | void scsi_ata_trim_request_fill_taskfile(MV_Request *req, ata_taskfile *taskfile)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3947:6: warning: no previous prototype for ‘scsi_ata_ata_passthru_16_fill_taskfile’ [-Wmissing-prototypes]
+ 3947 | void scsi_ata_ata_passthru_16_fill_taskfile(MV_Request *req, MV_U8 tag,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:3988:13: warning: no previous prototype for ‘sat_replicate_req_for_ata_passthru’ [-Wmissing-prototypes]
+ 3988 | MV_Request *sat_replicate_req_for_ata_passthru(pl_root *root,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4023:7: warning: no previous prototype for ‘scsi_ata_ata_passthru_translation’ [-Wmissing-prototypes]
+ 4023 | MV_U8 scsi_ata_ata_passthru_translation(domain_device *dev,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4272:6: warning: no previous prototype for ‘scsi_ata_atapi_packet_fill_taskfile’ [-Wmissing-prototypes]
+ 4272 | void scsi_ata_atapi_packet_fill_taskfile(domain_device *device,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4443:7: warning: no previous prototype for ‘scsi_unmap_request_callback’ [-Wmissing-prototypes]
+ 4443 | MV_U8 scsi_unmap_request_callback(MV_PVOID root_p,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4457:7: warning: no previous prototype for ‘scsi_ata_unmap_translation’ [-Wmissing-prototypes]
+ 4457 | MV_U8 scsi_ata_unmap_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4572:7: warning: no previous prototype for ‘scsi_ata_write_same_translation’ [-Wmissing-prototypes]
+ 4572 | MV_U8 scsi_ata_write_same_translation(domain_device *device, MV_Request *req)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4827:9: warning: no previous prototype for ‘scsi_ata_security_protocol_callback’ [-Wmissing-prototypes]
+ 4827 | MV_VOID scsi_ata_security_protocol_callback(MV_PVOID root_p,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4834:9: warning: no previous prototype for ‘scsi_ata_security_protocol_fill_taskfile’ [-Wmissing-prototypes]
+ 4834 | MV_VOID scsi_ata_security_protocol_fill_taskfile(MV_Request *req,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c:4871:7: warning: no previous prototype for ‘scsi_ata_security_protocol_translation’ [-Wmissing-prototypes]
+ 4871 | MV_U8 scsi_ata_security_protocol_translation(domain_device *device,
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+core/scsi/core_sat.c: In function ‘sat_categorize_cdb’:
+core/scsi/core_sat.c:248:25: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  248 |                         switch (req->Cdb[2]) {
+      |                         ^~~~~~
+core/scsi/core_sat.c:260:17: note: here
+  260 |                 default:
+      |                 ^~~~~~~
+product/athena/core_hal.c:491:12: warning: no previous prototype for ‘core_check_int’ [-Wmissing-prototypes]
+  491 | MV_BOOLEAN core_check_int(void *ext)
+      |            ^~~~~~~~~~~~~~
+product/athena/core_hal.c:924:9: warning: no previous prototype for ‘sata_phy_spinup_hold’ [-Wmissing-prototypes]
+  924 | MV_VOID sata_phy_spinup_hold(pl_root *root, domain_phy *phy)
+      |         ^~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:937:9: warning: no previous prototype for ‘mv_sata_ssu_timer’ [-Wmissing-prototypes]
+  937 | MV_VOID mv_sata_ssu_timer(MV_PVOID root_p, MV_PVOID phy_p)
+      |         ^~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:970:9: warning: no previous prototype for ‘mv_sata_handle_ssu’ [-Wmissing-prototypes]
+  970 | MV_VOID mv_sata_handle_ssu(pl_root *root, domain_phy *phy)
+      |         ^~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1121:9: warning: no previous prototype for ‘mv_sata_decode_err_check’ [-Wmissing-prototypes]
+ 1121 | MV_VOID mv_sata_decode_err_check(MV_PVOID root_p, MV_PVOID phy_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1146:9: warning: no previous prototype for ‘io_chip_handle_port_int’ [-Wmissing-prototypes]
+ 1146 | MV_VOID io_chip_handle_port_int(pl_root *root)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1247:9: warning: no previous prototype for ‘sata_handle_non_spcfc_ncq_err’ [-Wmissing-prototypes]
+ 1247 | MV_VOID sata_handle_non_spcfc_ncq_err(pl_root *root, MV_U8 register_set)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1324:9: warning: no previous prototype for ‘io_chip_handle_non_spcfc_ncq_err’ [-Wmissing-prototypes]
+ 1324 | MV_VOID io_chip_handle_non_spcfc_ncq_err(pl_root *root)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1388:9: warning: no previous prototype for ‘io_chip_handle_cmpl_multi_queue_int’ [-Wmissing-prototypes]
+ 1388 | MV_VOID io_chip_handle_cmpl_multi_queue_int(MV_PVOID root_p, MV_U16 queue_id)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1524:12: warning: no previous prototype for ‘core_check_queue_int’ [-Wmissing-prototypes]
+ 1524 | MV_BOOLEAN core_check_queue_int(pl_queue *queue)
+      |            ^~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1548:9: warning: no previous prototype for ‘core_handle_queue_int’ [-Wmissing-prototypes]
+ 1548 | MV_VOID core_handle_queue_int(pl_queue *queue)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1565:9: warning: no previous prototype for ‘core_clear_root_int_from_queue’ [-Wmissing-prototypes]
+ 1565 | MV_VOID core_clear_root_int_from_queue(pl_root *root, MV_U16 queue_idx)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1667:9: warning: no previous prototype for ‘core_clear_queue_int’ [-Wmissing-prototypes]
+ 1667 | MV_VOID core_clear_queue_int(pl_root *root, MV_U16 queue_idx)
+      |         ^~~~~~~~~~~~~~~~~~~~
+product/athena/core_hal.c:1695:9: warning: no previous prototype for ‘core_handle_root_int_from_queue’ [-Wmissing-prototypes]
+ 1695 | MV_VOID core_handle_root_int_from_queue(pl_root *root, MV_U16 queue_idx)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:262:9: warning: no previous prototype for ‘set_12G_sas_setting’ [-Wmissing-prototypes]
+  262 | MV_VOID set_12G_sas_setting(pl_root *root, domain_phy *phy, MV_BOOLEAN phy_reset, MV_BOOLEAN phy_disable)
+      |         ^~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:600:9: warning: no previous prototype for ‘set_12G_sas_setting_a0’ [-Wmissing-prototypes]
+  600 | MV_VOID set_12G_sas_setting_a0(pl_root *root, domain_phy *phy, MV_BOOLEAN phy_reset, MV_BOOLEAN phy_disable, Phy_Info_Page* p_phy_info_param)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1114:9: warning: no previous prototype for ‘athena_dump_common_reg’ [-Wmissing-prototypes]
+ 1114 | MV_VOID athena_dump_common_reg(void *root_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1233:9: warning: no previous prototype for ‘athena_dump_port_config_reg_phy’ [-Wmissing-prototypes]
+ 1233 | MV_VOID athena_dump_port_config_reg_phy(void *root_p, void* phy_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1328:9: warning: no previous prototype for ‘athena_dump_port_config_reg’ [-Wmissing-prototypes]
+ 1328 | MV_VOID athena_dump_port_config_reg(void *root_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1426:9: warning: no previous prototype for ‘athena_dump_phy_vsr_reg_phy’ [-Wmissing-prototypes]
+ 1426 | MV_VOID athena_dump_phy_vsr_reg_phy(void *root_p, void* phy_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1487:9: warning: no previous prototype for ‘athena_dump_phy_vsr_reg’ [-Wmissing-prototypes]
+ 1487 | MV_VOID athena_dump_phy_vsr_reg(void *root_p)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:1551:9: warning: no previous prototype for ‘athena_dump_cmd_reg’ [-Wmissing-prototypes]
+ 1551 | MV_VOID athena_dump_cmd_reg(void *root_p)
+      |         ^~~~~~~~~~~~~~~~~~~
+product/athena/core_init.c:2607:6: warning: no previous prototype for ‘map_phy_id’ [-Wmissing-prototypes]
+ 2607 | void map_phy_id(pl_root *root) {}
+      |      ^~~~~~~~~~
+product/athena/core_init.c:2612:9: warning: no previous prototype for ‘core_init_handlers’ [-Wmissing-prototypes]
+ 2612 | MV_VOID core_init_handlers(core_extension *core)
+      |         ^~~~~~~~~~~~~~~~~~
+make[4]: Target './' not remade because of errors.
+make[3]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/Makefile:2201: .] Error 2
+make[3]: Target 'modules' not remade because of errors.
+make[2]: *** [/usr/lib/modules/7.2.15-4-omarchy/build/Makefile:248: __sub-make] Error 2
+make[2]: Target 'modules' not remade because of errors.
+make[2]: Leaving directory '/home/ghively/.hermes/cache/scratch/l2/mvbuild'
+make[1]: *** [Makefile:248: __sub-make] Error 2
+make[1]: Target 'modules' not remade because of errors.
+make[1]: Leaving directory '/usr/lib/modules/7.2.15-4-omarchy/build'
+make: *** [Makefile:233: all] Error 2

@@ -1,0 +1,1226 @@
+
+
+Frequently asked questions about Ubuntu Linux Station | QNAP (US)
+
+- Sign in to QNAP account 
+
+Welcome to QNAP 
+Sign in to your QNAP account for exclusive services 
+- One-click remote connection and access with myQNAPcloud 
+- Register devices and check warranties and software licenses in seconds 
+- Enable centralized monitoring and backup across multiple NAS 
+ Sign In Create a free QNAP account Customer Service Partner Program Sign In 
+
+- Join Community 
+- 
+
+- Brand & Security 
+- Product 
+
+- 
+
+ Enterprise Storage 
+- 
+
+ Business Storage 
+- 
+
+ Creators & Home Users 
+- 
+
+ Expansion Unit 
+- 
+
+ Cloud Storage 
+- 
+
+ Networking 
+- 
+
+ Surveillance 
+- 
+
+ Expansion Accessory 
+- OS 
+
+- 
+ NAS 
+- 
+ OS 
+- 
+ APP 
+- 
+ Networking 
+- 
+ OS 
+- 
+ APP 
+- 
+ Surveillance 
+- 
+ VMS 
+- 
+ APP 
+- 
+
+ Cloud Platform 
+- Solution 
+
+- 
+
+ Enterprise 
+- 
+
+ Business 
+- 
+
+ Backup 
+- 
+
+ Security 
+- 
+
+ Surveillance 
+- 
+
+ Networking 
+- 
+
+ Media Creation 
+- 
+
+ Beginner’s Guide 
+- Support 
+- Buy 
+- QNAP Official Store 
+- Sign in to QNAP account 
+ × 
+Welcome to QNAP 
+Sign in to your QNAP account for exclusive services 
+- One-click remote connection and access with myQNAPcloud 
+- Register devices and check warranties and software licenses in seconds 
+- Enable centralized monitoring and backup across multiple NAS 
+ Sign In Create a free QNAP account Customer Service Partner Program Sign In 
+
+- Join Community 
+
+- Brand & Security 
+- Product 
+- OS 
+- Solution 
+- Support 
+- Buy 
+
+- 
+
+Guardians of Data Security 
+QNAP has been built for defense from day one, from the very first line of code. We follow Security-by-Design to give your digital assets a computing environment you can trust. 
+- Explore Our Brand 
+- 
+Security & Trust Center 
+- Trust Center 
+- CRA Security Reporting 
+- Product Support Status 
+- Security Advisories and Updates 
+- Report a Vulnerability 
+- Security Bounty Program 
+- NAS Security Guide 
+- Security News 
+- 
+Brand Highlights & News 
+- Awards & Reviews 
+- Customer Stories 
+- View Global Events 
+- Blog 
+- Tech Pulse 
+- 
+Find Out More 
+- Newsroom 
+- Careers 
+- Subscribe to Newsletter 
+- QNAP Community Forum 
+- 
+Contact Us 
+- Sales Inquiries 
+- Customer Service 
+- Global Offices 
+- CRA Security Reporting 
+- Report a Vulnerability 
+
+- 
+
+ Enterprise Storage 
+- 
+
+ Business Storage 
+- 
+
+ Creators & Home Users 
+- 
+
+ Expansion Unit 
+- 
+
+ Cloud Storage 
+- 
+
+ Networking 
+- 
+
+ Surveillance 
+- 
+
+ Expansion Accessory 
+
+- 
+Dual-controller NAS 
+- ES2486AFdc NEW 
+- ES1686Adc NEW 
+- ES1686dc R2 
+- View All 
+- 
+All-Flash NAS 
+- TS-h1077AFU 
+- TDS-h2489FU R2 
+- TS-h1277AFX 
+- View All 
+- 
+HDD/SSD Hybrid Storage 
+- QAI-16700 NEW 
+- TDS-h6889AXU-RP NEW 
+- TVS-h1677AX 
+- View All 
+- 
+Scale-out NAS 
+- QSN-3000 
+- QSN-3050 
+- View All 
+- 
+QNAP Edge AI Storage Server 
+- QAI-16700 NEW 
+- QAI-h1290FX 
+- 
+Resource 
+- Product Comparison 
+- Guideline for Choosing and Upgrading NAS 
+- NAS Selector 
+- RAID Calculator 
+- Compatibility for NAS Migration 
+- NAS Performance 
+- AMIZcloud Management Platform 
+- QNAP Blog 
+- Virtualization Certification 
+- Customer Stories 
+- Online Demo 
+- App Center 
+- White Papers 
+- Rail Kit 
+- Submit a Feature Request 
+
+- 
+Rackmount Hybrid HDD/SSD Storage 
+- TS-h665U-RP NEW 
+- TS-h665U NEW 
+- TS-h1065eU-RP NEW 
+- View All 
+- 
+Tower Hybrid HDD/SSD Storage 
+- TS-h865 NEW 
+- TS-867X NEW 
+- TS-467X NEW 
+- View All 
+- 
+All-Flash NAS 
+- QBoat-300 
+- TBS-h574TX 
+- TS-410E 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- Guideline for Choosing and Upgrading NAS 
+- NAS Selector 
+- RAID Calculator 
+- Compatibility for NAS Migration 
+- NAS Performance 
+- AMIZcloud Management Platform 
+- QNAP Blog 
+- Virtualization 
+- Customer Stories 
+- Online Demo 
+- App Center 
+- White Papers 
+- Rail Kit 
+- Submit a Feature Request 
+
+- 
+Backup & Storage 
+- TS-462A 
+- TS-262A 
+- TS-216G 
+- View All 
+- 
+USB RAID (DAS) 
+- TR-004U 
+- TR-002 
+- TR-004 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- NAS Compatibility 
+- Drive Compatibility 
+- Guideline for Choosing and Upgrading NAS 
+- Direct Attached Storage (DAS) 
+- Submit a Feature Request 
+
+- 
+SAS JBOD 
+- TL-R6020Sep-RP 
+- TL-R1620Sdc 
+- TL-R1620Sep-RP 
+- View All 
+- 
+PCIe JBOD 
+- TL-R2400PES-RP 
+- TL-R1600PES-RP 
+- TL-R1200PES-RP 
+- View All 
+- 
+USB RAID (DAS) 
+- TR-004U 
+- TR-002 
+- TR-004 
+- View All 
+- 
+SATA JBOD 
+- TL-D1600S 
+- TL-D800S 
+- TL-D400S 
+- View All 
+- 
+USB JBOD 
+- TL-R1210TC4-RP 
+- TL-D810TC4 
+- TL-R1200C-RP 
+- View All 
+- 
+Resource 
+- Storage Expansion Card 
+- NAS Compatibility 
+- Drive Compatibility 
+- Choose Ideal External Drive RAID Storage for Your Mac/PC 
+- Submit a Feature Request 
+
+- 
+QNAP Cloud Service 
+- myQNAPcloud One 
+- myQNAPcloud Storage 
+- myQNAPcloud Storage Business 
+- myQNAPcloud Object 
+- myQNAPcloud Surveillance 
+- QNAP Cloud Security, Disclaimer, and Privacy Notice 
+- 
+Cloud NAS 
+- QuTScloud for Public Cloud 
+- QuTScloud for Private Cloud 
+- 
+Resource 
+- Submit a Feature Request 
+- Unlock the Full Potential of QNAP Hybrid Cloud for Enterprise Applications 
+
+- 
+Switch 
+- 100GbE 
+- 25GbE 
+- 10GbE 
+- 2.5GbE 
+- Industrial-grade 
+- PoE (Power over Ethernet) 
+- View All 
+- 
+VPN Router 
+- Wifi 6 
+- Wired 
+- Essential 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- AMIZcloud Management Platform 
+- Submit a Feature Request 
+
+- 
+QVR Surveillance Appliance 
+- TVR-AI200 
+- View All 
+- 
+AI Video Analytics 
+- TS-AI642 
+- TVS-h674 
+- TS-h886 
+- 
+3rd-Party VMS Storage & Virtual Servers 
+- Explore 
+- 
+Centralized Backup & Archiving 
+- TS-855eU 
+- TS-h1277AXU-RP 
+- TS-1655 
+- TS-h1886XU-RP R2 
+- 
+Resource 
+- Surveillance NAS Selector 
+- QVR Camera Compatibility List 
+- QVR Pro Camera Compatibility List 
+- QVR Surveillance Solution 
+- QVR Client 
+- Submit a Feature Request 
+- Solution Brief: How Surveillance NAS can become the best enterprise surveillance solution 
+
+- 
+Connect Storage Expansion Units 
+- QXP-40G2UC 
+- QXP-1630S-3816 
+- QXP-830S-3808 
+- View All 
+- 
+Customize Drive Usage 
+- QDA-UMP4A 
+- QDA-UMP4 
+- QDA-A2AR 
+- View All 
+- 
+Expand My Storage 
+- QM2-2P-384A 
+- QM2-2P-344A 
+- QM2-2P10G1TB 
+- View All 
+- 
+Add Network Ports 
+- QXG-10G1TD NEW 
+- QXG-25G4SF-BCM 
+- QXG-10G4SF-BCM 
+- View All 
+- 
+Add Extra Interfaces 
+- QXP-T52P 
+- QXP-T32P 
+- QXP-16G2FC 
+- View All 
+- 
+Resource 
+- Product Comparison 
+- Submit a Feature Request 
+
+- 
+ NAS 
+- 
+ OS 
+- 
+ APP 
+- 
+ Networking 
+- 
+ OS 
+- 
+ APP 
+- 
+ Surveillance 
+- 
+ VMS 
+- 
+ APP 
+- 
+
+ Cloud Platform 
+
+- 
+QuTS hero 
+ Uses the Linux kernel and ZFS file system. 
+- Overview 
+- h6.0 New Features 
+- 
+QTS 
+ Uses the Linux kernel and ext4 file system. 
+- Overview 
+- 6.1 New Features 
+- Online Demo 
+- 
+QES 
+ Dual-controller NAS operating system. Uses the FreeBSD kernel and ZFS file system. 
+- Overview 
+- 
+QuTS MEGA 
+ Built on a Linux + Ceph Core with CephFS file system 
+- Overview 
+- 
+QuTScloud 
+ Cloud NAS operating system. Deployable on public clouds and local hypervisors. 
+- Overview 
+- For Public Cloud 
+- For On-Premises 
+- Online Demo 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Storage Management 
+- Qfinder Pro 
+- QuAgent 
+- Storage & Snapshots 
+- File Station 
+- DA Drive Analyzer 
+- QuObjects 
+- High Availability Manager 
+- 
+Virtualization 
+- Virtualization Station 
+- Container Station 
+- Network & Virtual Switch 
+- 
+Cloud 
+- HybridMount 
+- myQNAPcloud 
+- 
+Backup 
+- Hybrid Backup Sync 
+- HDP for Business 
+- HDP for PC/VM 
+- HDP for SaaS 
+- 
+Productivity 
+- Qsync 
+- Qsirch 
+- Qfiling 
+- QmailAgent 
+- 
+Multimedia 
+- QuMagie 
+- Plex Media Server 
+- Roon Music Server 
+- 
+Security 
+- Security Center 
+- QVPN Service 
+- QuFirewall 
+- Malware Remover 
+- 
+System Management 
+- Notification Center 
+- Q'center 
+
+- View all (A-Z) 
+- App Center 
+- Mobile Apps 
+
+- 
+Switch OS 
+ Simplifies L3 Lite and L2 network management and monitoring. 
+- Explore QSS 
+- 
+Router OS 
+ Optimizes high-speed wired/wireless networks with advanced features like NAT, VPN, and security. 
+- Explore QuRouter 
+- 
+QuCPE OS 
+ Supports VNF, customizable SD-WAN, and more. 
+- Explore QNE Network 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Security 
+- Network & Virtual Switch 
+- QVPN Service 
+- QuFirewall 
+- pfSense 
+- Security Center 
+- 
+SD-WAN 
+- QuWAN 
+- Log in to QuWAN Orchestrator 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+QVR Surveillance 
+ Flexible subscription or perpetual licensing, license-free AI and centralized management, and integrated dedicated surveillance cloud. Includes 8 free camera channels and supports up to 1,024 channels. 
+- View Overview 
+- How to Transfer Existing Licenses 
+- 
+QVR Pro 
+ Perpetual license, built-in 8 channels, expandable up to 128 channels. 
+- Learn More 
+- Plans & Pricing 
+- 
+Supports Third-Party Surveillance Systems 
+ Integrates with Milestone & Nx VMS for a seamless connection 
+- Learn More 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Management & Backup 
+- QVR Client 
+- QVR Recording Vault 
+- QVR Center 
+- 
+Smart Surveillance 
+- QVR Smart Search 
+- QVR Face 
+- QVR Human 
+- QVR DoorAccess 
+
+- App Center 
+- Mobile Apps 
+- Client Utilities 
+
+- 
+Device & Access Management 
+- AMIZcloud 
+- Organization Center 
+- Log in to AMIZcloud 
+
+- See AMIZcloud FAQ 
+- Go cloud service portal 
+- Sales Inquiries 
+
+- 
+
+ Enterprise 
+- 
+
+ Business 
+- 
+
+ Backup 
+- 
+
+ Security 
+- 
+
+ Surveillance 
+- 
+
+ Networking 
+- 
+
+ Media Creation 
+- 
+
+ Beginner’s Guide 
+
+- 
+Enterprise Deployment 
+- Overview 
+- All-Flash Storage 
+- High Availability Storage 
+- PB-Scale Storage 
+- 
+AI-powered Application 
+- Edge AI Storage Server 
+- AI RAG Storage 
+- MCP Integrated Solution 
+- From networking to storage—experience QNAP High Availability. See how 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Business Application 
+- File Server 
+- Virtualization 
+- ZFS Storage 
+- 25GbE Solution 
+- FC SAN Storage 
+- S3 Object Storage 
+- LTO Tape Archiving 
+- Predictive Disk Health Solution 
+- 
+Data Management 
+- Conversational AI Agent 
+- Central Management 
+- File backup and sync 
+- Smart Search Engine 
+- Enterprise Search with RAG 
+- Remote Access 
+- Access and Device Management 
+- Easily Backup or sync files and folders 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Solutions 
+- Centralized Enterprise Backup 
+- Backup Architecture 
+- Cloud Backup 
+- 3-2-1-1-0 Backup Rule 
+- 
+Disaster Recovery 
+- Snapshots 
+- Zero Loss Failover 
+- 
+Source 
+- PC / Server 
+- VM 
+- NAS 
+- SaaS 
+- Email 
+- QNAP x NAKIVO 
+- QNAP x Veeam 
+- Offline Backup (Airgap+) 
+- Veeam®-Certified Storage: The Ultimate On-Premises Veeam® Backup Solution 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Overview 
+- QNAP Security Commitment & Actions 
+- Secure Storage 
+- Immutable Storage 
+- Aligned with HIPAA Regulations 
+- IT/OT Security 
+- 
+Featured Tool 
+- myQNAPcloud Link 
+- Security Center 
+- QVPN Service 
+- QuFirewall 
+- Malware Remover 
+- pfSense 
+- QuWAN SD-WAN 
+- Proxy Server 
+- MFA 
+- Long-Term Data Archiving with Immutable Storage 
+
+- Overview 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Management 
+- Video Surveillance System 
+- Client Management 
+- Active Recording Backup 
+- Surveillance Cloud 
+- Central Management System 
+- Milestone & Nx VMS Compatible Storage 
+- 
+Licensing & Resource 
+- Plans & Pricing 
+- QVR Surveillance 
+- Surveillance NAS Selector 
+- QVR Camera Compatibility 
+- QVR Developer Portal 
+- 
+AI Application 
+- QNAP x VCA Surveillance 
+- Smart Search 
+- Face Recognition 
+- Door Access Management 
+- Foot Traffic Analysis 
+- Best Video Surveillance Storage for Milestone XProtect and Nx Witness 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Networking Solution 
+- 2.5GbE 
+- 10GbE 
+- 25GbE 
+- 100GbE 
+- Network & Virtual Switch 
+- QNAP Network Deployment Solutions 
+- 
+Edge Router Solution 
+- Virtual Router 
+- 
+Network Security 
+- QuWAN SD-WAN Mesh VPN 
+- ADRA NDR Cybersecurity Solution 
+- pfSense Open-Source Firewall 
+- 
+Solutions by Use Case 
+- AV over IP Solutions 
+- Explore How ADRA NDR Helps Japanese Logistics Defend Against Targeted Ransomware 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Media Storage & Production 
+- For professional studios 
+- Content Creators 
+- 
+Highlight 
+- Adobe Users 
+- Apple Users 
+- Thunderbolt™ Solution 
+- exFAT File System 
+- Direct Attached Storage (DAS) 
+- See How Creative Professionals Worldwide Use QNAP to Optimize Their Workflow 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Get Started 
+- What is NAS 
+- What is RAID 
+- 
+Recommended 
+- 2.5GbE NAS 
+- Personal Data Backup 
+- Multimedia Center 
+- Find Your Ideal NAS in One Minute with the NAS Selector 
+
+- View all 
+- Explore use cases 
+- Sales Inquiries 
+
+- 
+Technical Support 
+- Contact QNAP Customer Service 
+- Warranty Service 
+- RMA Service & Status 
+- Check Product Support Status 
+- QNAP Reseller Partner Program 
+- 
+Knowledge & Community 
+- Knowledge Base 
+- User Manuals 
+- White Papers 
+- Operating System Release Notes 
+- QNAP Community Forum 
+- 
+Download 
+- Download Center 
+- App Center 
+- Mobile Apps 
+- Desktop Utilities 
+- 
+Compatibility List 
+- Drives & Peripherals 
+- Storage Expansion Enclosures 
+- QVR Surveillance 
+- QVR Pro 
+- NAS Migration 
+- 
+Resources 
+- NAS Selector 
+- Surveillance NAS Selector 
+- RAID Calculator 
+- Developer Center 
+
+- 
+Shop with QNAP 
+- QNAP Official Store 
+- Buy Accessories 
+- Buy License 
+- Buy Extended Warranty 
+- 
+Where to Buy 
+- Buy Online 
+- Find a Reseller 
+- Become a QNAP Reseller 
+- 
+Talk to a QNAP Expert 
+- Sales Inquiry 
+- Configure to Order (CTO) Service QNAP Official Store 
+[Important Security Notice] Fake Qfinder Pro Websites Detected. Learn more > 
+
+ ×
+
+- 
+
+ Software Store
+
+- 
+
+ Warranty
+
+- 
+
+ Service Portal
+
+- 
+
+ Account Center
+
+ Sign out
+
+- FAQ
+- QTS
+- QuTS hero
+- Linux Station
+
+## 
+ Frequently asked questions about Ubuntu Linux Station
+
+Last modified date:
+ 2022-12-01
+
+## Applicable Products
+Ubuntu Linux Station
+## Overview
+Ubuntu Linux Station provides a platform to install and run an Ubuntu Linux desktop on your QNAP device. The application provides a platform to install and run an Ubuntu Linux desktop on your QNAP device. You can remotely access and manage the desktop using the preconfigured VNC through a web browser, or by connecting a keyboard, monitor, and mouse directly to your device.How do I use Ubuntu Linux Station?
+For instructions on how to install and configure the application, see the tutorial.Why am I unable to update a running Ubuntu Linux desktop in the application?
+All versions of the Ubuntu Linux desktops are slightly modified in Ubuntu Linux Station application to ensure compatibility with your QNAP devices. These modifications make the Ubuntu Linux desktop incompatible with the updated service provided within the operation system. New versions of the desktop are included in the application updates. If you are prompted to update the desktop when using the application, select “Don’t Upgrade”.Why are the shared folders of the device no longer visible after updating the application?
+Ubuntu Linux Station v2.3.0 (and later versions) no longer support shared folder shortcuts owing to security considerations and privacy enhancements. For instructions on how to access shared folders on your QNAP device, see the tutorial.Can I enable HDMI™ output for Ubuntu Linux desktop 20.04 using the native HDMI™ port on the TVS-x63 and TVS-x73 NAS series?
+Yes, you can remove the HDMI™ output restriction on the Ubuntu Linux desktop after updating the QTS or QuTS hero firmware to 5.0.0 (or later) on the TVS-x63 and TVS-x73 NAS series.
+
+Was this article helpful?
+
+ Yes.
+ No.
+
+ 80% of people think it helps.
+
+Thank you for your feedback.
+
+Still need help?
+
+Post your question in QNAP Community. QNAP staff and experienced users will reply.
+
+ Ask the Community
+
+Please tell us how this article can be improved:
+
+- 
+
+ The article is missing important information 
+
+- 
+
+ The article's solutions do not work
+
+- 
+
+ The article is too complicated
+
+- 
+
+ The article contains incorrect information
+
+- 
+
+ The article is out-of-date
+
+If you want to provide additional feedback, please include it below.
+
+Feedback here helps us improve this article. We can't reply to messages sent through this form.
+
+How can we improve this article?
+
+Feedback here helps us improve this article. We can't reply to messages sent through this form.
+
+ List price
+
+Choose specification
+
+ Show more
+ Less
+
+- 
+ Get to know us
+
+- About QNAP
+
+- Technical Partners
+
+- Newsroom
+
+- Career
+
+- Contact QNAP
+
+- 
+ Online shop services
+
+- QNAP software store
+
+- QNAP Online Shop
+
+- Accessories Store
+
+- QNAP Online Shop FAQ
+
+- 
+ Support
+
+- Customer Service
+
+- Knowledge Base
+
+- Security Advisory
+
+- Warranty Terms and Conditions
+
+- RMA Service
+
+- Out-of-Warranty RMA Service Terms and Conditions
+
+- Surveillance NAS Selector
+
+- 
+ Resources
+
+- Download Center
+
+- Product Support Status
+
+- QNAP Community
+
+- GPL Source
+
+- Developers
+
+- Cloud Service
+
+- QNAP Blog
+
+- 
+
+ Connect with us
+
+- 
+
+- 
+
+- 
+
+- 
+
+ Subscribe to Security Advisories & News
+
+ United States - English
+
+Copyright ©2026 QNAP Systems, Inc. All Rights Reserved. 
+
+- Translation Disclaimer
+
+- Privacy Policy 
+
+- Terms of Use
+
+- Information Security Policy
+
+ ×
+
+Choose Your Country or Region
+
+- 
+
+Asia
+
+- 
+
+ ASEAN
+ / English
+
+- 
+
+ Australia
+ / English
+
+- 
+
+
+- 
+
+
+- 
+
+ India
+ / English
+
+- 
+
+
+- 
+
+ 대한민국
+ / 한국어
+
+- 
+
+ Middle East
+ / English
+
+- 
+
+ Philippines
+ / English
+
+- 
+
+
+- 
+
+ ไทย
+ / ไทย
+
+- 
+
+ Việt Nam
+ / Tiếng Việt
+
+- 
+
+Europe
+
+- 
+
+ Česká Republika
+ / Čeština
+
+- 
+
+ Danmark
+ / Dansk
+
+- 
+
+ France
+ / Français
+
+- 
+
+ Deutschland
+ / Deutsch
+
+- 
+
+ Greece
+ / English
+
+- 
+
+ Magyarország
+ / Magyar
+
+- 
+
+ Italia
+ / Italiano
+
+- 
+
+ Nederland
+ / Nederlands
+
+- 
+
+ Polska
+ / Polski
+
+- 
+
+ Portugal
+ / Português
+
+- 
+
+ España
+ / Español
+
+- 
+
+ Sverige
+ / Svenska
+
+- 
+
+ Türkiye
+ / Türkçe
+
+- 
+
+ United Kingdom
+ / English
+
+- 
+
+America
+
+- 
+
+ América Latina
+ / Español
+
+- 
+
+ Brasil
+ / Português
+
+- 
+
+ Canada
+ / English
+
+- 
+
+ Canada
+ / Français
+
+- 
+
+ United States
+ / English
+
+- 
+
+Global
+
+- 
+
+ Global
+ / English
+
+- 
+
+ QNAP RAID Calculator
+
+ Hello ,
+
+Welcome! You can start using a variety of QNAP member services.
+
+- 
+
+ Software Store
+
+Get licenses for advanced features from our Software Store.
+
+- 
+
+ Warranty
+
+If you need a longer warranty, you can purchase QNAP Extended Warranty Service (QEWS) for additional coverage.
+
+- 
+
+ Service Portal
+
+If you have any further questions about QNAP products or solutions, contact customer service through the Service Portal.
+
+ ×
+
+

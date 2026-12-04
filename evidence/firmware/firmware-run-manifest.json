@@ -1,0 +1,20 @@
+{
+ "run": "qnap-ts-1685-firmware-2026-12-03",
+ "subject": "QNAP TS-1685 (TS-X85 family), firmware TS-X85_20261114-5.2.11.3683",
+ "project_root": "/mnt/data/qnap-ts-1685 (gh-dt, 17 GB, 267 files; firmware/ documents/ utilities/ gpl/ analysis/)",
+ "model_assumption": "request said 'TS-1865'; no such model exists in QNAP's 642-model catalog, on the web, or on the LAN; treated as TS-1685 (digit swap)",
+ "firmware_builds": 42,
+ "driver_qpkg": 149,
+ "documents": "English only",
+ "utilities": "latest per product/OS",
+ "firmware_md5_verified": "42/42",
+ "utilities_md5_stale_in_catalog": 7,
+ "evidence_files": [
+  "FIRMWARE.md",
+  "HARDWARE.md",
+  "PROGRESS.md",
+  "REPORT.md",
+  "download-manifest.md",
+  "qnap_pc1.py"
+ ]
+}
