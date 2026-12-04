@@ -44,6 +44,8 @@ gh repo clone ghively/qnap-ts-1685-linux-port
 
 The original local evidence collection was about 24.4 GB across 107,703 files, mostly vendor firmware, extracted firmware trees, utilities, manuals, and GPL archives. This Git repository deliberately contains the research artifacts, structured evidence, logs, catalog data, and hashes rather than bulk firmware/extracted binaries. The source manifests and official acquisition locations are recorded so an implementer can fetch only what is needed and verify it. The Marvell source’s licensing choice is not established, so neither its source archive nor the community fork’s source code is redistributed here.
 
+**Sharing boundary:** the saved research includes private-network example values and local workstation/path provenance. The bundle is intended to remain private and should only be shared with the specifically confirmed collaborator; it has not been cleared for public visibility.
+
 No community Makefile, shell script, or kernel module was executed during the provenance review. A static scan found no obvious prompt-injection phrases or suspicious network/process hooks in the inspected community snapshot; this is not a full security audit. See the provenance document for exact scope.
 
 ## Completion criteria
